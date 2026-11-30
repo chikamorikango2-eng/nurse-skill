@@ -100,8 +100,8 @@ label.opt:has(input:checked) b{background:var(--hot);color:#fff}
 .opts.four label.opt{justify-content:center;text-align:center;min-height:56px;font-size:15px;font-weight:500;line-height:1.35;padding:8px}
 .ln{display:block;white-space:nowrap}
 .opts.four label.opt{flex-direction:column;gap:0;line-height:1.3}
-.opts.four.sp5{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px}.opts.four.sp5 label.opt{flex-direction:column;gap:2px;font-size:13px;min-height:62px;padding:6px 4px;grid-column:auto!important}.opts.four.sp5 small{font-size:11px;opacity:.7;font-weight:700}
-@media(max-width:600px){.opts.four.sp5{gap:4px}.opts.four.sp5 label.opt{font-size:12px;line-height:1.35;min-height:74px;padding:5px 0;letter-spacing:0}.opts.four.sp5 small{font-size:12px}body[data-m=r] .qwrap{padding:4px 12px 12px}}@media(max-width:420px){.q .spsub{margin-left:0;padding-left:6px}.spsub .opts.four.sp5{gap:3px}.spsub .opts.four.sp5 label.opt{font-size:11.5px}}@media(max-width:360px){.opts.four.sp5{gap:3px}.opts.four.sp5 label.opt{font-size:10.5px}body[data-m=r] .qwrap{padding:4px 8px 10px}.spsub .opts.four.sp5 label.opt{font-size:10px}}
+.opts.four.sp5{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px}.opts.four.sp5 label.opt{flex-direction:column;gap:2px;font-size:13px;min-height:54px;padding:6px 4px;grid-column:auto!important}.opts.four.sp5 small{font-size:11px;opacity:.7;font-weight:700}
+@media(max-width:600px){.opts.four.sp5{gap:4px}.opts.four.sp5 label.opt{font-size:12px;line-height:1.35;min-height:58px;padding:5px 0;letter-spacing:0}.opts.four.sp5 small{font-size:12px}body[data-m=r] .qwrap{padding:4px 12px 12px}}@media(max-width:420px){.q .spsub{margin-left:0;padding-left:6px}.spsub .opts.four.sp5{gap:3px}.spsub .opts.four.sp5 label.opt{font-size:11.5px}}@media(max-width:360px){.opts.four.sp5{gap:3px}.opts.four.sp5 label.opt{font-size:10.5px}body[data-m=r] .qwrap{padding:4px 8px 10px}.spsub .opts.four.sp5 label.opt{font-size:10px}}
 .opts.four.sp4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:600px){.opts.four:not(.sp5):not(.sp4) label.opt:first-child{flex-direction:row;justify-content:center}.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.four:not(.sp4) label.opt:first-child{grid-column:1/-1}.opts.four.sp4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .opts.lvl{flex-direction:column}
@@ -284,12 +284,27 @@ body.pmode .srow{font-size:12px;padding:4px 0}
 .tkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}.tkpi .panel{padding:16px 18px}.tkpi span{display:block;color:var(--sub);font-size:13px;font-weight:700}.tkpi b{display:block;font-size:26px;margin-top:4px;font-variant-numeric:tabular-nums}.tkpi b small{font-size:14px;margin-left:2px}.tkpi em{font-style:normal;font-weight:800;font-size:15px}
 .tkpi .tud{font-size:15px;display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 4px}.tud i{font-style:normal}
 .tup{color:light-dark(#0e8f7e,#3fd1bd)!important}.tdn{color:var(--bad)!important}
-.ttbl td .tb{display:block;position:relative;height:12px;margin-top:5px;max-width:220px}.tb i{position:absolute;left:0;height:5px;border-radius:3px}.tb .b0{top:0;background:#9aa7b8}.tb .b1{top:6px;background:#2f7fe0}
+.tcmp{display:block;position:relative;height:12px;margin-top:5px;max-width:220px}.tcmp i{position:absolute;left:0;height:5px;border-radius:3px}.tcmp .b0{top:0;background:#9aa7b8}.tcmp .b1{top:6px;background:#2f7fe0}
 .ttbl th{line-height:1.3}.ttbl tr.click{cursor:pointer}.ttbl tr.click:hover{background:color-mix(in srgb,var(--s1) 7%,transparent)}
 ol.tq{margin:6px 0 0;padding-left:22px}ol.tq li{padding:6px 0;border-bottom:1px solid var(--line)}ol.tq li span{display:inline}ol.tq li b{margin-left:10px;white-space:nowrap}ol.tq li small{color:var(--sub);margin-left:6px}
 ol.tsteps{margin:10px 0 0;padding-left:22px;line-height:1.9}
 @media(max-width:760px){.tkpi{grid-template-columns:minmax(0,1fr)}}
 body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:10px}body.pmode .tkpi b{font-size:16px}
+.lvg0{--lc:#dfe5ee;--lt:#3d4a5c;--lb:light-dark(#f4f6f9,#283244)}.lvg1{--lc:#c4e1f6;--lt:#163a5f;--lb:light-dark(#eef6fd,#22344b)}.lvg2{--lc:#86c3ee;--lt:#0d2b4a;--lb:light-dark(#e6f2fc,#21364f)}.lvg3{--lc:#3a8ce0;--lt:#fff;--lb:light-dark(#e4eefb,#1f3352)}.lvg4{--lc:#2a46b3;--lt:#fff;--lb:light-dark(#e6e9f8,#252d55)}.lvgx{--lc:#e4eaf2;--lt:#8a96a8;--lb:transparent}
+.sk{background:var(--lb);border-left:5px solid var(--lc)}.sk .pill{background:none;color:var(--ink);text-align:left;font-weight:600;font-size:14.5px;padding:4px 2px}.sk .lvt{background:var(--lc);color:var(--lt);opacity:1}
+.lvleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 14px;font-size:13px;color:var(--sub);font-weight:600}.lvleg span{display:inline-flex;align-items:center;gap:5px}.lvleg i{width:14px;height:14px;border-radius:4px;display:inline-block;background:var(--lc);border:1px solid rgba(0,0,0,.06)}
+.lvbar{display:flex;height:8px;border-radius:99px;overflow:hidden;max-width:420px;margin:-6px 0 14px}.lvbar i{flex:1;background:var(--lc)}
+.qwrap label.opt.lvg0,.qwrap label.opt.lvg1,.qwrap label.opt.lvg2,.qwrap label.opt.lvg3,.qwrap label.opt.lvg4{background:var(--lb);border:1.5px solid color-mix(in srgb,var(--lc) 70%,var(--card));box-shadow:inset 0 -4px 0 var(--lc)}
+.qwrap label.opt.lvg0:has(input:checked),.qwrap label.opt.lvg1:has(input:checked),.qwrap label.opt.lvg2:has(input:checked),.qwrap label.opt.lvg3:has(input:checked),.qwrap label.opt.lvg4:has(input:checked){background:#1a4bb8;color:#fff;border:2px solid #f5891f;box-shadow:0 0 0 2px #f5891f,0 4px 10px -4px rgba(26,75,184,.6);font-weight:800}
+.swp{margin:0 0 24px}.swp h3{margin:0 0 12px}.swg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.swg h4{margin:0 0 8px;font-size:17px;padding-left:10px;border-left:5px solid}.sw-s{border-color:#2f7fe0;color:light-dark(#1c5fb8,#7fb2f5)}.sw-w{border-color:#ee7d68;color:light-dark(#c4513c,#f5a596)}
+.swax{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.swax div{border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:14px}.swax .s{background:light-dark(#e9f2fd,#20314f)}.swax .w{background:light-dark(#fdeeea,#3e2a2a)}.swax b{font-size:20px}
+.swh{margin:10px 0 4px!important;font-size:13px;font-weight:700}.swp .sk{margin-bottom:5px}.swp .pill small{display:block;font-size:11.5px;color:var(--sub);font-weight:500}
+.swadv{margin:10px 0 0;padding-left:1.2em;font-size:14px;line-height:1.6}.swadv li{margin-bottom:4px}
+@media(max-width:760px){.swg{grid-template-columns:minmax(0,1fr);gap:18px}.swax div{flex-direction:column;align-items:flex-start;gap:0;line-height:1.35}}
+.hstp{margin:0 0 24px}.hstp h3{margin:0}.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:8px}.hgrid h4{margin:0 0 6px;font-size:15px;color:var(--sub)}.hnote{margin:10px 0 0;font-size:15px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:14px}}
+.gqgoal{display:flex;gap:12px;align-items:center;background:light-dark(#fff7e6,#3d3423);border:1.5px solid #f3c66b;border-radius:14px;padding:10px 14px}.gqgoal .gic{flex:none;width:56px}.gqgoal p{margin:0;font-weight:700;line-height:1.5}.gqgoal .num{font-size:22px;color:#c46a00}.gqgoal span{font-size:13px;color:var(--sub);margin-left:4px}
+.gqr em.lvt{font-size:13px;font-weight:700;line-height:1.3;font-family:inherit;padding:6px 10px;border-radius:99px;background:var(--lc);color:var(--lt);border:0;white-space:nowrap;display:inline-block;min-width:0}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.grid2,.ga{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media(max-width:600px){.fig{min-height:320px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.6em}table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
@@ -498,7 +513,7 @@ function syncBar(){if(MODE!=='a'||!gasUrl())return'';return`<div class="tools" s
 function bindSync(){const b=$('#sync');if(b)b.onclick=async()=>{b.disabled=true;$('#sbm').textContent='読み込み中…';try{await loadSheet();route()}catch(e){$('#sbm').textContent=e.message;b.disabled=false}}}
 const RANKS=[[0,'見習いモリンちゃん'],[20,'一人前モリンちゃん'],[40,'頼れるモリンちゃん'],[60,'スーパーモリンちゃん'],[80,'レジェンドモリンちゃん']];
 const GEAR=[{k:'basic',n:'金の聴診器'},{k:'spec',n:'はかせの帽子'},{k:'judge',n:'観察ルーペ'},{k:'support',n:'ハートのバッジ'},{k:'team',n:'リーダーマント'},{k:'night',n:'夜勤ランタン'}];
-const GEAR_AT=60;
+const GEAR_AT=70;
 const lvOf=sum=>Math.max(1,Math.min(100,Math.round(sum/6)));const rankOf=lv=>RANKS.filter(r=>lv>=r[0]).pop()[1];
 const fmtP=v=>Math.round(v).toLocaleString('ja-JP');
 const gearOn=s=>new Set(AX.map((a,i)=>s.arr[i]>=GEAR_AT?a.k:null).filter(Boolean));
@@ -543,7 +558,12 @@ function morin(eq,o={}){const B='#3b2416',bl='#5b8fc9',dk='#3f6fa8',has=k=>eq.ha
  ${has('spec')?`<g transform="translate(6 -10) rotate(6 120 44)"><path d="M92 50 Q120 40 148 50 L148 62 Q120 54 92 62Z" fill="#333" stroke="${B}" stroke-width="3"/><polygon points="62,44 124,24 182,44 120,64" fill="#3d3d3d" stroke="${B}" stroke-width="3.5" stroke-linejoin="round"/><path d="M152 46 L170 52 L170 74" fill="none" stroke="#f2c230" stroke-width="3"/><rect x="166" y="72" width="8" height="12" rx="2" fill="#f2c230"/></g>`:''}
  </svg>`}
 function gearIcon(k,on){return`<span class="gic" style="${on?'':'filter:grayscale(1);opacity:.35'}">${morin(new Set([k]))}</span>`}
-function quests(n){const L=[];[['basic',BASIC],['judge',LVQ.judge],['support',LVQ.support],['team',LVQ.team],['night',[['nt1','夜勤の経験'],...NIGHT]]].forEach(([k,qs])=>{const g=100/qs.length/4*10;qs.forEach(q=>{const v=+(n.a[q[0]]??0);if(v<4){const sc=q[0]==='nt1'?SC_N1:SC4;L.push({q,v,g,to:sc[v+1],ax:AX.find(a=>a.k===k).n})}})});return L.sort((a,b)=>a.v-b.v||b.g-a.g).slice(0,3)}
+function quests(n){const s=score(n);const G=[];[['basic',BASIC],['judge',LVQ.judge],['support',LVQ.support],['team',LVQ.team],['night',[['nt1','夜勤の経験'],...NIGHT]]].forEach(([k,qs])=>{const ai=AX.findIndex(a=>a.k===k);const g=100/qs.length/4*10;const cur=s.arr[ai]*10;const need=Math.max(0,GEAR_AT*10-cur);
+  const items=qs.map((q,o)=>({q,o,v:+(n.a[q[0]]??0)})).filter(x=>x.v<4).map(x=>{const sc=x.q[0]==='nt1'?SC_N1:SC4;return{...x,to:sc[x.v+1],tv:x.v+1}}).sort((a,b)=>a.v-b.v||a.o-b.o);
+  G.push({k,ai,g,cur,need,steps:Math.ceil(need/g-1e-9),items,gear:GEAR.find(x=>x.k===k)})});
+ const order=G.filter(x=>x.items.length).sort((a,b)=>(a.need>0?0:1)-(b.need>0?0:1)||a.need-b.need||a.cur-b.cur);
+ const goal=order[0]||null;const L=[];order.forEach(x=>x.items.forEach(it=>{if(L.length<3&&(x===goal||L.length<3))L.push({...it,ax:AX[x.ai].n,k:x.k})}));
+ return{goal,list:L.slice(0,3),step:G[0]?G[0].g:0}}
 function gameHero(n,s){const pw=s.sum*10,lv=lvOf(s.sum),eq=gearOn(s);
  const nextLv=Math.min(100,lv+1),need=lv>=100?0:Math.max(0,(nextLv-0.5)*6*10-pw);const prev=n.prev&&n.prev.p!=null?n.prev:null;const up=prev?pw-prev.p:0;
  const pe=prev&&prev.eq?new Set(prev.eq):null;const newg=pe?[...eq].filter(k=>!pe.has(k)):[];
@@ -553,9 +573,49 @@ function gameHero(n,s){const pw=s.sum*10,lv=lvOf(s.sum),eq=gearOn(s);
  ${prev?`<p class="gup ${up>=0?'':'down'}">前回 ${fmtP(prev.p)} → 今回 ${fmtP(pw)}<b>${up>=0?'＋'+fmtP(up)+' UP!':'−'+fmtP(-up)}</b></p>`:''}
  ${newg.length?`<p class="gnew">NEW! ${newg.map(k=>esc(GEAR.find(g=>g.k===k).n)).join('・')} をゲット！</p>`:''}
  <div class="glv"><span>Lv.<b>${lv}</b></span><span class="gexp"><i style="width:${lv>=100?100:((pw/60)%1)*100}%"></i></span><em>${lv>=100?'最高レベル！':`次のレベルまで あと ${fmtP(need)}`}</em></div></div>
- <div class="gr">${AX.map((a,i)=>`<div class="gst"><span>${a.n}</span><span class="gbar"><i style="width:${Math.max(2,s.arr[i])}%"></i><u style="left:${GEAR_AT}%"></u></span><b>${r0(s.arr[i]*10)}</b></div>`).join('')}<p class="gnote">各スキル最大1,000・スキルポイントは最大6,000｜黄色い線（600）を超えると装備をゲット</p></div></div></section>`}
-function gearHTML(n,s){const eq=gearOn(s);return`<div class="panel gq"><h3>装備コレクション</h3><p class="muted" style="margin:2px 0 10px;font-size:14px">各スキルが600を超えると、モリンちゃんの装備が増えます。</p><div class="ggrid">${GEAR.map(g=>{const i=AX.findIndex(a=>a.k===g.k);const on=eq.has(g.k);const nd=Math.max(0,(GEAR_AT-s.arr[i])*10);return`<div class="gt ${on?'on':''}">${gearIcon(g.k,on)}<b>${g.n}</b><span>${AX[i].n}</span><em>${on?'ゲット済み':`あと ${fmtP(nd)}`}</em></div>`}).join('')}</div></div>`}
-function questHTML(n){const Q=quests(n);if(!Q.length)return'';return`<div class="panel gq"><h3>スキルアップのヒント</h3><p class="muted" style="margin:2px 0 10px;font-size:14px">この3つを1段階上げると、スキルポイントがこれだけ上がります。</p>${Q.map(x=>`<div class="gqr"><span class="tag">${esc(x.ax)}</span><b>${esc(x.q[1])}</b><span class="muted">「${esc(x.to)}」になると</span><em>＋${fmtP(x.g)}</em></div>`).join('')}</div>`}
+ <div class="gr">${AX.map((a,i)=>`<div class="gst"><span>${a.n}</span><span class="gbar"><i style="width:${Math.max(2,s.arr[i])}%"></i><u style="left:${GEAR_AT}%"></u></span><b>${r0(s.arr[i]*10)}</b></div>`).join('')}<p class="gnote">各スキル最大1,000・スキルポイントは最大6,000｜黄色い線（${fmtP(GEAR_AT*10)}）に届くと装備をゲット</p></div></div></section>`}
+function gearHTML(n,s){const eq=gearOn(s);return`<div class="panel gq"><h3>装備コレクション</h3><p class="muted" style="margin:2px 0 10px;font-size:14px">各スキルが${fmtP(GEAR_AT*10)}に届くと、モリンちゃんの装備が増えます。</p><div class="ggrid">${GEAR.map(g=>{const i=AX.findIndex(a=>a.k===g.k);const on=eq.has(g.k);const nd=Math.max(0,(GEAR_AT-s.arr[i])*10);return`<div class="gt ${on?'on':''}">${gearIcon(g.k,on)}<b>${g.n}</b><span>${AX[i].n}</span><em>${on?'ゲット済み':`あと ${fmtP(nd)}`}</em></div>`}).join('')}</div></div>`}
+const ADV_R={basic:'チェックリストで手順を見直し、先輩と一緒に実施する機会を増やしてみましょう。',spec:'興味のある領域の勉強会や、認定・研修の情報をチェックしてみましょう。',judge:'事例検討やフィジカルアセスメントの勉強会、急変シミュレーションに参加してみましょう。',support:'カンファレンスで患者さん・ご家族の思いを共有し、退院支援に関わってみましょう。',team:'係やリーダー補佐など、できる役割から少しずつ引き受けてみましょう。',night:'夜勤で先輩リーダーの動きを見て、急変時の流れを確認しておきましょう。'};
+function swHTML(n,s){const ord=s.arr.map((v,i)=>i).sort((a,b)=>s.arr[b]-s.arr[a]);const top=ord.slice(0,2),low=ord.slice(-2).reverse();
+ const sp=SPEC.filter(q=>n.a[q[0]]!=null&&n.a[q[0]]!=='').flatMap(q=>(SPSUB[q[0]]||[]).map(x=>[x,'spec']));
+ const all=[...BASIC.map(q=>[q,'basic']),...sp,...LVQ.judge.map(q=>[q,'judge']),...LVQ.support.map(q=>[q,'support']),...LVQ.team.map(q=>[q,'team']),...NIGHT.map(q=>[q,'night'])].map(([q,k],o)=>({q,k,o,v:n.a[q[0]]})).filter(x=>x.v!=null&&x.v!=='').map(x=>({...x,v:Math.round(+x.v)}));
+ const axn=k=>AX.find(a=>a.k===k).n;
+ const strong=all.filter(x=>x.v>=3).sort((a,b)=>b.v-a.v||a.o-b.o).slice(0,4);
+ let weak=all.filter(x=>x.v<=1).sort((a,b)=>a.v-b.v||a.o-b.o).slice(0,4);if(!weak.length)weak=all.filter(x=>x.v===2).slice(0,4);
+ const it=L=>L.map(x=>`<div class="sk lvg${x.v}"><div class="pill">${esc(shortOf(x.q))}<small>${esc(axn(x.k))}</small></div><span class="lvt">${esc(SC4[x.v])}</span></div>`).join('');
+ const axc=(L,cls)=>`<div class="swax">${L.map(i=>`<div class="${cls}"><span>${AX[i].n}</span><b>${fmtP(s.arr[i]*10)}</b></div>`).join('')}</div>`;
+ return`<div class="panel swp"><h3>あなたの強みと弱み</h3><div class="swg"><div><h4 class="sw-s">強み</h4>${axc(top,'s')}<p class="muted swh">特にできていること</p>${strong.length?it(strong):'<p class="muted">「一人でできる」以上の項目は、まだありません。</p>'}</div>
+ <div><h4 class="sw-w">弱み（これから伸ばしたいところ）</h4>${axc(low,'w')}<p class="muted swh">まだできていないところ</p>${weak.length?it(weak):'<p class="muted">自信がない項目は見当たりません。</p>'}<ul class="swadv">${low.map(i=>`<li><b>${AX[i].n}</b>：${ADV_R[AX[i].k]}</li>`).join('')}</ul></div></div></div>`}
+// ---------- 自分のこれまでの記録（回答者の端末に保存） ----------
+const hEntry=n=>{const sc=score(n);return{d:String(n.updated||todayJ()).slice(0,10),per:n.per||'',p:Math.round(sc.sum*10),arr:sc.arr.map(v=>Math.round(v*10))}};
+function addMyHist(old,rec){S.myh=S.myh||[];if(!S.myh.length&&old)S.myh.push(hEntry(old));
+ const per=(S.period&&(S.period.start||S.period.end))?perLabel(S.period):'';rec.per=per;const e=hEntry(rec);const L=S.myh[S.myh.length-1];
+ if(L&&((per&&L.per===per)||(!per&&!L.per&&L.d===e.d)))S.myh[S.myh.length-1]=e;else S.myh.push(e);S.myh=S.myh.slice(-24)}
+const HC=['#2f7fe0','#14a594','#7a5af0','#e0739a','#f0a030','#3a4a6b'];
+function lineSVG(xs,series,max,opt={}){const W=640,H=opt.h||230,L=46,Rr=34,T=22,B=34,iw=W-L-Rr,ih=H-T-B,nx=xs.length;const X=i=>L+(nx===1?iw/2:i*iw/(nx-1)),Y=v=>T+ih-(v/max)*ih;
+ let g='';for(let k=0;k<=4;k++){const v=max*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmtP(v)}</text>`}
+ if(opt.mark!=null){const y=Y(opt.mark);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="#f3b23c" stroke-width="2" stroke-dasharray="5 4"/>`}
+ xs.forEach((t,i)=>g+=`<text x="${X(i)}" y="${H-10}" text-anchor="middle" font-size="12" fill="var(--sub)">${esc(t)}</text>`);
+ series.forEach(sr=>{const P=sr.v.map((v,i)=>[X(i),Y(v)]);if(P.length>1)g+=`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${sr.c}" stroke-width="${sr.w||2.5}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  P.forEach((p,i)=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${sr.w?6:4.5}" fill="${sr.c}" stroke="var(--card)" stroke-width="2" data-t="${esc(xs[i])}｜${esc(sr.name)} ${fmtP(sr.v[i])}"/>`);
+  if(sr.lbl){const p=P[P.length-1];g+=`<text x="${p[0]}" y="${p[1]-12}" text-anchor="middle" font-size="14" font-weight="800" fill="${sr.c}">${fmtP(sr.v[sr.v.length-1])}</text>`}});
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${esc(opt.aria||'')}">${g}</svg>`}
+function histHTML(n){const H=(S.myh||[]).slice();if(!H.length)H.push(hEntry(n));
+ const xs=H.map(h=>{const m=String(h.per||'').match(/^(\d{4})-(\d{2})/);const d=m?`${m[1]}-${m[2]}-01`:h.d;const t=new Date(d+'T00:00:00+09:00');return isNaN(t)?h.d:`${String(t.getFullYear()).slice(2)}年${t.getMonth()+1}月`});
+ const one=H.length<2;
+ const tot=lineSVG(xs,[{name:'スキルポイント',v:H.map(h=>h.p),c:'#1b5fd0',w:3.5,lbl:1}],6000,{aria:'スキルポイントの推移'});
+ const ax=lineSVG(xs,AX.map((a,i)=>({name:a.n,v:H.map(h=>h.arr[i]),c:HC[i]})),1000,{mark:GEAR_AT*10,aria:'6つのスキルの推移'});
+ const first=H[0],last=H[H.length-1];
+ const diff=AX.map((a,i)=>({a,d:last.arr[i]-first.arr[i]})).sort((x,y)=>y.d-x.d);
+ return`<div class="panel hstp"><h3>これまでの記録</h3>${one?'<p class="muted" style="margin:2px 0 8px">今回が1回目の記録です。次の回答期間に答えると、ここでスキルの変化が折れ線で見られます。</p>':`<p class="muted" style="margin:2px 0 8px">${H.length}回分の記録（${esc(xs[0])}〜${esc(xs[xs.length-1])}）。スキルポイントは ${fmtP(first.p)} → ${fmtP(last.p)}（<b class="${last.p>=first.p?'tup':'tdn'}">${last.p>=first.p?'+':'−'}${fmtP(Math.abs(last.p-first.p))}</b>）</p>`}
+ <div class="hgrid"><div><h4>スキルポイント（最大6,000）</h4>${tot}</div><div><h4>6つのスキル（各最大1,000）</h4>${ax}<div class="legend" style="justify-content:center;margin-top:4px">${AX.map((a,i)=>`<span><i style="background:${HC[i]}"></i>${a.n}</span>`).join('')}</div></div></div>
+ ${one?'':`<p class="hnote">一番伸びたスキル：<b>${diff[0].a.n}</b>（${diff[0].d>=0?'+':'−'}${fmtP(Math.abs(diff[0].d))}）</p>`}
+ <p class="muted" style="font-size:12.5px;margin:6px 0 0">記録はこの端末に保存されています。同じ端末・同じブラウザで答えると、記録がつながります。</p></div>`}
+
+function questHTML(n){const Q=quests(n);if(!Q.list.length)return'';const g=Q.goal;
+ const head=g&&g.need>0?`<div class="gqgoal">${gearIcon(g.k,false)}<p><b>${AX[g.ai].n}</b>は、あと <b class="num">${fmtP(g.need)}</b> で<br>「${g.gear.n}」をゲット！</p></div>`:`<div class="gqgoal"><p>すべての装備をゲットしています！<br>次は「人に教えられる」を目指しましょう。</p></div>`;
+ return`<div class="panel gq"><h3>スキルアップのヒント</h3>${head}
+ <p class="muted" style="margin:12px 0 2px;font-size:13px;font-weight:700">たとえば、こんなところを1段階上げると近づきます</p>${Q.list.map(x=>`<div class="gqr"><span class="tag">${esc(x.ax)}</span><b>${esc(x.q[1])}</b><span class="muted">今：${esc((x.q[0]==='nt1'?SC_N1:SC4)[x.v])}</span><em class="lvt lvg${x.tv}">${esc(x.to)}</em></div>`).join('')}</div>`}
 function vNurse(id){
  const n=S.nurses.find(x=>x.id===id);const app=$('#app');if(!n){location.hash=MODE==='r'?'home':'list';return}
  const s=score(n);const ord=s.arr.map((v,i)=>i).sort((a,b)=>s.arr[b]-s.arr[a]);const top=ord.slice(0,2),low=ord.slice(-2).reverse();
@@ -564,7 +624,7 @@ function vNurse(id){
  const secs=[{t:'基礎スキル',q:BASIC,st:1},{t:'専門スキル',q:SPEC,st:2,only:true},{t:'観察・判断力',q:LVQ.judge,st:3},{t:'患者・家族支援力',q:LVQ.support,st:4},{t:'チーム・リーダー力',q:LVQ.team,st:5},{t:'夜勤対応力',q:[['nt1'],...NIGHT],st:6}];
  const dots=(v,c,lv)=>{const mx=3;return`<span class="dots" aria-label="レベル${v}">${Array.from({length:mx},(_,k)=>k+1).map(k=>k===v?`<i class="on" style="background:${c}">${v}</i>`:'<i></i>').join('')}</span>`};
  const secHTML=(x,si)=>{let items=x.q.map((q,i)=>({q,i,v:n.a[q[0]]}));if(x.only)items=items.filter(o=>o.v!=null&&o.v!=='');
-  const rows=items.map(({q,v},k)=>{const ci=(k+si*3)%PILL.length;return`<div class="sk"><div class="pill" style="background:${PILL[ci]}">${esc(shortOf(q))}</div>${(()=>{const sc=q[0]==='nt1'?SC_N1:SC4;const has=v!=null&&v!=='';const vv=Math.round(+v||0);return`<span class="lvt" style="${has&&vv>0?`background:${DOTC[ci]};color:#fff;opacity:${.5+vv*.125}`:''}">${has?esc(sc[vv]):'未回答'}</span>`})()}</div>`}).join('');
+  const rows=items.map(({q,v})=>{const sc=q[0]==='nt1'?SC_N1:SC4;const has=v!=null&&v!=='';const vv=Math.max(0,Math.min(4,Math.round(+v||0)));return`<div class="sk lvg${has?vv:'x'}"><div class="pill">${esc(shortOf(q))}</div><span class="lvt">${has?esc(sc[vv]):'未回答'}</span></div>`}).join('');
   return`<div class="panel skl"><div class="hd"><b>${x.t}</b><span class="cnt">${items.length}</span></div>${rows||'<p class="muted" style="text-align:center">まだ登録された領域がありません</p>'}
   ${MODE==='a'?'':`<button class="redo" data-step="${x.st}">✎ この項目を答え直す</button>`}</div>`};
  app.innerHTML=`<section class="hero"><p class="adm" style="margin:0 0 8px;text-align:left"><a href="#list" style="color:#fff">← 一覧へ戻る</a></p><span class="name">${esc(n.name)}</span><p style="margin:10px 0 0;font-weight:700">総合力</p>
@@ -577,14 +637,14 @@ function vNurse(id){
  <div class="panel adm"><h3 style="margin:0 0 8px">強み</h3><p style="margin:0">${top.map(i=>`<b>${AX[i].n}</b>（${r0(s.arr[i])}点）`).join('、')}</p>
  <h3 style="margin:16px 0 8px">育成の課題と打ち手</h3><ul style="margin:0;padding-left:1.2em">${low.map(i=>`<li><b>${AX[i].n}</b>（${r0(s.arr[i])}点）：${ADV[AX[i].k]}</li>`).join('')}</ul>
 </div></div></div>
- <h2 style="margin:34px 0 14px">スキルの内訳</h2><div class="cols3">${secs.map(secHTML).join('')}</div>
+ <h2 style="margin:34px 0 6px">スキルの内訳</h2><div class="lvleg">${SC4.map((t,k)=>`<span class="lvg${k}"><i></i>${t}</span>`).join('')}</div><div class="cols3">${secs.map(secHTML).join('')}</div>
  <div class="tools" style="margin-top:22px"><button class="warn adm" id="del">この回答を削除</button></div><div id="delbox"></div>`;
  app.querySelectorAll('.redo').forEach(b=>b.onclick=()=>{D=null;step=+b.dataset.step;location.hash='assess-'+n.id});
  const C=['var(--s1)','var(--s2)','var(--s3)'];
  const upd=()=>{const ser=[{name:n.name,v:s.arr,c:C[0]}];[$('#c1').value,$('#c2').value].forEach((cid,k)=>{const o=S.nurses.find(x=>x.id===cid);if(o)ser.push({name:o.name,v:score(o).arr,c:C[ser.length]})});
   radar($('#pR'),ser,{});$('#lg').innerHTML=ser.length>1?ser.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.name)} ${r0(x.v.reduce((a,b)=>a+b,0))}点</span>`).join(''):''};
  upd();$('#c1').onchange=upd;$('#c2').onchange=upd;
- if(MODE==='r'){const hh=app.querySelector('.hero');if(hh)hh.outerHTML=gameHero(n,s);const sg=app.querySelector('.sgrid');if(sg)sg.closest('.panel').outerHTML=gearHTML(n,s)+questHTML(n);
+ if(MODE==='r'){const g2=app.querySelector('.grid2');if(g2)g2.insertAdjacentHTML('beforebegin',swHTML(n,s)+histHTML(n));const hh=app.querySelector('.hero');if(hh)hh.outerHTML=gameHero(n,s);const sg=app.querySelector('.sgrid');if(sg)sg.closest('.panel').outerHTML=gearHTML(n,s)+questHTML(n);
   {const el=$('#gpow');const to=+el.dataset.to;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmtP(to)}else{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=fmtP(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
   app.querySelectorAll('.adm').forEach(e=>e.remove());app.querySelectorAll('.sgrid .low').forEach(e=>e.classList.remove('low'));
   const code=encodeCode(n);const box=document.createElement('div');box.className='panel';const G=!!gasUrl();
@@ -592,7 +652,7 @@ function vNurse(id){
   box.innerHTML=`<h3 style="margin:0 0 6px">回答の保存・送信</h3>${G?`<p id="sst" style="font-weight:700;margin:0 0 4px"></p><p id="ssub" class="muted" style="margin:0;font-size:14px"></p><div class="tools" id="rsw" hidden><button class="pri" id="resend">もう一度送信する</button></div><span id="fbk" hidden></span>`:`<p>「保存用コードをコピー」を押して、担当者に渡してください。コードには氏名と回答内容が含まれます。</p>${codeUI}`}<p class="note">共用のパソコンやタブレットで回答した場合は、送信できたことを確認してから、下のボタンでこの端末から結果を消してください。</p><button class="warn" id="wipe">この端末から自分の結果を消す</button><div id="wbox"></div>`;
   app.querySelector('.grid2>div:last-child').appendChild(box);if($('#code'))$('#code').value=code;
   if($('#cpc'))$('#cpc').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#cmsg').textContent='コピーしました'}catch(e){$('#code').select();$('#cmsg').textContent='選択した状態です。Ctrl+C（⌘+C）でコピーしてください'}};
-  $('#wipe').onclick=()=>{$('#wbox').innerHTML='<div class="dlg" style="margin-top:10px"><span>送信は済みましたか？消すと元に戻せません。</span><button class="warn" id="wy">消す</button><button id="wn">やめる</button></div>';$('#wy').onclick=()=>{S.nurses=[];save();location.hash='home'};$('#wn').onclick=()=>$('#wbox').innerHTML=''};
+  $('#wipe').onclick=()=>{$('#wbox').innerHTML='<div class="dlg" style="margin-top:10px"><span>送信は済みましたか？消すと元に戻せません。</span><button class="warn" id="wy">消す</button><button id="wn">やめる</button></div>';$('#wy').onclick=()=>{S.nurses=[];S.myh=[];save();location.hash='home'};$('#wn').onclick=()=>$('#wbox').innerHTML=''};
   if(G){const st=(state)=>{const ok=state==='ok'||(!state&&n.sent);$('#rsw').hidden=ok||state==='busy';
     if(state==='busy'){$('#sst').textContent='送信しています…';$('#ssub').textContent=''}
     else if(ok){$('#sst').innerHTML=`<span style="color:var(--good)">✓ 保存・送信しました</span> <span class="muted" style="font-weight:400">${esc(n.sent)}</span>`;$('#ssub').textContent='答え直したときは、新しい内容で上書きされます。'}
@@ -612,7 +672,7 @@ function vAssess(id){
  const LAST=STEPS.length-1;if(step>LAST)step=0;
  const app=$('#app');const has=k=>D.a[k]!=null;
  const answered=st=>st.prof?!!(D.name&&D.sid):st.spec?SPEC.some(q=>has(q[0])):(st.q||st.lv).every(q=>has(q[0]));
- const qHTML=(q,sc,o={})=>`<div class="q"><p>${esc(o.title||q[1])}</p>${o.sub?`<p class="muted" style="margin:-6px 0 10px;font-size:13px">含まれる内容：${esc(o.sub)}</p>`:''}<div class="opts four sp5" role="radiogroup" aria-label="${esc(o.title||q[1])}">${sc.map((t,v)=>`<label class="opt"><input type="radio" name="${esc(q[0])}" value="${v}" ${has(q[0])&&+D.a[q[0]]===v?'checked':''}><small>${v+1}</small>${lbl(t)}</label>`).join('')}</div></div>`;
+ const qHTML=(q,sc,o={})=>`<div class="q"><p>${esc(o.title||q[1])}</p>${o.sub?`<p class="muted" style="margin:-6px 0 10px;font-size:13px">含まれる内容：${esc(o.sub)}</p>`:''}<div class="opts four sp5" role="radiogroup" aria-label="${esc(o.title||q[1])}">${sc.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(q[0])}" value="${v}" ${has(q[0])&&+D.a[q[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div></div>`;
  const st=STEPS[step];let body='';
  if(st.prof){body=`<div class="fields"><label class="field">職員番号<input id="f_sid" inputmode="numeric" autocomplete="off" value="${esc(D.sid||'')}" placeholder="例：12345"></label><label class="field">氏名<input id="f_name" value="${esc(D.name)}" autocomplete="off"></label>
   <label class="field">現在の所属部署<select id="f_dept">${deptOpts(D.dept)}</select></label>
@@ -622,7 +682,7 @@ function vAssess(id){
   <label class="field">資格・研修<select id="f_qual">${QUAL.map((q,i)=>`<option value="${i}" ${+D.qual===i?'selected':''}>${q[0]}</option>`).join('')}</select></label>
   <label class="field">対応可能な夜勤回数<select id="f_nav">${NAVAIL.map((t,i)=>`<option value="${i}" ${+D.navail===i?'selected':''}>${t}</option>`).join('')}</select></label></div>
   <p class="note">職員番号は、回答を一人ずつ区別するために使います。答え直すときも同じ職員番号を入れてください。経験年数・経験部署・夜勤回数は点数には入りません。</p>`}
- else if(st.spec){body='<p class="muted" style="margin:0 0 6px">経験のある領域をタップすると、3つの小項目が出ます。それぞれ「経験がない」〜「人に教えられる」の5段階から選んでください。経験のない領域はそのままで大丈夫です。</p>'+SPEC.map(q=>`<div class="q"><label class="spchk"><input type="checkbox" data-sp="${esc(q[0])}" ${has(q[0])?'checked':''}>${esc(q[1])}</label><div class="spsub" data-spo="${esc(q[0])}" style="${has(q[0])?'':'display:none'}">${(SPSUB[q[0]]||[]).map(sq=>`<p class="sqt">${esc(sq[1])}</p><div class="opts four sp5">${SC4.map((t,v)=>`<label class="opt"><input type="radio" name="${esc(sq[0])}" value="${v}" ${has(sq[0])&&+D.a[sq[0]]===v?'checked':''}><small>${v+1}</small>${lbl(t)}</label>`).join('')}</div>`).join('')}</div></div>`).join('')}
+ else if(st.spec){body='<p class="muted" style="margin:0 0 6px">経験のある領域をタップすると、3つの小項目が出ます。それぞれ「経験がない」〜「人に教えられる」の5段階から選んでください。経験のない領域はそのままで大丈夫です。</p>'+SPEC.map(q=>`<div class="q"><label class="spchk"><input type="checkbox" data-sp="${esc(q[0])}" ${has(q[0])?'checked':''}>${esc(q[1])}</label><div class="spsub" data-spo="${esc(q[0])}" style="${has(q[0])?'':'display:none'}">${(SPSUB[q[0]]||[]).map(sq=>`<p class="sqt">${esc(sq[1])}</p><div class="opts four sp5">${SC4.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(sq[0])}" value="${v}" ${has(sq[0])&&+D.a[sq[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div>`).join('')}</div></div>`).join('')}
  else if(st.lv){body='<p class="muted" style="margin:0 0 6px">今のあなたに最も近い姿を選んでください（Ⅰ〜Ⅴは臨床能力評価表のレベルに対応しています）。</p>'+st.lv.map(q=>qHTML(q,['まだ当てはまらない',...q[2]],{lvl:1})).join('')}
  else{body=st.q.map(q=>q[0]==='nt1'?qHTML(q,SC_N1):qHTML(q,st.sc)).join('')}
  const TOTQ=BASIC.length+LVALL.length+NIGHT.length+1;
@@ -648,7 +708,7 @@ function vAssess(id){
  $('#prev').onclick=()=>go(step-1);if($('#next'))$('#next').onclick=()=>go(step+1);
  if($('#fin'))$('#fin').onclick=()=>{sync();if(!D.sid||!D.name){$('#msg').innerHTML='<p style="color:var(--bad)">「1. 基本情報・経験」で職員番号と氏名を入力してください。</p>';return}
   const rec={...D};delete rec._for;rec.updated=new Date().toISOString().slice(0,10);delete rec.sample;
-  if(MODE==='r'){const old=S.nurses[0];if(old){const so=score(old);rec.prev={p:Math.round(so.sum*10),d:old.updated,eq:[...gearOn(so)]}}rec.id=rec.sid;rec.sent=false;S.nurses=[rec];save();D=null;step=0;location.hash='mine';return}if(rec.sid){rec.id=rec.sid;S.nurses=S.nurses.filter(x=>x.id!==rec.id&&x.sid!==rec.sid&&x.id!==D.id)}if(!rec.id)rec.id=uid();S.nurses=S.nurses.filter(x=>x.id!==rec.id);S.nurses.push(rec);save();D=null;step=0;location.hash="nurse-"+rec.id};
+  if(MODE==='r'){const old=S.nurses[0];if(old){const so=score(old);rec.prev={p:Math.round(so.sum*10),d:old.updated,eq:[...gearOn(so)]}}addMyHist(old,rec);rec.id=rec.sid;rec.sent=false;S.nurses=[rec];save();D=null;step=0;location.hash='mine';return}if(rec.sid){rec.id=rec.sid;S.nurses=S.nurses.filter(x=>x.id!==rec.id&&x.sid!==rec.sid&&x.id!==D.id)}if(!rec.id)rec.id=uid();S.nurses=S.nurses.filter(x=>x.id!==rec.id);S.nurses.push(rec);save();D=null;step=0;location.hash="nurse-"+rec.id};
 }
 function skillCatalog(){const L=[];AX.forEach((a,i)=>L.push({id:'ax:'+i,label:a.n,kind:'ax',grp:'6つの領域（点数）'}));
  [['専門スキル',SPEC],['基礎スキル',BASIC],['観察・判断力',LVQ.judge],['患者・家族支援力',LVQ.support],['チーム・リーダー力',LVQ.team],['夜勤対応力',[['nt1','夜勤での役割'],...NIGHT]]].forEach(([g,qs])=>qs.forEach(q=>L.push({id:'q:'+q[0],label:shortOf(q),kind:'q',grp:g})));return L}
@@ -810,7 +870,7 @@ function vTrend(){
  <div class="panel"><span>平均の総合力（${MAXT}点）</span><b>${S0.length?r0(t0):'—'} → ${S1.length?r0(t1):'—'}</b>${S0.length&&S1.length?`<em class="${dc(t1-t0,5)}">${sg(t1-t0)}点</em>`:''}</div>
  <div class="panel"><span>2回とも回答した人 ${pairs.length}名の変化</span><b class="tud"><i class="tup">伸びた ${up}</i><i>同じくらい ${flat}</i><i class="tdn">下がった ${dn}</i></b><em class="${dc(pt,5)}">平均 ${pairs.length?sg(pt)+'点':'—'}</em></div></div>
  <div class="grid2"><div class="panel"><h3 style="text-align:center">6つの領域（平均）</h3><div class="fig" id="tR"></div><div class="legend" style="justify-content:center"><span><i style="background:#9aa7b8"></i>前回</span><span><i style="background:#2f7fe0"></i>今回</span></div></div>
- <div class="panel"><h3>領域ごとの変化</h3><table class="ttbl"><thead><tr><th>領域</th><th class="n">前回</th><th class="n">今回</th><th class="n">差</th><th class="n">同じ人の<br>変化</th></tr></thead><tbody>${AX.map((a,i)=>`<tr><td><b>${a.n}</b><span class="tb"><i class="b0" style="width:${Math.max(1,av0[i])}%"></i><i class="b1" style="width:${Math.max(1,av1[i])}%"></i></span></td><td class="n">${r0(av0[i])}</td><td class="n">${r0(av1[i])}</td><td class="n"><b class="${dc(av1[i]-av0[i],3)}">${sg(av1[i]-av0[i])}</b></td><td class="n"><span class="${dc(pd[i],3)}">${pairs.length?sg(pd[i]):'—'}</span></td></tr>`).join('')}</tbody></table>
+ <div class="panel"><h3>領域ごとの変化</h3><table class="ttbl"><thead><tr><th>領域</th><th class="n">前回</th><th class="n">今回</th><th class="n">差</th><th class="n">同じ人の<br>変化</th></tr></thead><tbody>${AX.map((a,i)=>`<tr><td><b>${a.n}</b><span class="tcmp"><i class="b0" style="width:${Math.max(1,av0[i])}%"></i><i class="b1" style="width:${Math.max(1,av1[i])}%"></i></span></td><td class="n">${r0(av0[i])}</td><td class="n">${r0(av1[i])}</td><td class="n"><b class="${dc(av1[i]-av0[i],3)}">${sg(av1[i]-av0[i])}</b></td><td class="n"><span class="${dc(pd[i],3)}">${pairs.length?sg(pd[i]):'—'}</span></td></tr>`).join('')}</tbody></table>
  <p class="muted" style="font-size:12.5px;margin:8px 0 0">各領域100点。「差」は回答した人全体の平均の差、「同じ人の変化」は2回とも回答した人だけで比べた平均の変化です。</p></div></div>
  <div class="grid2"><div class="panel"><h3>伸びた質問</h3>${qList(qUp,'目立って伸びた質問はありません')}</div><div class="panel"><h3>下がった質問</h3>${qList(qDn,'目立って下がった質問はありません')}</div></div>
  <p class="muted" style="font-size:12.5px;margin:-4px 0 14px">質問の変化は、2回とも回答した人の選んだ段階（1〜5）の平均の差です。</p>
