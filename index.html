@@ -305,6 +305,21 @@ body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:1
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr);gap:14px}}
 .gqgoal{display:flex;gap:12px;align-items:center;background:light-dark(#fff7e6,#3d3423);border:1.5px solid #f3c66b;border-radius:14px;padding:10px 14px}.gqgoal .gic{flex:none;width:56px}.gqgoal p{margin:0;font-weight:700;line-height:1.5}.gqgoal .num{font-size:22px;color:#c46a00}.gqgoal span{font-size:13px;color:var(--sub);margin-left:4px}
 .gqr em.lvt{font-size:13px;font-weight:700;line-height:1.3;font-family:inherit;padding:6px 10px;border-radius:99px;background:var(--lc);color:var(--lt);border:0;white-space:nowrap;display:inline-block;min-width:0}
+.ladopts{display:grid;gap:6px}.ladopts label.opt{justify-content:flex-start;text-align:left;font-size:14.5px;line-height:1.45;padding:10px 12px;min-height:0}
+.lado{margin:8px 0 2px;font-size:12.5px;color:var(--sub)}.lado summary{cursor:pointer;font-weight:600}.lado ol{margin:6px 0 0;padding-left:1.4em;line-height:1.6}
+.ldtxt{display:block;font-size:12px;color:var(--sub);font-weight:500;margin-top:2px}
+.ladcmp{display:flex;align-items:center;gap:12px}.ladcmp div{flex:1;background:var(--soft);border-radius:12px;padding:8px 12px}.ladcmp span{display:block;font-size:12.5px;color:var(--sub);font-weight:700}.ladcmp b{font-size:20px}.ladcmp i{font-style:normal;color:var(--sub);font-weight:800}
+.tkpi.lk4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ltbl th,.ltbl td{text-align:center}.ltbl tbody th{text-align:left;white-space:nowrap}.ltbl tbody th small{display:block;font-size:11px;color:var(--sub);font-weight:500}
+.ltbl td.leq{background:light-dark(#e4eefb,#1f3352);font-weight:800;box-shadow:inset 0 0 0 2px #2f7fe0}.ltbl td.lup{background:light-dark(#e3f6f1,#1d3a35);color:light-dark(#0e7f70,#5fd6c3);font-weight:700}.ltbl td.ldn{background:light-dark(#fdeeea,#3e2a2a);color:light-dark(#c4513c,#f5a596);font-weight:700}
+.lgrp th{font-size:11.5px;line-height:1.25;white-space:normal}.lgrp td{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}.lgrp td.lbelow{color:var(--bad);font-weight:800}
+.lvdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lc);margin-right:4px;vertical-align:0}
+.lchips{display:inline-flex;gap:3px}.lchips i{font-style:normal;font-size:11px;font-weight:700;width:24px;text-align:center;padding:2px 0;border-radius:6px;background:var(--lc);color:var(--lt)}
+.lfil{display:flex;gap:6px;flex-wrap:wrap}.lfil button{border-radius:99px;padding:6px 14px;font-size:13px}.lfil button.on{background:var(--hot);color:#fff;border-color:var(--hot)}
+@media(max-width:760px){.tkpi.lk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.spnote{background:light-dark(#fff7e6,#3d3423);border:2px solid #f3b23c;border-radius:14px;padding:12px 16px;margin:0 0 12px}.spnote p{margin:0;font-size:14.5px;line-height:1.7}.spnote .sph{font-size:17px;font-weight:800;color:light-dark(#9a5a00,#ffd27a);margin-bottom:4px}.spnote .sph::before{content:"！";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f3b23c;color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
+.spwarn{background:light-dark(#fdeeea,#3e2a2a);color:light-dark(#b2402c,#f5a596);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px;margin:0 0 10px}
+.spchk{display:flex!important;align-items:center;gap:10px}.spchk span{flex:1}.spchk .spon{display:none;font-style:normal;font-size:12px;font-weight:800;color:#fff;background:#2f7fe0;border-radius:99px;padding:3px 10px;white-space:nowrap}.spchk:has(input:checked) .spon{display:inline-block}.spchk:has(input:checked){background:light-dark(#e9f2fd,#20314f);border-radius:10px}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.grid2,.ga{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media(max-width:600px){.fig{min-height:320px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.6em}table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
@@ -318,6 +333,7 @@ body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:1
     <a href="#home" data-r="home">ホーム</a>
     <a href="#list" data-r="list">組織・一覧</a>
     <a href="#analysis" data-r="analysis">部署のスキル分析</a>
+    <a href="#ladder" data-r="ladder">ラダー</a>
     <a href="#trend" data-r="trend">経時変化</a>
     <a href="#status" data-r="status">回答状況</a>
     <a href="#settings" data-r="settings">設定・データ</a>
@@ -330,10 +346,10 @@ body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:1
 {
 const AX=[{k:'basic',n:'基礎スキル',s:'基礎'},{k:'spec',n:'専門スキル',s:'専門'},{k:'judge',n:'観察・判断力',s:'観察判断'},{k:'support',n:'患者・家族支援力',s:'患者家族'},{k:'team',n:'チーム・リーダー力',s:'チーム'},{k:'night',n:'夜勤対応力',s:'夜勤'}];
 const MAXT=AX.length*100;
-const SC4=['経験がない','まだ自信がない','先輩と一緒ならできる','一人でできる','人に教えられる'];
-const SC_N1=['まだない','見習い中','一人で夜勤できる','ときどきリーダーをする','いつもリーダーを任される'];
+const SC4=['経験がない','まだ自信がない','先輩と一緒ならできる','一人でできる','指導できる'];
+const SC_N1=['まだない','見習い中','一人で夜勤できる','リーダーができる','リーダー業務を指導できる'];
 const SC_TECH=SC4,SC_SPEC=SC4,SC_SKILL=SC4,SC_NIGHT=SC_N1;
-const BRK={'経験がない':['経験が','ない'],'まだ自信がない':['まだ自信','がない'],'先輩と一緒ならできる':['先輩と一緒','ならできる'],'一人でできる':['一人で','できる'],'人に教えられる':['人に','教えられる'],'一人で夜勤できる':['一人で','夜勤できる'],'ときどきリーダーをする':['ときどき','リーダー','をする'],'いつもリーダーを任される':['いつも','リーダーを','任される']};
+const BRK={'経験がない':['経験が','ない'],'まだ自信がない':['まだ自信','がない'],'先輩と一緒ならできる':['先輩と一緒','ならできる'],'一人でできる':['一人で','できる'],'指導できる':['指導','できる'],'一人で夜勤できる':['一人で','夜勤できる'],'リーダーができる':['リーダーが','できる'],'リーダー業務を指導できる':['リーダー','業務を','指導できる']};
 const lbl=t=>(BRK[t]||[t]).map(x=>`<span class="ln">${esc(x)}</span>`).join('');
 const ROMAN=['0','1','2','3','4'];
 const BASIC=[['b1','バイタルサインの測定・観察（心電図モニターを含む）'],['b2','採血・注射・点滴（輸液ポンプ・シリンジポンプを含む）'],['b3','薬の取り扱い（内服・インスリン・麻薬・輸血）'],['b4','吸引・酸素吸入・一次救命処置'],['b5','食事・排泄のケア（経管栄養・導尿を含む）'],['b6','清潔ケア・移乗・体位変換'],['b7','傷の処置・床ずれ予防・感染対策'],['b8','看護記録']];
@@ -356,7 +372,33 @@ const QUAL=[['なし',0],['院内認定ナース',8],['特定行為研修修了'
 const NAVAIL=['不可（0回）','月1〜3回','月4〜6回','月7回以上'];
 const ADV={basic:'新人チェックリストでの再確認とOJTでの技術チェック',spec:'関心領域へのローテーションや認定取得の支援',judge:'事例検討・フィジカルアセスメント研修と急変シミュレーション',support:'倫理カンファレンスへの参加と退院支援・意思決定支援の担当',team:'係・リーダー補佐・プリセプターなど役割の付与',night:'夜勤リーダー見習いと夜間急変のシミュレーション訓練'};
 const nsid=v=>String(v??'').replace(/^'/,'').replace(/[０-９Ａ-Ｚａ-ｚ－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/\s/g,'').toUpperCase().slice(0,20);
-const QIDS=()=>[...BASIC,...SPEC,...SPSUBALL,...LVALL,['nt1','夜勤の経験'],...NIGHT];
+const QIDS=()=>[...BASIC,...SPEC,...SPSUBALL,...LVALL,['nt1','夜勤の経験'],...NIGHT,...LADQ];
+// ---------- 臨床能力（ラダー） ----------
+const LADN=['未認定','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'],RN=['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'];
+const LADQ=[['ld1','社会性','組織人として職務規程を守り、自律して行動する力'],['ld2','看護倫理','生命や尊厳・権利を尊重し、責任をもって平等に看護を提供する力'],['ld3','ニーズをとらえる力','患者さんをとらえ、判断し、その人に合った方法を選ぶ力'],['ld4','ケアする力','ケアの実施・評価（PDCA・看護過程の展開）'],['ld5','協働する力','情報を多職種で共有し、ケアの方向性を検討・連携する力'],['ld6','意思決定を支える力','治療や最期の迎え方などで、その人らしい選択を支える力'],['ld7','組織的役割遂行能力','チーム・部署・看護部などの中で役割を果たす力'],['ld8','自己教育・研究能力','自分の技能を高め、看護を科学的に追求する力']];
+const LADS={ld1:['職務規程に沿って行動できる','規律ある行動で、周りのお手本になれる','職務規程に沿って、周りに指導できる','指導に加えて、改善の提案や維持に努められる','組織の内外で、指導・改善提案・維持に努められる'],
+ld2:['倫理綱領を理解し、倫理的な問題に気づける','倫理的な問題に、自分で取り組める','部署の中で、倫理的な問題について教える役割を担える','部署を越えて、組織の中で教育・調整の役割を担える','倫理的な問題について、組織の内外に働きかけられる'],
+ld3:['助言を得て、患者さんや場のニーズをとらえられる','患者さんや場のニーズを、自分でとらえられる','患者さんや場の特性をふまえて、ニーズをとらえられる','いろいろな情報を統合して、ニーズをとらえられる','情報の関連や意味までふまえて、ニーズをとらえられる'],
+ld4:['助言を得ながら、安全な看護を実践できる','患者さんや場に応じた看護を実践できる','患者さんや場の特性をふまえた看護を実践できる','さまざまな技術を選び・応用して看護を実践できる','最新の知見を取り入れ、創造的な看護を実践できる'],
+ld5:['関係者と情報を共有できる','必要な関係者を見きわめて、情報交換できる','患者さん・家族や多職種と連携できる','多職種の力を調整して連携できる','複雑なニーズに向けて、多職種の力を引き出し連携に活かせる'],
+ld6:['患者さんや周りの人の意向を知ることができる','患者さんや周りの人の意向を、看護に活かせる','意思決定に必要な情報提供や、話し合いの場づくりができる','意思決定に伴う気持ちのゆらぎを共有し、選択を尊重できる','複雑な意思決定で、多職種も含めた調整役を担える'],
+ld7:['チームメンバーや簡単な係の役割を果たせる','基準・手順を守り、日々の業務でリーダーシップがとれる','チームリーダーや、工夫が求められる係の役割を果たせる','専門的・指導的な役割（学生指導・教育委員など）を果たし、部署の課題を明らかにできる','所属を超えて看護部や法人の役割を果たし、部署の課題を解決に導ける'],
+ld8:['指導を受けて自分の課題を見つけ、自主的に学習できる','自分の課題を明らかにし、達成に向けて学習できる','積極的に学び、新人や学生の指導役を担える','目指す方向に向けて主体的に研究に取り組み、後輩のお手本になれる','専門領域を自ら深め、研究の中心となり、部署の教育役を担える']};
+const LADO={ld1:['組織人としての自覚を持ち、法人の職務規程に沿った行動ができる','組織人として、法人の職務規程に沿った規律的行動がとれ、ロールモデルとなる行動ができる','組織人としての行動がとれ、法人の職務規程に沿って指導することができる','組織人として法人の職務規程に沿って指導･改善提案･維持に努めることができる','組織内外にかかわらず組織人として、指導･改善提案･維持に努めることができる'],
+ld2:['日本看護協会の「看護者の倫理綱領」を理解し、倫理的問題に気づくことができる','倫理的問題に対し、取り組むことができる','所属する部署内で、倫理的問題に対して、教育的な役割を果たすことができる','倫理的問題に対して、所属する組織の中で横断的に教育･調整の役割を果たすことができる','倫理的問題に対し、組織内外に働きかけることができる'],
+ld3:['助言を得てケアの受け手や状況（場）のニーズをとらえる','ケアの受け手や状況（場）のニーズを自らとらえる','ケアの受け手や状況（場）の特性をふまえたニーズをとらえる','ケアの受け手や状況（場）を統合しニーズをとらえる','ケアの受け手や状況（場）の関連や意味をふまえニーズをとらえる'],
+ld4:['助言を得ながら、安全な看護を実践する','ケアの受け手や状況（場）に応じた看護を実践する','ケアの受け手や状況（場）の特性をふまえた看護を実践する','様々な技術を選択・応用し看護を実践する','最新の知見を取り入れた創造的な看護を実践する'],
+ld5:['関係者と情報共有ができる','看護の展開に必要な関係者を特定し、情報交換ができる','ケアの受け手やその関係者、多職種と連携ができる','ケアの受け手を取り巻く多職種の力を調整し連携できる','ケアの受け手の複雑なニーズに対応できるように、多職種の力を引き出し連携に活かす'],
+ld6:['ケアの受け手や周囲の人々の意向を知る','ケアの受け手や周囲の人々の意向を看護に活かすことができる','ケアの受け手や周囲の人々に意思決定に必要な情報提供や場の設定ができる','ケアの受け手や周囲の人々の意思決定に伴うゆらぎを共有でき、選択を尊重できる','複雑な意思決定プロセスにおいて、多職種も含めた調整的役割を担うことができる'],
+ld7:['責任の最も軽い、難易度の最も低い、軽微な組織の役割を果たす。看護チームでは、フォロアーやチームメンバーの役割、各部署の係としては簡単なルーチンの係の役割を遂行できる','組織の一員としての役割が理解でき、部署の目標達成に向けて、基準や手順を遵守した行動が取れる。日々の看護業務においてリーダーシップがとれる','所属する職場で、組織的役割が遂行できる。看護チームでは、チームリーダーやコーディネーターの役割、部署での係としては創造的能力を要求される係の役割を遂行できる','所属する職場で、特殊なまたは専門的な能力を必要とされる役割、または指導的な役割（学生指導、業務改善係、学習会係、教育委員、医療安全係など）を遂行できる。看護単位の課題の明確化ができる','所属を超え、看護部や法人から求められる役割を遂行できる。看護単位の課題に対し、具体的解決を図ることができる'],
+ld8:['自己の課題を指導によって発見し、自主的な学習に取り組むことができる','自己の課題を明確化し、達成に向けた学習活動を展開することができる','自己の学習活動に積極的に取り組むとともに、新人や看護学生に対する指導的な役割を実践することができる','自己のキャリア開発に関して目指す方向に主体的に研究に取り組み、後輩のロールモデルとなることができる','単独で専門領域や高度な看護技術等についての自己教育活動を展開することができる。主となり研究活動を実践できる。看護単位における教育的役割がとれる']};
+const LAD_RATE=0.8;
+// 回答からのラダーの目安：8割（8項目中7項目）以上が届いている一番高いレベル（1〜5）。未回答があれば null
+function ladEst(n){const v=LADQ.map(q=>n.a[q[0]]).filter(x=>x!=null&&x!=='').map(Number);if(v.length<LADQ.length)return null;const need=Math.ceil(LADQ.length*LAD_RATE-1e-9);let e=1;for(let L=1;L<=5;L++)if(v.filter(x=>x>=L-1).length>=need)e=L;return e}
+const ladHas=n=>n.lad!=null&&n.lad!==''&&!isNaN(+n.lad);
+const ladMsg=g=>g==null?'取得ラダーか臨床能力の回答が未入力です':g>0?`取得より${g}段階上の目安です（ステップアップの候補）`:g<0?`取得より${-g}段階下の目安です（振り返り・支援の候補）`:'取得と目安が一致しています';
+function ladGap(n){const e=ladEst(n);if(e==null||!ladHas(n))return null;return e-(+n.lad)}
+
 const GROUPS=['急性期・集中病棟','急性期・一般病棟','急性期・外来その他','精神科・病棟','精神科・外来','地域包括ケア・病棟','地域包括ケア・外来その他','回復期リハ・病棟','回復期リハ・外来その他','訪問看護'];
 const GW={'急性期・集中病棟':[2,1,3,2,2,3],'急性期・一般病棟':[2,2,2,1,2,2],'急性期・外来その他':[2,2,2,2,3,0],'精神科・病棟':[2,2,2,1,3,2],'精神科・外来':[2,2,2,1,3,0],'地域包括ケア・病棟':[2,2,1,1,3,2],'地域包括ケア・外来その他':[2,2,2,1,3,0],'回復期リハ・病棟':[2,2,1,1,3,1],'回復期リハ・外来その他':[2,2,1,1,3,0],'訪問看護':[3,1,2,3,3,0]};
 const DEF_DEPT=[
@@ -408,7 +450,8 @@ function sample(){
   LVALL.forEach(q=>a[q[0]]=pick(1.1+2.6*g+(q[0][0]==='m'?-.4:0)));
   a.nt1=Math.min(4,Math.floor(g*4.6));NIGHT.forEach(q=>a[q[0]]=pick(.8+2.8*g));
   const q=yrs>12&&rnd()<.4?(rnd()<.5?3:2):(yrs>6&&rnd()<.3?1:0);
-  return{id:'S'+(10001+i),sid:String(10001+i),name:nm,dept:d.name,years:yrs,deptCount:1+Math.floor(rnd()*Math.min(4,yrs/4+1)),curYears:Math.max(1,Math.floor(yrs*rnd())),qual:q,navail:d.w[5]===0&&rnd()<.3?0:rnd()<.12?0:1+Math.floor(rnd()*3),a,sample:true,updated:'2026-11-01'}})}
+  {let s2=i*7919+17;const r2=()=>(s2=s2*16807%2147483647)/2147483647;const base=Math.min(4,Math.max(0,Math.floor(yrs/4)));var lad=Math.max(0,Math.min(5,base+(r2()<.3?-1:r2()<.25?1:0)+(yrs<1?0:0)));LADQ.forEach(q=>a[q[0]]=Math.max(0,Math.min(4,base-1+Math.round(r2()*2.2-.4)+(q[0]==='ld8'?-1:0))))}
+  return{lad,id:'S'+(10001+i),sid:String(10001+i),name:nm,dept:d.name,years:yrs,deptCount:1+Math.floor(rnd()*Math.min(4,yrs/4+1)),curYears:Math.max(1,Math.floor(yrs*rnd())),qual:q,navail:d.w[5]===0&&rnd()<.3?0:rnd()<.12?0:1+Math.floor(rnd()*3),a,sample:true,updated:'2026-11-01'}})}
 S=load();
 if(!S||!S.nurses){S={v:2,depts:JSON.parse(JSON.stringify(DEF_DEPT)),nurses:[],stay:8};S.nurses=MODE==='r'?[]:sample();if(MODE==='a')S.roster=sampleRoster();save()}
 if(MODE==='a'&&!S.depts.some(d=>d.group)){S.depts=JSON.parse(JSON.stringify(DEF_DEPT));S.nurses=S.nurses.filter(n=>!n.sample).concat(sample());save()}
@@ -468,19 +511,19 @@ function vList(){
  $('#tbl').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)location.hash='nurse-'+tr.dataset.id};
  $('#tbl').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)location.hash='nurse-'+tr.dataset.id}};
 }
-function encodeCode(n){const o={id:n.id,sid:n.sid,name:n.name,dept:n.dept,years:n.years,deptCount:n.deptCount,curYears:n.curYears,qual:n.qual,navail:n.navail,a:n.a,updated:n.updated};return'NSK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
+function encodeCode(n){const o={id:n.id,sid:n.sid,name:n.name,dept:n.dept,years:n.years,deptCount:n.deptCount,curYears:n.curYears,qual:n.qual,navail:n.navail,lad:n.lad,a:n.a,updated:n.updated};return'NSK1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
 function decodeCodes(t){const m=t.match(/NSK1:[A-Za-z0-9+/=]+/g)||[];let c=0;m.forEach(k=>{try{const o=JSON.parse(decodeURIComponent(escape(atob(k.slice(5)))));if(!o||typeof o.name!=='string'||!o.name.trim())return;
  const a={};Object.keys(o.a||{}).forEach(q=>{const v=+o.a[q];if(!isNaN(v))a[q]=Math.max(0,Math.min(4,v))});
- const rec={id:String(o.id||uid()).slice(0,40),sid:nsid(o.sid),name:o.name.slice(0,60),dept:String(o.dept||'').slice(0,60),years:+o.years||0,deptCount:+o.deptCount||1,curYears:+o.curYears||0,qual:Math.max(0,Math.min(QUAL.length-1,+o.qual||0)),navail:Math.max(0,Math.min(3,+o.navail||0)),a,updated:String(o.updated||'').slice(0,10)};
+ const rec={id:String(o.id||uid()).slice(0,40),sid:nsid(o.sid),name:o.name.slice(0,60),dept:String(o.dept||'').slice(0,60),years:+o.years||0,deptCount:+o.deptCount||1,curYears:+o.curYears||0,qual:Math.max(0,Math.min(QUAL.length-1,+o.qual||0)),navail:Math.max(0,Math.min(3,+o.navail||0)),lad:(o.lad===''||o.lad==null||isNaN(+o.lad))?'':Math.max(0,Math.min(5,+o.lad)),a,updated:String(o.updated||'').slice(0,10)};
  const k2=S.nurses.findIndex(x=>x.id===rec.id);if(k2>=0)S.nurses[k2]=rec;else S.nurses.push(rec);c++}catch(e){}});save();return c}
 const CFG=window.NSK_CONFIG||{};const IN_ART=!!(window.claude&&window.claude.use);
 const gasUrl=()=>IN_ART?'':String(S.gasUrl||CFG.gasUrl||'').trim();
-function sheetRow(n){const s=score(n);const r={id:n.id,'職員番号':n.sid||'','氏名':n.name,'所属部署':n.dept,'部署グループ':grpOf(n.dept),'経験年数':n.years,'経験部署数':n.deptCount,'現部署年数':n.curYears,'資格':QUAL[n.qual||0][0],'夜勤可能回数':NAVAIL[+n.navail||0],'更新日':n.updated};
- QIDS().forEach(q=>{const v=n.a[q[0]];r[q[0]+'｜'+shortOf(q)]=v==null||v===''?'':Math.round(+v*100)/100});AX.forEach((a,i)=>r[a.n]=r0(s.arr[i]));r['総合力（'+MAXT+'点）']=r0(s.sum);return r}
+function sheetRow(n){const s=score(n);const r={id:n.id,'職員番号':n.sid||'','氏名':n.name,'所属部署':n.dept,'部署グループ':grpOf(n.dept),'経験年数':n.years,'経験部署数':n.deptCount,'現部署年数':n.curYears,'資格':QUAL[n.qual||0][0],'夜勤可能回数':NAVAIL[+n.navail||0],'取得ラダー':ladHas(n)?LADN[+n.lad]:'','更新日':n.updated};
+ QIDS().forEach(q=>{const v=n.a[q[0]];r[q[0]+'｜'+shortOf(q)]=v==null||v===''?'':Math.round(+v*100)/100});AX.forEach((a,i)=>r[a.n]=r0(s.arr[i]));r['総合力（'+MAXT+'点）']=r0(s.sum);{const e=ladEst(n);r['回答からのラダーの目安']=e?RN[e-1]:''}return r}
 async function sendSheet(n){const u=gasUrl();if(!u)throw new Error('nourl');const res=await fetch(u,{method:'POST',body:JSON.stringify({row:sheetRow(n)})});const j=await res.json();if(!j.ok)throw new Error(j.error||'ng');return true}
 function fromSheetRow(o){const a={};Object.keys(o).forEach(k=>{if(k.includes('｜')){const v=o[k];if(v!==''&&v!=null&&!isNaN(+v))a[k.split('｜')[0]]=Math.max(0,Math.min(4,+v))}});
  const tx=v=>String(v??'').replace(/^'/,'');
- return{id:tx(o.id).slice(0,40),sid:nsid(o['職員番号']),name:tx(o['氏名']).slice(0,60),dept:tx(o['所属部署']).slice(0,60),years:+o['経験年数']||0,deptCount:+o['経験部署数']||1,curYears:+o['現部署年数']||0,qual:Math.max(0,QUAL.findIndex(q=>q[0]===o['資格'])),navail:Math.max(0,NAVAIL.indexOf(o['夜勤可能回数'])),updated:tx(o['更新日']).slice(0,10),recv:tx(o['受信日時']),per:tx(o['回答期間']),a,src:'sheet'}}
+ return{id:tx(o.id).slice(0,40),sid:nsid(o['職員番号']),name:tx(o['氏名']).slice(0,60),dept:tx(o['所属部署']).slice(0,60),years:+o['経験年数']||0,deptCount:+o['経験部署数']||1,curYears:+o['現部署年数']||0,qual:Math.max(0,QUAL.findIndex(q=>q[0]===o['資格'])),navail:Math.max(0,NAVAIL.indexOf(o['夜勤可能回数'])),updated:tx(o['更新日']).slice(0,10),recv:tx(o['受信日時']),per:tx(o['回答期間']),lad:(i=>i<0?'':i)(LADN.indexOf(tx(o['取得ラダー']))),a,src:'sheet'}}
 async function loadSheet(){const u=gasUrl(),k=S.gasKey;if(!u||!k)throw new Error('受付URLと管理者パスワードを入力してください');let j;
  try{const res=await fetch(u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(k)+'&t='+Date.now(),{cache:'no-store'});j=await res.json()}catch(e){throw new Error('スプレッドシートに接続できませんでした。通信状況と受付URLを確認してください')}
  if(!j.ok)throw new Error(j.error==='key'?'管理者パスワードが違います':'読み込みに失敗しました');
@@ -513,7 +556,7 @@ function syncBar(){if(MODE!=='a'||!gasUrl())return'';return`<div class="tools" s
 function bindSync(){const b=$('#sync');if(b)b.onclick=async()=>{b.disabled=true;$('#sbm').textContent='読み込み中…';try{await loadSheet();route()}catch(e){$('#sbm').textContent=e.message;b.disabled=false}}}
 const RANKS=[[0,'見習いモリンちゃん'],[20,'一人前モリンちゃん'],[40,'頼れるモリンちゃん'],[60,'スーパーモリンちゃん'],[80,'レジェンドモリンちゃん']];
 const GEAR=[{k:'basic',n:'金の聴診器'},{k:'spec',n:'はかせの帽子'},{k:'judge',n:'観察ルーペ'},{k:'support',n:'ハートのバッジ'},{k:'team',n:'リーダーマント'},{k:'night',n:'夜勤ランタン'}];
-const GEAR_AT=70;
+const GEAR_AT=80;
 const lvOf=sum=>Math.max(1,Math.min(100,Math.round(sum/6)));const rankOf=lv=>RANKS.filter(r=>lv>=r[0]).pop()[1];
 const fmtP=v=>Math.round(v).toLocaleString('ja-JP');
 const gearOn=s=>new Set(AX.map((a,i)=>s.arr[i]>=GEAR_AT?a.k:null).filter(Boolean));
@@ -613,7 +656,7 @@ function histHTML(n){const H=(S.myh||[]).slice();if(!H.length)H.push(hEntry(n));
  <p class="muted" style="font-size:12.5px;margin:6px 0 0">記録はこの端末に保存されています。同じ端末・同じブラウザで答えると、記録がつながります。</p></div>`}
 
 function questHTML(n){const Q=quests(n);if(!Q.list.length)return'';const g=Q.goal;
- const head=g&&g.need>0?`<div class="gqgoal">${gearIcon(g.k,false)}<p><b>${AX[g.ai].n}</b>は、あと <b class="num">${fmtP(g.need)}</b> で<br>「${g.gear.n}」をゲット！</p></div>`:`<div class="gqgoal"><p>すべての装備をゲットしています！<br>次は「人に教えられる」を目指しましょう。</p></div>`;
+ const head=g&&g.need>0?`<div class="gqgoal">${gearIcon(g.k,false)}<p><b>${AX[g.ai].n}</b>は、あと <b class="num">${fmtP(g.need)}</b> で<br>「${g.gear.n}」をゲット！</p></div>`:`<div class="gqgoal"><p>すべての装備をゲットしています！<br>次は「指導できる」を目指しましょう。</p></div>`;
  return`<div class="panel gq"><h3>スキルアップのヒント</h3>${head}
  <p class="muted" style="margin:12px 0 2px;font-size:13px;font-weight:700">たとえば、こんなところを1段階上げると近づきます</p>${Q.list.map(x=>`<div class="gqr"><span class="tag">${esc(x.ax)}</span><b>${esc(x.q[1])}</b><span class="muted">今：${esc((x.q[0]==='nt1'?SC_N1:SC4)[x.v])}</span><em class="lvt lvg${x.tv}">${esc(x.to)}</em></div>`).join('')}</div>`}
 function vNurse(id){
@@ -621,10 +664,10 @@ function vNurse(id){
  const s=score(n);const ord=s.arr.map((v,i)=>i).sort((a,b)=>s.arr[b]-s.arr[a]);const top=ord.slice(0,2),low=ord.slice(-2).reverse();
  const others=S.nurses.filter(x=>x.id!==id);
  const sum=s.arr.reduce((x,y)=>x+y,0);
- const secs=[{t:'基礎スキル',q:BASIC,st:1},{t:'専門スキル',q:SPEC,st:2,only:true},{t:'観察・判断力',q:LVQ.judge,st:3},{t:'患者・家族支援力',q:LVQ.support,st:4},{t:'チーム・リーダー力',q:LVQ.team,st:5},{t:'夜勤対応力',q:[['nt1'],...NIGHT],st:6}];
+ const secs=[{t:'基礎スキル',q:BASIC,st:1},{t:'専門スキル',q:SPEC,st:2,only:true},{t:'観察・判断力',q:LVQ.judge,st:3},{t:'患者・家族支援力',q:LVQ.support,st:4},{t:'チーム・リーダー力',q:LVQ.team,st:5},{t:'夜勤対応力',q:[['nt1'],...NIGHT],st:6},{t:'臨床能力（ラダー）',q:LADQ,st:7,lad:true}];
  const dots=(v,c,lv)=>{const mx=3;return`<span class="dots" aria-label="レベル${v}">${Array.from({length:mx},(_,k)=>k+1).map(k=>k===v?`<i class="on" style="background:${c}">${v}</i>`:'<i></i>').join('')}</span>`};
  const secHTML=(x,si)=>{let items=x.q.map((q,i)=>({q,i,v:n.a[q[0]]}));if(x.only)items=items.filter(o=>o.v!=null&&o.v!=='');
-  const rows=items.map(({q,v})=>{const sc=q[0]==='nt1'?SC_N1:SC4;const has=v!=null&&v!=='';const vv=Math.max(0,Math.min(4,Math.round(+v||0)));return`<div class="sk lvg${has?vv:'x'}"><div class="pill">${esc(shortOf(q))}</div><span class="lvt">${has?esc(sc[vv]):'未回答'}</span></div>`}).join('');
+  const rows=x.lad?items.map(({q,v})=>{const has=v!=null&&v!=='';const vv=Math.max(0,Math.min(4,Math.round(+v||0)));return`<div class="sk lvg${has?vv:'x'}"><div class="pill">${esc(q[1])}<small class="ldtxt">${has?esc(LADS[q[0]][vv]):'未回答'}</small></div>${MODE==='a'&&has?`<span class="lvt">${RN[vv]}</span>`:''}</div>`}).join(''):items.map(({q,v})=>{const sc=q[0]==='nt1'?SC_N1:SC4;const has=v!=null&&v!=='';const vv=Math.max(0,Math.min(4,Math.round(+v||0)));return`<div class="sk lvg${has?vv:'x'}"><div class="pill">${esc(shortOf(q))}</div><span class="lvt">${has?esc(sc[vv]):'未回答'}</span></div>`}).join('');
   return`<div class="panel skl"><div class="hd"><b>${x.t}</b><span class="cnt">${items.length}</span></div>${rows||'<p class="muted" style="text-align:center">まだ登録された領域がありません</p>'}
   ${MODE==='a'?'':`<button class="redo" data-step="${x.st}">✎ この項目を答え直す</button>`}</div>`};
  app.innerHTML=`<section class="hero"><p class="adm" style="margin:0 0 8px;text-align:left"><a href="#list" style="color:#fff">← 一覧へ戻る</a></p><span class="name">${esc(n.name)}</span><p style="margin:10px 0 0;font-weight:700">総合力</p>
@@ -634,6 +677,7 @@ function vNurse(id){
  <div class="tools adm" style="justify-content:center"><span class="muted">比較：</span><select id="c1" aria-label="比較する看護師1"><option value="">比較なし</option>${others.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select><select id="c2" aria-label="比較する看護師2"><option value="">比較なし</option>${others.map(o=>`<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('')}</select></div>
  <div class="legend" id="lg" style="justify-content:center"></div></div>
  <div style="display:grid;gap:18px"><div class="panel"><div class="sgrid">${AX.map((ax,i)=>`<div class="${low.includes(i)&&s.arr[i]<60?'low':''}"><span>${ax.n}</span><b>${r0(s.arr[i])}</b></div>`).join('')}</div></div>
+ ${(()=>{const e=ladEst(n),g=ladGap(n);return`<div class="panel adm ladp"><h3 style="margin:0 0 8px">臨床能力（ラダー）</h3><div class="ladcmp"><div><span>取得</span><b>${ladHas(n)?(+n.lad?'ラダー'+LADN[+n.lad]:'未認定'):'未回答'}</b></div><i>⇔</i><div><span>回答からの目安</span><b>${e?'ラダー'+RN[e-1]:'未回答'}</b></div></div><p class="${g==null?'muted':g>0?'tup':g<0?'tdn':''}" style="margin:8px 0 0;font-weight:700">${ladMsg(g)}</p><p class="muted" style="font-size:12.5px;margin:4px 0 0">目安は、8項目のうち8割（7項目）以上が届いている一番高いレベルです。</p></div>`})()}
  <div class="panel adm"><h3 style="margin:0 0 8px">強み</h3><p style="margin:0">${top.map(i=>`<b>${AX[i].n}</b>（${r0(s.arr[i])}点）`).join('、')}</p>
  <h3 style="margin:16px 0 8px">育成の課題と打ち手</h3><ul style="margin:0;padding-left:1.2em">${low.map(i=>`<li><b>${AX[i].n}</b>（${r0(s.arr[i])}点）：${ADV[AX[i].k]}</li>`).join('')}</ul>
 </div></div></div>
@@ -664,14 +708,16 @@ function vNurse(id){
   $('#dy').onclick=()=>{S.nurses=S.nurses.filter(x=>x.id!==id);save();location.hash='list'};$('#dn').onclick=()=>$('#delbox').innerHTML=''};
 }
 let D=null,step=0;
+const curPer=()=>(S.period&&(S.period.start||S.period.end))?perLabel(S.period):'';
+const isNewRound=()=>MODE==='r'&&!!S.nurses[0]&&(S.nurses[0].per||'')!==curPer();
 function vAssess(id){
  if(MODE==='r'&&pState()!=='open'){$('#app').innerHTML=`<div class="panel" style="max-width:640px">${periodBanner()}<p>回答期間中に、もう一度このページを開いてください。${S.nurses[0]?'<a href="#mine">前回の結果を見る</a>':''}</p></div>`;return}
  const ex=id&&S.nurses.find(x=>x.id===id);
- if(!D||D._for!==(id||'new'))D=ex?JSON.parse(JSON.stringify(ex)):{id:null,name:'',dept:S.depts[0]?.name||'',years:'',deptCount:1,curYears:'',qual:0,navail:2,a:{}};D._for=id||'new';if(!ex&&D._for==='new'&&step>6)step=0;
- const STEPS=[{t:'基本情報・経験',prof:1},{t:'基礎スキル',q:BASIC,sc:SC_TECH},{t:'専門スキル',q:SPEC,sc:SC_SPEC,spec:1},{t:'観察・判断力',q:LVQ.judge,sc:SC4},{t:'患者・家族支援力',q:LVQ.support,sc:SC4},{t:'チーム・リーダー力',q:LVQ.team,sc:SC4},{t:'夜勤対応力',q:[['nt1','夜勤の経験はどのくらいですか？'],...NIGHT],sc:SC4,night:1}];
+ if(!D||D._for!==(id||'new')){const o=MODE==='r'&&!ex?S.nurses[0]:null;D=ex?JSON.parse(JSON.stringify(ex)):o?{id:null,sid:o.sid,name:o.name,dept:o.dept,years:o.years,deptCount:o.deptCount,curYears:o.curYears,qual:o.qual,navail:o.navail,a:{}}:{id:null,name:'',dept:S.depts[0]?.name||'',years:'',deptCount:1,curYears:'',qual:0,navail:2,a:{}}}D._for=id||'new';if(!ex&&D._for==='new'&&step>20)step=0;
+ const STEPS=[{t:'基本情報・経験',prof:1},{t:'基礎スキル',q:BASIC,sc:SC_TECH},{t:'専門スキル',q:SPEC,sc:SC_SPEC,spec:1},{t:'観察・判断力',q:LVQ.judge,sc:SC4},{t:'患者・家族支援力',q:LVQ.support,sc:SC4},{t:'チーム・リーダー力',q:LVQ.team,sc:SC4},{t:'夜勤対応力',q:[['nt1','夜勤の経験はどのくらいですか？'],...NIGHT],sc:SC4,night:1},{t:'臨床能力（ラダー）',lad:1}];
  const LAST=STEPS.length-1;if(step>LAST)step=0;
  const app=$('#app');const has=k=>D.a[k]!=null;
- const answered=st=>st.prof?!!(D.name&&D.sid):st.spec?SPEC.some(q=>has(q[0])):(st.q||st.lv).every(q=>has(q[0]));
+ const answered=st=>st.prof?!!(D.name&&D.sid):st.lad?LADQ.every(q=>has(q[0])):st.spec?SPEC.some(q=>has(q[0])):(st.q||st.lv).every(q=>has(q[0]));
  const qHTML=(q,sc,o={})=>`<div class="q"><p>${esc(o.title||q[1])}</p>${o.sub?`<p class="muted" style="margin:-6px 0 10px;font-size:13px">含まれる内容：${esc(o.sub)}</p>`:''}<div class="opts four sp5" role="radiogroup" aria-label="${esc(o.title||q[1])}">${sc.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(q[0])}" value="${v}" ${has(q[0])&&+D.a[q[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div></div>`;
  const st=STEPS[step];let body='';
  if(st.prof){body=`<div class="fields"><label class="field">職員番号<input id="f_sid" inputmode="numeric" autocomplete="off" value="${esc(D.sid||'')}" placeholder="例：12345"></label><label class="field">氏名<input id="f_name" value="${esc(D.name)}" autocomplete="off"></label>
@@ -679,15 +725,17 @@ function vAssess(id){
   <label class="field">看護師としての経験年数<input id="f_years" type="number" min="0" max="50" value="${esc(D.years)}"></label>
   <label class="field">これまでの経験部署数（現部署含む）<input id="f_dc" type="number" min="1" max="20" value="${esc(D.deptCount)}"></label>
   <label class="field">現部署での経験年数<input id="f_cy" type="number" min="0" max="50" value="${esc(D.curYears)}"></label>
+  <label class="field">現在の臨床能力（ラダー）の取得<select id="f_lad"><option value="" ${ladHas(D)?'':'selected'}>選んでください</option>${LADN.map((t,i)=>`<option value="${i}" ${ladHas(D)&&+D.lad===i?'selected':''}>${i?'ラダー'+t:t}</option>`).join('')}</select></label>
   <label class="field">資格・研修<select id="f_qual">${QUAL.map((q,i)=>`<option value="${i}" ${+D.qual===i?'selected':''}>${q[0]}</option>`).join('')}</select></label>
   <label class="field">対応可能な夜勤回数<select id="f_nav">${NAVAIL.map((t,i)=>`<option value="${i}" ${+D.navail===i?'selected':''}>${t}</option>`).join('')}</select></label></div>
   <p class="note">職員番号は、回答を一人ずつ区別するために使います。答え直すときも同じ職員番号を入れてください。経験年数・経験部署・夜勤回数は点数には入りません。</p>`}
- else if(st.spec){body='<p class="muted" style="margin:0 0 6px">経験のある領域をタップすると、3つの小項目が出ます。それぞれ「経験がない」〜「人に教えられる」の5段階から選んでください。経験のない領域はそのままで大丈夫です。</p>'+SPEC.map(q=>`<div class="q"><label class="spchk"><input type="checkbox" data-sp="${esc(q[0])}" ${has(q[0])?'checked':''}>${esc(q[1])}</label><div class="spsub" data-spo="${esc(q[0])}" style="${has(q[0])?'':'display:none'}">${(SPSUB[q[0]]||[]).map(sq=>`<p class="sqt">${esc(sq[1])}</p><div class="opts four sp5">${SC4.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(sq[0])}" value="${v}" ${has(sq[0])&&+D.a[sq[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div>`).join('')}</div></div>`).join('')}
+ else if(st.spec){body='<div class="spnote"><p class="sph"><b>経験のある領域だけ</b>に答えてください</p><p>経験のある領域にチェックを入れると、3つの小項目が出ます。<br><b>経験のない領域はチェックせず、そのままで大丈夫です</b>（全部の領域に答える必要はありません）。</p></div><p id="spwarn" class="spwarn" style="display:none"></p>'+SPEC.map(q=>`<div class="q"><label class="spchk"><input type="checkbox" data-sp="${esc(q[0])}" ${has(q[0])?'checked':''}><span>${esc(q[1])}</span><em class="spon">経験あり</em></label><div class="spsub" data-spo="${esc(q[0])}" style="${has(q[0])?'':'display:none'}">${(SPSUB[q[0]]||[]).map(sq=>`<p class="sqt">${esc(sq[1])}</p><div class="opts four sp5">${SC4.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(sq[0])}" value="${v}" ${has(sq[0])&&+D.a[sq[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div>`).join('')}</div></div>`).join('')}
  else if(st.lv){body='<p class="muted" style="margin:0 0 6px">今のあなたに最も近い姿を選んでください（Ⅰ〜Ⅴは臨床能力評価表のレベルに対応しています）。</p>'+st.lv.map(q=>qHTML(q,['まだ当てはまらない',...q[2]],{lvl:1})).join('')}
+ else if(st.lad){body='<p class="muted" style="margin:0 0 8px">8つの項目それぞれで、<b>今のあなたが「できている」と言えるもの</b>のうち、一番下のものを選んでください。下にいくほど、より高いレベルの姿です。</p>'+LADQ.map((q,qi)=>`<div class="q ladq"><p>${qi+1}. ${esc(q[1])}</p><p class="muted" style="margin:-6px 0 8px;font-size:13px">${esc(q[2])}</p><div class="opts ladopts" role="radiogroup" aria-label="${esc(q[1])}">${LADS[q[0]].map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(q[0])}" value="${v}" ${has(q[0])&&+D.a[q[0]]===v?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div><details class="lado"><summary>元の文章（臨床能力の目標）を見る</summary><ol>${LADO[q[0]].map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details></div>`).join('')}
  else{body=st.q.map(q=>q[0]==='nt1'?qHTML(q,SC_N1):qHTML(q,st.sc)).join('')}
- const TOTQ=BASIC.length+LVALL.length+NIGHT.length+1;
+ const TOTQ=BASIC.length+LVALL.length+NIGHT.length+1+LADQ.length;
  app.innerHTML=`<div class="grid2 ga"><div>
- <h2>${ex?esc(ex.name)+'さんの回答（答え直し）':'スキルの回答'}</h2><p class="muted">全${TOTQ}問（専門スキルは経験のある領域だけ）・約7分。あてはまるものをタップしてください。</p>
+ <h2>${ex?esc(ex.name)+'さんの回答（答え直し）':'スキルの回答'}</h2><p class="muted">全${TOTQ}問（専門スキルは経験のある領域だけ）・約10分。あてはまるものをタップしてください。</p>
  ${MODE==='r'?`<div class="stepbar"><span>ステップ <b>${step+1}</b> / ${STEPS.length}</span><span class="sdots">${STEPS.map((x,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('')}</span></div>`:`<div class="steps">${STEPS.map((x,i)=>`<button data-s="${i}" class="${i===step?'on':''} ${answered(x)?'done':''}">${i+1}. ${x.t}</button>`).join('')}</div>`}
  <div class="${MODE==='r'?'qwrap':''}"><h3 class="${MODE==='r'?'qhead':''}">${step+1}. ${st.t}</h3><form id="frm">${body}</form></div><div id="msg"></div>
  <div class="tools" style="justify-content:space-between"><button id="prev" ${step===0?'disabled':''}>← 前へ</button>${step<LAST?'<button class="pri" id="next">次へ →</button>':'<button class="pri" id="fin">保存して送信</button>'}</div></div>
@@ -697,11 +745,12 @@ function vAssess(id){
  <li>今のあなたに一番近いものを選んでください。正解や良い・悪いはありません。</li>
  <li>最近の実際の場面を思い浮かべると、選びやすくなります。</li>
  <li>回答を全て終えると、スキルがスコア化されます。</li></ul></div></div></div>`;
- const sync=()=>{if(st.prof){D.sid=nsid($('#f_sid').value);D.name=$('#f_name').value.trim();D.dept=$('#f_dept').value;D.years=$('#f_years').value;D.deptCount=$('#f_dc').value;D.curYears=$('#f_cy').value;D.qual=+$('#f_qual').value;D.navail=+$('#f_nav').value}};
- const live=()=>{sync();const ids=[...BASIC,...LVALL,['nt1'],...NIGHT].map(q=>q[0]);
+ const sync=()=>{if(st.prof){D.sid=nsid($('#f_sid').value);D.name=$('#f_name').value.trim();D.dept=$('#f_dept').value;D.years=$('#f_years').value;D.deptCount=$('#f_dc').value;D.curYears=$('#f_cy').value;D.qual=+$('#f_qual').value;D.navail=+$('#f_nav').value;const lv=$('#f_lad').value;D.lad=lv===''?'':+lv}};
+ const live=()=>{sync();const ids=[...BASIC,...LVALL,['nt1'],...NIGHT,...LADQ].map(q=>q[0]);
   const done=ids.filter(has).length;$('#lt').textContent=done;$('#ltot').textContent=` / ${TOTQ} 問`;$('#lpb').style.width=(done/TOTQ*100)+'%';$('#lc').textContent=done<TOTQ?'未回答の問いは0点として計算されます。':'すべて回答しました。最後のステップで保存してください。'};
  $('#frm').addEventListener('change',e=>{const t=e.target;if(t.type==='radio'){D.a[t.name]=+t.value;const pk=t.name.replace(/_\d+$/,'');if(SPSUB[pk]){const lv=spLv(D.a,pk);if(lv!=null)D.a[pk]=lv}}
-  if(t.dataset.sp){const o=$(`[data-spo="${t.dataset.sp}"]`);if(t.checked){o.style.display=''}else{o.style.display='none';delete D.a[t.dataset.sp];(SPSUB[t.dataset.sp]||[]).forEach(sq=>delete D.a[sq[0]]);o.querySelectorAll('input').forEach(r=>r.checked=false)}}live()});$('#frm').addEventListener('input',live);
+  if(t.dataset.sp){const o=$(`[data-spo="${t.dataset.sp}"]`);if(t.checked){o.style.display=''}else{o.style.display='none';delete D.a[t.dataset.sp];(SPSUB[t.dataset.sp]||[]).forEach(sq=>delete D.a[sq[0]]);o.querySelectorAll('input').forEach(r=>r.checked=false)}spWarn()}live()});
+ const spWarn=()=>{const w=$('#spwarn');if(!w)return;const c=SPEC.filter(q=>has(q[0])||($(`[data-sp="${q[0]}"]`)||{}).checked).length;w.style.display=c>=6?'':'none';w.textContent=`今 ${c} 領域にチェックが入っています。実際に経験したことのある領域だけで大丈夫です。経験のない領域はチェックを外してください。`};spWarn();$('#frm').addEventListener('input',live);
  $('#frm').onsubmit=e=>e.preventDefault();live();
  const go=i=>{sync();step=i;vAssess(id);scrollTo({top:0})};
  document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>go(+b.dataset.s));
@@ -792,7 +841,7 @@ function vAnalysis(sub){
   drawAll();$('#tg').onchange=drawAll;$('#ds').onchange=drawAll;
   app.addEventListener('click',e=>{const a=e.target.closest('a[data-rd]');if(a){AS.rd=a.dataset.rd;save()}});
  }
- const thOpts=()=>{const c=CAT.find(x=>x.id===$('#sk').value);const o=c.kind==='ax'?[[60,'60点以上'],[70,'70点以上'],[80,'80点以上']]:[[2,'先輩と一緒ならできる以上'],[3,'一人でできる以上'],[4,'人に教えられる']];
+ const thOpts=()=>{const c=CAT.find(x=>x.id===$('#sk').value);const o=c.kind==='ax'?[[60,'60点以上'],[70,'70点以上'],[80,'80点以上']]:[[2,'先輩と一緒ならできる以上'],[3,'一人でできる以上'],[4,'指導できる']];
   if(!o.some(x=>x[0]==AS.th))AS.th=o[1][0];$('#th').innerHTML=o.map(x=>`<option value="${x[0]}" ${x[0]==AS.th?'selected':''}>${x[1]}</option>`).join('')};
  const find=()=>{AS.sk=$('#sk').value;AS.th=+$('#th').value;AS.grp=$('#sg').value;AS.night=$('#nt').checked;const c=CAT.find(x=>x.id===AS.sk);
   const val=(n,i)=>c.kind==='ax'?scs[i].arr[+AS.sk.slice(3)]:+(n.a[AS.sk.slice(2)]??0);
@@ -808,13 +857,13 @@ function vAnalysis(sub){
 }
 // ---------- CSV ----------
 function qids(){return QIDS().map(q=>q[0])}
-function toCSV(){const ids=qids();const head=['id','職員番号','氏名','所属部署','部署グループ','経験年数','経験部署数','現部署年数','資格','夜勤可能回数','更新日',...ids,...AX.map(a=>a.n),'総合力'];
+function toCSV(){const ids=qids();const head=['id','職員番号','氏名','所属部署','部署グループ','経験年数','経験部署数','現部署年数','資格','夜勤可能回数','取得ラダー','更新日',...ids,...AX.map(a=>a.n),'総合力'];
  const c=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
- return[head,...S.nurses.map(n=>{const s=score(n);return[n.id,n.sid||'',n.name,n.dept,grpOf(n.dept),n.years,n.deptCount,n.curYears,QUAL[n.qual||0][0],NAVAIL[+n.navail||0],n.updated,...ids.map(i=>n.a[i]??''),...s.arr.map(r0),r0(s.total)]})].map(r=>r.map(c).join(',')).join('\n')}
+ return[head,...S.nurses.map(n=>{const s=score(n);return[n.id,n.sid||'',n.name,n.dept,grpOf(n.dept),n.years,n.deptCount,n.curYears,QUAL[n.qual||0][0],NAVAIL[+n.navail||0],ladHas(n)?LADN[+n.lad]:'',n.updated,...ids.map(i=>n.a[i]??''),...s.arr.map(r0),r0(s.total)]})].map(r=>r.map(c).join(',')).join('\n')}
 function parseCSV(t){const rows=[];let r=[],f='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){r.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=ch}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v!==''))}
 function fromCSV(t){const rows=parseCSV(t);if(rows.length<2)throw new Error('データ行がありません');const h=rows[0];const ix=k=>h.indexOf(k);if(ix('氏名')<0)throw new Error('「氏名」列が見つかりません');const ids=qids();let cnt=0;
  rows.slice(1).forEach(r=>{const g=k=>ix(k)>=0?r[ix(k)]:'';const a={};ids.forEach(id=>{const v=g(id);if(v!==''&&!isNaN(+v))a[id]=Math.max(0,Math.min(4,+v))});
-  const rec={id:g('id')||nsid(g('職員番号'))||uid(),sid:nsid(g('職員番号')),name:g('氏名'),dept:g('所属部署'),years:+g('経験年数')||0,deptCount:+g('経験部署数')||1,curYears:+g('現部署年数')||0,qual:Math.max(0,QUAL.findIndex(q=>q[0]===g('資格'))),navail:Math.max(0,NAVAIL.indexOf(g('夜勤可能回数'))),updated:g('更新日')||new Date().toISOString().slice(0,10),a};
+  const rec={id:g('id')||nsid(g('職員番号'))||uid(),sid:nsid(g('職員番号')),name:g('氏名'),dept:g('所属部署'),years:+g('経験年数')||0,deptCount:+g('経験部署数')||1,curYears:+g('現部署年数')||0,qual:Math.max(0,QUAL.findIndex(q=>q[0]===g('資格'))),navail:Math.max(0,NAVAIL.indexOf(g('夜勤可能回数'))),lad:(i=>i<0?'':i)(LADN.indexOf(g('取得ラダー'))),updated:g('更新日')||new Date().toISOString().slice(0,10),a};
   if(!rec.name)return;const k=S.nurses.findIndex(x=>x.id===rec.id);if(k>=0)S.nurses[k]=rec;else S.nurses.push(rec);cnt++});save();return cnt}
 let DL=null;
 function parseRoster(t){const rows=parseCSV(t);if(!rows.length)throw new Error('データがありません');let h=rows[0].map(x=>x.trim());let ix={sid:0,name:1,dept:2},body=rows;
@@ -882,6 +931,35 @@ function vTrend(){
  $('#tdp').onchange=e=>{TS.d=e.target.value;vTrend()};
  if($('#tback'))$('#tback').onclick=e=>{e.preventDefault();TS.d='';vTrend()};
  app.querySelectorAll('tr[data-d]').forEach(tr=>{const go=()=>{TS.d=tr.dataset.d;vTrend();scrollTo(0,0)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
+}
+
+// ---------- 臨床能力（ラダー）の比較 ----------
+const LS={d:'',f:'all'};
+function vLadder(){
+ const app=$('#app');const N0=S.nurses.filter(n=>!LS.d||n.dept===LS.d);
+ const N=N0.map(n=>({n,e:ladEst(n),l:ladHas(n)?+n.lad:null})).filter(x=>x.e!=null&&x.l!=null).map(x=>({...x,g:x.e-x.l}));
+ const miss=N0.length-N.length;const pct=k=>N.length?Math.round(k/N.length*100):0;
+ const up=N.filter(x=>x.g>0),dn=N.filter(x=>x.g<0),eq=N.filter(x=>x.g===0);
+ const lvTxt=l=>l?'ラダー'+LADN[l]:'未認定';
+ const cross=`<table class="ltbl"><thead><tr><th>取得 ＼ 目安</th>${RN.map(r=>`<th class="n">${r}</th>`).join('')}<th class="n">計</th></tr></thead><tbody>${LADN.map((t,l)=>{const row=N.filter(x=>x.l===l);return`<tr><th>${lvTxt(l)}</th>${RN.map((r,k)=>{const c=row.filter(x=>x.e===k+1).length;const cls=k+1===l?'leq':k+1>l?'lup':'ldn';return`<td class="n ${c?cls:''}">${c||''}</td>`}).join('')}<td class="n"><b>${row.length||''}</b></td></tr>`}).join('')}</tbody></table>`;
+ const grp=LADN.map((t,l)=>{const L=N.filter(x=>x.l===l);if(!L.length)return'';return`<tr><th>${lvTxt(l)}<small>${L.length}名</small></th>${LADQ.map(q=>{const m=L.reduce((a,x)=>a+(+x.n.a[q[0]]),0)/L.length+1;const below=l>0&&m<l-0.25;return`<td class="n ${below?'lbelow':''}" data-t="${esc(lvTxt(l))}の${esc(q[1])}：平均 ${m.toFixed(1)}"><span class="lvdot lvg${Math.max(0,Math.min(4,Math.round(m-1)))}"></span>${m.toFixed(1)}</td>`}).join('')}</tr>`}).join('');
+ const F={all:N,up,dn,eq}[LS.f]||N;
+ const list=F.slice().sort((a,b)=>b.g-a.g||a.n.dept.localeCompare(b.n.dept)).map(x=>`<tr class="click" data-id="${esc(x.n.id)}" tabindex="0"><td><b>${esc(x.n.name)}</b></td><td>${esc(x.n.dept)}</td><td>${lvTxt(x.l)}</td><td>ラダー${RN[x.e-1]}</td><td class="n"><b class="${x.g>0?'tup':x.g<0?'tdn':''}">${x.g>0?'+'+x.g:x.g<0?'−'+(-x.g):'±0'}</b></td><td class="hide-s"><span class="lchips">${LADQ.map(q=>{const v=+x.n.a[q[0]];return`<i class="lvg${v}" data-t="${esc(q[1])}：${RN[v]}">${RN[v]}</i>`}).join('')}</span></td></tr>`).join('')||'<tr><td colspan="6" class="muted">該当者がいません</td></tr>';
+ app.innerHTML=syncBar()+`<div class="subtabs"><button class="prtbtn" data-prt="臨床能力（ラダー）${LS.d?'：'+esc(LS.d):''}">印刷（A4）</button></div>
+ <div class="panel tsel"><label>対象<select id="ldp"><option value="">病院全体</option>${deptOpts(LS.d)}</select></label></div>
+ <h2 style="margin:18px 0 4px">臨床能力（ラダー）：取得と回答からの目安</h2><p class="muted" style="margin:0 0 12px">回答からの目安は、臨床能力の8項目のうち<b>8割（7項目）以上が届いている一番高いレベル</b>です。取得しているラダーと比べて、ずれのある人を探せます。</p>
+ <div class="tkpi lk4"><div class="panel"><span>比べられる人</span><b>${N.length}<small>名</small></b>${miss?`<em class="muted" style="font-size:12.5px;font-weight:600">未入力 ${miss}名</em>`:''}</div>
+ <div class="panel"><span>取得と目安が一致</span><b>${eq.length}<small>名</small></b><em>${pct(eq.length)}%</em></div>
+ <div class="panel"><span>目安が取得より上（ステップアップの候補）</span><b class="tup">${up.length}<small>名</small></b><em class="tup">${pct(up.length)}%</em></div>
+ <div class="panel"><span>目安が取得より下（振り返り・支援の候補）</span><b class="tdn">${dn.length}<small>名</small></b><em class="tdn">${pct(dn.length)}%</em></div></div>
+ <div class="grid2"><div class="panel"><h3>取得ラダー × 回答からの目安（人数）</h3><p class="muted" style="margin:2px 0 10px;font-size:13px">青い枠が一致、緑が目安の方が上、赤が目安の方が下です。</p><div class="scroll">${cross}</div></div>
+ <div class="panel"><h3>取得ラダーごとの8項目の平均</h3><p class="muted" style="margin:2px 0 10px;font-size:13px">回答した段階の平均（Ⅰ＝1〜Ⅴ＝5）。赤字は、取得しているラダーより低い項目です。</p><div class="scroll"><table class="ltbl lgrp"><thead><tr><th>取得</th>${LADQ.map(q=>`<th class="n">${esc(q[1].replace('能力','').replace('する力','').replace('を支える力','支援').replace('をとらえる力','把握'))}</th>`).join('')}</tr></thead><tbody>${grp||'<tr><td colspan="9" class="muted">データがありません</td></tr>'}</tbody></table></div></div></div>
+ <div class="panel"><div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><h3>一人ひとりの比較</h3><div class="lfil">${[['all','すべて',N.length],['up','目安が上',up.length],['dn','目安が下',dn.length],['eq','一致',eq.length]].map(([k,t,c])=>`<button data-f="${k}" class="${LS.f===k?'on':''}">${t}（${c}）</button>`).join('')}</div></div>
+ <div class="scroll"><table class="ttbl"><thead><tr><th>氏名</th><th>部署</th><th>取得</th><th>目安</th><th class="n">差</th><th class="hide-s">8項目（社会性→自己教育・研究）</th></tr></thead><tbody>${list}</tbody></table></div></div>`;
+ bindSync();
+ $('#ldp').onchange=e=>{LS.d=e.target.value;vLadder()};
+ app.querySelectorAll('.lfil button').forEach(b=>b.onclick=()=>{LS.f=b.dataset.f;vLadder()});
+ app.querySelectorAll('tr[data-id]').forEach(tr=>{const go=()=>location.hash='nurse-'+tr.dataset.id;tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 
 function vStatus(){
@@ -953,7 +1031,7 @@ function vSettings(){
 }
 // ---------- router ----------
 function vHome(){
- const nq=BASIC.length+LVALL.length+NIGHT.length+1;
+ const nq=BASIC.length+LVALL.length+NIGHT.length+1+LADQ.length;
  const rows=[['#9fd3fb','#2a8fe0',3],['#9fe6dc','#14a594',2],['#c3c9fa','#5b63e0',4],['#b8e6c4','#2e9e58',1]];
  const hex=(cx,cy,R,vals)=>vals.map((v,i)=>{const t=-Math.PI/2+i*Math.PI/3;return(cx+Math.cos(t)*R*v).toFixed(1)+','+(cy+Math.sin(t)*R*v).toFixed(1)}).join(' ');
  const V=[.86,.7,.62,.78,.9,.66];
@@ -981,20 +1059,20 @@ function vHome(){
   <rect x="-18" y="2" width="9" height="16" rx="2" fill="#9fe6dc"/><rect x="-5" y="-8" width="9" height="26" rx="2" fill="#9fd3fb"/><rect x="8" y="-18" width="9" height="36" rx="2" fill="#ffffff"/></g>
  <path d="M596 128 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#38b6e8"/><path d="M380 300 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#5b63e0" opacity=".7"/>
  </svg>`;
- if(MODE==='a'){const M=[['list','組織・一覧','全体の6角形チャートと、看護師さん一人ひとりの結果を見ます。'],['analysis','部署のスキル分析','部署ごとの強み・伸ばしたいスキルと、全部署の比較を見ます。印刷もできます。'],['trend','経時変化','前回の回答期間と今回の期間を比べて、スキルがどう変わったかを見ます。'],['status','回答状況','職員名簿をもとに、回答率と、まだ回答していない人を確認します。'],['settings','設定・データ','スプレッドシート連携・職員名簿の読み込み・部署の設定をします。']];
+ if(MODE==='a'){const M=[['list','組織・一覧','全体の6角形チャートと、看護師さん一人ひとりの結果を見ます。'],['analysis','部署のスキル分析','部署ごとの強み・伸ばしたいスキルと、全部署の比較を見ます。印刷もできます。'],['ladder','ラダー','取得している臨床能力ラダーと、回答からの目安を比べて、ずれのある人を探します。'],['trend','経時変化','前回の回答期間と今回の期間を比べて、スキルがどう変わったかを見ます。'],['status','回答状況','職員名簿をもとに、回答率と、まだ回答していない人を確認します。'],['settings','設定・データ','スプレッドシート連携・職員名簿の読み込み・部署の設定をします。']];
  $('#app').innerHTML=`<section class="home"><div><h2>管理者ページ</h2><p>看護師さんが「わたしのスキルマップ」で回答した結果を、スプレッドシートから読み込んで確認・分析します。</p></div><div class="art">${art}</div></section>
  <h3 class="howh">メニュー</h3><div class="how amenu">${M.map((m,k)=>`<a class="panel" href="#${m[0]}" style="text-decoration:none;color:inherit;display:block"><b class="no">${k+1}</b><h3>${m[1]}</h3><p class="muted" style="margin:0">${m[2]}</p></a>`).join('')}</div>`;return}
  $('#app').innerHTML=`<section class="home"><div><h2>${MODE==='r'?'モリンちゃんと<br><span class="ph">スキルアップ</span><span class="ph">しよう！</span>':'あなたのスキルを、<br>見える形に。'}</h2>
- <p>${MODE==='r'?`<span class="ph">${nq}の質問に</span><span class="ph">答えると、</span><br><span class="ph">あなたのスキルが、</span><span class="ph">モリンちゃんの</span><span class="ph">スキルポイントと</span><span class="ph">レベルになります。</span><br><span class="ph">スキルが伸びると、</span><span class="ph">装備が</span><span class="ph">どんどん</span><span class="ph">増えていきます。</span><br><span class="ph">所要時間は</span><span class="ph">約7分です。</span>`:`${nq}の質問に答えるだけで、6つの領域のスキルがスコアとチャートになります。所要時間は約7分です。`}</p>
- ${MODE==='r'?periodBanner():''}${MODE==='r'&&pState()!=='open'?'':`<div class="gostart">${MODE==='r'?'<span class="gohint">ここからスタート！</span>':''}<a class="go ${MODE==='r'?'gor':''}" href="#assess">${MODE==='r'&&S.nurses[0]?'もう一度答える ▶':MODE==='r'?'回答をはじめる ▶':'はじめる →'}</a></div>`}${MODE==='r'?(S.nurses[0]?'<a class="sub" href="#mine">前回の結果を見る</a>':''):'<a class="sub" href="#list">結果を見る</a>'}</div>
+ <p>${MODE==='r'?`<span class="ph">${nq}の質問に</span><span class="ph">答えると、</span><br><span class="ph">あなたのスキルが、</span><span class="ph">モリンちゃんの</span><span class="ph">スキルポイントと</span><span class="ph">レベルになります。</span><br><span class="ph">スキルが伸びると、</span><span class="ph">装備が</span><span class="ph">どんどん</span><span class="ph">増えていきます。</span><br><span class="ph">所要時間は</span><span class="ph">約10分です。</span>`:`${nq}の質問に答えるだけで、6つの領域のスキルがスコアとチャートになります。所要時間は約10分です。`}</p>
+ ${MODE==='r'?periodBanner():''}${MODE==='r'&&pState()!=='open'?'':`<div class="gostart">${MODE==='r'?'<span class="gohint">ここからスタート！</span>':''}<a class="go ${MODE==='r'?'gor':''}" href="#assess">${MODE==='r'&&S.nurses[0]&&!isNewRound()?'もう一度答える ▶':MODE==='r'?'回答をはじめる ▶':'はじめる →'}</a></div>`}${MODE==='r'?(S.nurses[0]?'<a class="sub" href="#mine">前回の結果を見る</a>':''):'<a class="sub" href="#list">結果を見る</a>'}</div>
  <div class="art ${MODE==='r'?'artm':''}">${MODE==='r'?`<div class="mrow">${[new Set(),new Set(['basic','support']),new Set(GEAR.map(g=>g.k))].map((e,k)=>`<div>${morin(e,{legend:k===2})}<span>${['見習い','一人前','レジェンド'][k]}</span></div>`).join('<i class="marr"></i>')}</div>`:art}</div></section>
  <h3 class="howh">回答の流れ</h3><div class="how"><div class="panel"><b class="no">1</b><h3>質問に答える</h3><p class="muted" style="margin:0"><span class="ph">今の自分に</span><span class="ph">一番近いものを</span><span class="ph">選ぶだけ。</span><span class="ph">正解や良い・悪いは</span><span class="ph">ありません。</span></p></div>
  <div class="panel"><b class="no">2</b><h3>スキルをスコア化</h3><p class="muted" style="margin:0"><span class="ph">回答をもとに、</span><span class="ph">6つの領域を</span><span class="ph">それぞれ</span><span class="ph">100点満点で</span><span class="ph">自動計算します。</span></p></div>
  <div class="panel"><b class="no">3</b><h3>チャートで確認</h3><p class="muted" style="margin:0"><span class="ph">総合力グラフと</span><span class="ph">スキルごとの</span><span class="ph">レベルで、</span><span class="ph">得意な領域が</span><span class="ph">ひと目で</span><span class="ph">わかります。</span></p></div></div>
  <h3 style="margin:28px 0 0">スコア化する6つの領域</h3><div class="axchips">${AX.map(a=>`<span>${a.n}</span>`).join('')}</div>`}
-function route(){RO.splice(0).forEach(r=>r.disconnect());if(MODE==='r'){const h=location.hash.slice(1)||'home';const base=h.split('-')[0];document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===base));if(base==='assess')vAssess(S.nurses[0]?.id||null);else if(base==='mine'&&S.nurses[0])vNurse(S.nurses[0].id);else vHome();return}const h=location.hash.slice(1)||'home';const base=h.split('-')[0];
+function route(){RO.splice(0).forEach(r=>r.disconnect());if(MODE==='r'){const h=location.hash.slice(1)||'home';const base=h.split('-')[0];document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===base));if(base==='assess')vAssess(isNewRound()?null:(S.nurses[0]?.id||null));else if(base==='mine'&&S.nurses[0])vNurse(S.nurses[0].id);else vHome();return}const h=location.hash.slice(1)||'home';const base=h.split('-')[0];
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(base==='nurse'?'list':base)));
- if(base==='nurse')vNurse(h.slice(6));else if(base==='analysis'||base==='placement')vAnalysis(h.slice(9));else if(base==='trend')vTrend();else if(base==='settings')vSettings();else if(base==='status')vStatus();else if(base==='list')vList();else vHome()}
+ if(base==='nurse')vNurse(h.slice(6));else if(base==='analysis'||base==='placement')vAnalysis(h.slice(9));else if(base==='trend')vTrend();else if(base==='ladder')vLadder();else if(base==='settings')vSettings();else if(base==='status')vStatus();else if(base==='list')vList();else vHome()}
 addEventListener('hashchange',()=>{if(!location.hash.startsWith('#assess'))D=null,step=0;route()});
 route();
 loadPeriod().then(()=>{const h=location.hash.slice(1)||'home';if(/^(home|assess|status)/.test(h))route()});
