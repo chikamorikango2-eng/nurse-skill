@@ -1154,7 +1154,7 @@ function vHome(){
 function route(){RO.splice(0).forEach(r=>r.disconnect());if(MODE==='r'){const h=location.hash.slice(1)||'home';const base=h.split('-')[0];document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===base));if(base==='assess')vAssess(isNewRound()?null:(S.nurses[0]?.id||null));else if(base==='mine'&&S.nurses[0])vNurse(S.nurses[0].id);else vHome();return}const h=location.hash.slice(1)||'home';const base=h.split('-')[0];
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===(base==='nurse'?'list':base)));
  if(base==='nurse')vNurse(h.slice(6));else if(base==='analysis'||base==='placement')vAnalysis(h.slice(9));else if(base==='trend')vTrend();else if(base==='ladder')vLadder();else if(base==='settings')vSettings();else if(base==='status')vStatus();else if(base==='list')vList();else vHome()}
-addEventListener('hashchange',()=>{if(!location.hash.startsWith('#assess'))D=null,step=0;route()});
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#assess'))D=null,step=0;route();window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))});
 route();
 loadPeriod().then(()=>{const h=location.hash.slice(1)||'home';if(/^(home|assess|status)/.test(h))route()});
 if(MODE==='a'&&gasUrl()&&S.gasKey)loadSheet().then(()=>{const h=location.hash.slice(1)||'home';if(/^(home|list|analysis|nurse)/.test(h))route()}).catch(()=>{});
