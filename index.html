@@ -338,6 +338,11 @@ body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:1
 .nmini{display:flex;width:72px;height:7px;margin:4px 0 0 auto;border-radius:99px;overflow:hidden;background:var(--soft)}.nmini i{display:block;height:100%;background:#3a4a6b}.nmini i.soff{opacity:.35;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.7) 0 2px,transparent 2px 5px)}
 .dnote{margin:6px 0;padding:6px 10px;border-radius:8px;background:light-dark(#fff1e2,#3d3020);color:light-dark(#9a5a00,#ffd27a);font-size:13px;font-weight:700}
 .qmiss{outline:2.5px solid var(--bad);outline-offset:4px;border-radius:12px;background:light-dark(#fff5f3,#3a2626)}.vmsg{background:light-dark(#fdeeea,#3e2a2a);color:light-dark(#b2402c,#f5a596);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.lmine{margin:0 0 24px}.lmine h3{margin:0 0 10px}.lmtop{display:flex;align-items:center;gap:10px}.lmtop>div{background:var(--soft);border-radius:12px;padding:8px 14px;flex:1;min-width:0}.lmtop span{display:block;font-size:12.5px;color:var(--sub);font-weight:700}.lmtop b{font-size:22px}.lmtop>i{font-style:normal;color:var(--sub);font-weight:800;font-size:18px}.lmtop .lmest{background:light-dark(#e4eefb,#1f3352)}.lmtop .lmest b{color:light-dark(#1a4bb8,#8ab8ff)}
+.lmhead{margin:12px 0 4px;font-size:16.5px}.lmmsg{margin:0 0 10px;line-height:1.75;font-size:14.5px}
+.lmgrid{display:grid;gap:5px;margin:6px 0}.lmrow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center}.lmn{font-size:13.5px;font-weight:600}.lmbar{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.lmbar i{height:22px;border-radius:5px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--lt)}.lmbar i.on{background:var(--lc)}.lmbar i.cur{box-shadow:inset 0 0 0 2.5px #f5891f}
+.lmsub{margin:8px 0 0;font-size:14px}
+@media(max-width:600px){.lmrow{grid-template-columns:minmax(0,1fr)}.lmn{font-size:13px}}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.grid2,.ga{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media(max-width:600px){.fig{min-height:320px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.6em}table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
@@ -684,6 +689,22 @@ function histHTML(n){const H=(S.myh||[]).slice();if(!H.length)H.push(hEntry(n));
  ${one?'':`<p class="hnote">一番伸びたスキル：<b>${diff[0].a.n}</b>（${diff[0].d>=0?'+':'−'}${fmtP(Math.abs(diff[0].d))}）</p>`}
  <p class="muted" style="font-size:12.5px;margin:6px 0 0">記録はこの端末に保存されています。同じ端末・同じブラウザで答えると、記録がつながります。</p></div>`}
 
+
+// ---------- 本人向け：臨床能力（ラダー）の目安 ----------
+function ladMineHTML(n){const e=ladEst(n);if(e==null)return'';const l=ladHas(n)?+n.lad:null;const lv=q=>Math.round(+n.a[q[0]]);
+ const lt=k=>k?'ラダー'+LADN[k]:'未認定';const below=l!=null&&e<l;const nx=below?l:Math.min(5,Math.max(e,l||0)+1);const up=LADQ.filter(q=>lv(q)+1<nx);const top=LADQ.filter(q=>lv(q)+1>=Math.max(e,l||1)).sort((a,b)=>lv(b)-lv(a));
+ let head,msg;
+ if(l==null){head=`回答からの目安は <b>ラダー${RN[e-1]}</b> です`;msg=`8つの項目のうち7つ以上で、ラダー${RN[e-1]}の姿に届いています。`}
+ else if(e>l){head=l?`取得しているラダー${LADN[l]}より、<b>一歩先の力</b>が見えています`:`<b>ラダー${RN[e-1]}相当の力</b>が見えています`;msg=l?`回答からは、ラダー${RN[e-1]}に近い姿が多くの項目で見えています。日々の実践が着実に力になっている証です。次のラダーへの挑戦を考えるよいタイミングかもしれません。上司やプリセプターと話してみましょう。`:`回答からは、ラダー${RN[e-1]}の姿が多くの項目で見えています。認定に向けて、準備を始めるよいタイミングです。上司と話してみましょう。`}
+ else if(e===l){head=`取得している<b>ラダー${LADN[l]}</b>にふさわしい力が、回答からも見えています`;msg=`今の力が、ラダー${LADN[l]}の目標としっかり重なっています。${l<5?`次のラダー${LADN[l+1]}に向けて、下の「次に伸ばしたい項目」から一つずつ取り組んでみましょう。`:'これからは、その力を周りに広げていく役割が期待されています。'}`}
+ else{head=`ラダー${LADN[l]}の経験を、<b>さらに活かせる伸びしろ</b>があります`;msg=`ラダー${LADN[l]}を取得しているあなたは、すでに多くの経験を積んでいます。今回は控えめに答えた項目があるのかもしれません。ラダー${LADN[l]}の目標と照らして、下の項目を振り返ってみると、今の力をもっと発揮できるはずです。`}
+ const cell=q=>{const v=lv(q);return`<div class="lmrow"><span class="lmn">${esc(q[1])}</span><span class="lmbar">${RN.map((r,k)=>`<i class="${k<=v?'lvg'+k+' on':''} ${l&&k===l-1?'cur':''}" data-t="${esc(q[1])}：${RN[v]}（${esc(LADS[q[0]][v])}）">${k===v?r:''}</i>`).join('')}</span></div>`};
+ return`<div class="panel lmine"><h3>臨床能力（ラダー）の目安</h3><div class="lmtop"><div><span>取得ラダー</span><b>${l==null?'未回答':lt(l)}</b></div><i>→</i><div class="lmest"><span>回答からの目安</span><b>ラダー${RN[e-1]}</b></div></div>
+ <p class="lmhead">${head}</p><p class="lmmsg">${msg}</p>
+ <div class="lmgrid">${LADQ.map(cell).join('')}</div>${l?`<p class="muted" style="font-size:12px;margin:4px 0 0">オレンジの枠＝取得しているラダー${LADN[l]}の位置</p>`:''}
+ ${top.length?`<p class="lmsub">得意な項目：${top.slice(0,3).map(q=>`<b>${esc(q[1])}</b>`).join('、')}</p>`:''}
+ ${up.length&&nx<=5&&!(l===5&&e===5)?`<p class="lmsub">${below?`ラダー${RN[nx-1]}の目標と照らして振り返りたい項目`:`次に伸ばしたい項目（ラダー${RN[nx-1]}に向けて）`}：${up.map(q=>`<b>${esc(q[1])}</b>`).join('、')}</p>`:''}
+ <p class="muted" style="font-size:12px;margin:8px 0 0">目安は、8つの項目のうち7つ以上が届いているレベルです。ラダーの認定や判定ではなく、これからの成長を考えるための参考です。</p></div>`}
 function questHTML(n){const Q=quests(n);if(!Q.list.length)return'';const g=Q.goal;
  const head=g&&g.need>0?`<div class="gqgoal">${gearIcon(g.k,false)}<p><b>${AX[g.ai].n}</b>は、あと <b class="num">${fmtP(g.need)}</b> で<br>「${g.gear.n}」をゲット！</p></div>`:`<div class="gqgoal"><p>すべての装備をゲットしています！<br>次は「指導できる」を目指しましょう。</p></div>`;
  return`<div class="panel gq"><h3>スキルアップのヒント</h3>${head}
@@ -717,7 +738,7 @@ function vNurse(id){
  const upd=()=>{const ser=[{name:n.name,v:s.arr,c:C[0]}];[$('#c1').value,$('#c2').value].forEach((cid,k)=>{const o=S.nurses.find(x=>x.id===cid);if(o)ser.push({name:o.name,v:score(o).arr,c:C[ser.length]})});
   radar($('#pR'),ser,{});$('#lg').innerHTML=ser.length>1?ser.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.name)} ${r0(x.v.reduce((a,b)=>a+b,0))}点</span>`).join(''):''};
  upd();$('#c1').onchange=upd;$('#c2').onchange=upd;
- if(MODE==='r'){const g2=app.querySelector('.grid2');if(g2)g2.insertAdjacentHTML('beforebegin',swHTML(n,s)+histHTML(n));const hh=app.querySelector('.hero');if(hh)hh.outerHTML=gameHero(n,s);const sg=app.querySelector('.sgrid');if(sg)sg.closest('.panel').outerHTML=gearHTML(n,s)+questHTML(n);
+ if(MODE==='r'){const g2=app.querySelector('.grid2');if(g2)g2.insertAdjacentHTML('beforebegin',swHTML(n,s)+ladMineHTML(n)+histHTML(n));const hh=app.querySelector('.hero');if(hh)hh.outerHTML=gameHero(n,s);const sg=app.querySelector('.sgrid');if(sg)sg.closest('.panel').outerHTML=gearHTML(n,s)+questHTML(n);
   {const el=$('#gpow');const to=+el.dataset.to;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmtP(to)}else{const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=fmtP(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
   app.querySelectorAll('.adm').forEach(e=>e.remove());app.querySelectorAll('.sgrid .low').forEach(e=>e.classList.remove('low'));
   const code=encodeCode(n);const box=document.createElement('div');box.className='panel';const G=!!gasUrl();
