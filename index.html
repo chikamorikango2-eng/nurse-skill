@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#2f7fe0">
 <title>わたしのスキルマップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
 <style>
 /* VOICE everyday: 看護師本人も管理者も前向きになれる、明るく温かいスキル帳
    IDEA スキル帳の「マイページ」：澄んだ青の地に白いカード、大きな総合力、色付きスキル札とレベルの点
@@ -25,8 +25,8 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;overflow-x:clip}
-h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:0}
+body{font-synthesis:none;background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",system-ui,sans-serif;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;overflow-x:clip}
+h1,h2,h3{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;font-synthesis:none;line-height:1.2;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(24px,3.4vw,34px)}
 h2{font-size:clamp(22px,3vw,30px);text-wrap:balance}
 h3{font-size:18px}
@@ -345,6 +345,51 @@ body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:1
 @media(max-width:600px){.lmrow{grid-template-columns:minmax(0,1fr)}.lmn{font-size:13px}}
 .ladstem{margin:-4px 0 8px;font-size:14px;font-weight:700;color:light-dark(#1a4bb8,#8ab8ff)}.ladhint{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:light-dark(#eef5ff,#1f2e48);font-size:13.5px;line-height:1.6}
 .ladopts label.opt span{font-size:15.5px;font-weight:700;line-height:1.4}.ladopts label.opt{min-height:48px}
+
+/* ===== A4印刷の詰め ===== */
+body.pmode{font-size:11px}
+body.pmode #app>.tools:first-child,body.pmode #sbm,body.pmode .nmode,body.pmode .lfil,body.pmode .lado,body.pmode .insn,body.pmode .note{display:none!important}
+body.pmode .panel{padding:8px 10px!important;border-radius:10px!important;box-shadow:none!important;border:1px solid #cfdbea!important;background:#fff!important;break-inside:auto}body.pmode .insp,body.pmode .kbox,body.pmode .tkpi .panel,body.pmode .axc,body.pmode .toprow,body.pmode tr,body.pmode .drow{break-inside:avoid}
+body.pmode h2{font-size:15px!important;margin:8px 0 4px!important}body.pmode h3{font-size:12.5px!important;margin:0 0 4px!important}
+body.pmode p.muted,body.pmode .muted{font-size:9.5px!important}
+body.pmode .insp{margin:4px 0 8px!important;padding:6px 10px!important}body.pmode .insp ul{font-size:10.5px!important;line-height:1.5!important}body.pmode .insp h3{font-size:12px!important}
+body.pmode .toprow{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;gap:8px!important}
+body.pmode .kcol{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}
+body.pmode .kbox{padding:6px 10px!important}body.pmode .kbox .bignum b{font-size:26px!important}
+body.pmode .radfig{min-height:250px!important}
+body.pmode .legend{font-size:9.5px!important;gap:8px!important}body.pmode .legend.big{font-size:10px!important}
+body.pmode .cmprow{margin:4px 0!important}body.pmode .cmprow .stk{height:16px!important}
+body.pmode .axcards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+body.pmode .axc .bignum b{font-size:20px!important}body.pmode .axc .hist{height:46px!important}body.pmode .axc h3{font-size:11px!important}
+body.pmode .grid2{gap:8px!important}
+body.pmode table{font-size:9px!important}body.pmode th,body.pmode td{padding:2px 3px!important;line-height:1.25!important}
+body.pmode .drow{grid-template-columns:8em 2.6em minmax(0,1.3fr) 2.6em minmax(0,1fr)!important;font-size:9.5px!important;padding:1.5px 0!important;gap:6px!important}
+body.pmode .drow .av{font-size:11px!important}body.pmode .drow .tb.stkw em{font-size:9px!important}body.pmode .stk{height:10px!important}
+body.pmode .strip{height:12px!important}body.pmode .strip .dot{top:2px!important;width:7px!important;height:7px!important;margin-left:-3.5px!important;border-width:1px!important}
+body.pmode .tkpi{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin-bottom:6px!important}body.pmode .tkpi .panel{padding:6px 8px!important}body.pmode .tkpi span{font-size:9px!important}body.pmode .tkpi b{font-size:15px!important}body.pmode .tkpi em{font-size:9.5px!important}
+body.pmode .krow{gap:6px!important}
+body.pmode .ntbl td small,body.pmode .ntbl th small{font-size:8px!important}body.pmode .nmini{width:50px!important;height:5px!important;margin-top:2px!important}
+body.pmode .covl{font-size:10px!important}
+body.pmode .pbreak{break-before:page}
+body.pmode .krow .kbox .bignum b{font-size:20px!important}body.pmode .krow .kbox{padding:4px 8px!important}body.pmode .krow{margin-bottom:4px!important}
+body.pmode #dt th:last-child,body.pmode #dt td:last-child{display:none!important}body.pmode #dt .tag{font-size:8px!important;padding:0 3px!important;margin:1px!important;min-height:0!important;line-height:1.3!important}body.pmode #dt td{white-space:nowrap}
+body.pmode .drow{padding:1px 0!important}body.pmode[data-pv=analysis-all] .drow.dh{padding-bottom:2px!important}
+body.pmode .ntbl td{padding:1.5px 3px!important}body.pmode .ntbl td b{font-size:9.5px}body.pmode .ntbl td br+small{display:inline!important;margin-left:3px}
+body.pmode .ntbl td br{display:none}
+body.pmode .ntbl td:first-child,body.pmode .ntbl th:first-child{white-space:nowrap}body.pmode .ntbl{font-size:8.5px!important}body.pmode .ntbl thead th{font-size:8px!important;line-height:1.15!important}
+body.pmode .drow{font-size:9px!important;line-height:1.2!important}body.pmode .drow .av{font-size:10px!important}
+body.pmode .drow .dn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.pmode #dt{font-size:8px!important}body.pmode #dt th{font-size:7.5px!important}body.pmode #dt td,body.pmode #dt th{padding:1.5px 2px!important}
+body.pmode[data-pv=trend] .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)!important}body.pmode[data-pv=trend] .fig{min-height:220px!important;height:220px!important}
+body.pmode[data-pv=ladder] .lllist{display:none!important}body.pmode[data-pv=ladder] #app:after{content:"※ 一人ひとりの比較は、人数が多いため印刷を省略しています（画面でご覧ください）。";display:block;font-size:9px;color:#566a85;margin-top:6px}
+/* 部署ごとの分析：2ページ目からメンバー */
+body.pmode[data-pv=analysis] #mt{font-size:8.5px!important}
+/* 全部署の比較：重ね比べと全体のスコア分布は省略 */
+body.pmode[data-pv=analysis-all] #crad,body.pmode[data-pv=analysis-all] #ctab{display:none!important}
+body.pmode[data-pv=analysis-all] .pcmp,body.pmode[data-pv=analysis-all] .pnot{display:none!important}
+/* ラダー：一人ひとりの一覧は印刷しない（人数が多いため） */
+body.pmode[data-pv=ladder] .lllist{display:none!important}
+body.pmode .ltbl td,body.pmode .ltbl th{padding:2px 3px!important}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.grid2,.ga{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media(max-width:600px){.fig{min-height:320px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.6em}table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
@@ -509,7 +554,7 @@ if(MODE==='a'){const hp=document.querySelector('.top .row p');if(hp)hp.textConte
 if(MODE==='r')$('#nav').innerHTML='<a href="#home" data-r="home">ホーム</a><a href="#assess" data-r="assess">回答する</a><a href="#mine" data-r="mine">自分の結果</a>';
 function doPrint(title){let ph=document.getElementById('phead');if(!ph){ph=document.createElement('div');ph.id='phead';document.getElementById('app').prepend(ph)}
  ph.innerHTML=`<b>看護スキル総合力マップ</b><span>${esc(title)}</span><span>出力日：${new Date().toLocaleDateString('ja-JP')}</span>`;
- document.body.classList.add('pmode');setTimeout(()=>{window.print()},600)}
+ document.body.classList.add('pmode');document.body.dataset.pv=(location.hash.slice(1)||'home').split('?')[0];setTimeout(()=>{window.print()},600)}
 addEventListener('afterprint',()=>{document.body.classList.remove('pmode');const ph=document.getElementById('phead');if(ph)ph.remove()});
 document.addEventListener('click',e=>{const b=e.target.closest('.prtbtn');if(b){const t=b.dataset.prt+(location.hash.startsWith('#analysis')&&!location.hash.includes('all')&&AS.rd?'：'+AS.rd:'');doPrint(t)}});
 const tip=$('#tip');
@@ -941,15 +986,15 @@ function vAnalysis(sub){
  }else{
   app.innerHTML=syncBar()+tabs+`<div class="tools" style="margin-top:4px"><label for="tg" class="muted">表示する部署グループ</label><select id="tg"><option value="">すべて</option>${groups.map(g=>`<option ${g===AS.tg?'selected':''}>${esc(g)}</option>`).join('')}</select></div>
   <div class="krow" id="ak"></div><div id="insA"></div>
-  <div class="panel" style="margin-top:18px"><h3 style="font-size:20px">部署の6角形を重ねて比べる</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">3つまで部署を選ぶと、6角形チャートを重ねて比べられます。</p>
+  <div class="panel pcmp" style="margin-top:18px"><h3 style="font-size:20px">部署の6角形を重ねて比べる</h3><p class="muted" style="margin:2px 0 8px;font-size:14px">3つまで部署を選ぶと、6角形チャートを重ねて比べられます。</p>
   <div class="tools" style="margin:0">${[0,1,2].map(k=>`<select id="cmp${k}" aria-label="比べる部署${k+1}"><option value="">${k?'（なし）':''}</option>${groups.map(g=>{const ds=depts.filter(y=>(y.d.group||'未設定')===g);return ds.length?`<optgroup label="${esc(g)}">${ds.map(y=>`<option>${esc(y.d.name)}</option>`).join('')}</optgroup>`:''}).join('')}</select>`).join('')}</div>
   <div class="grid2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center"><div class="fig radfig" id="crad"></div><div id="ctab"></div></div></div>
   <div class="panel" style="margin-top:18px"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between"><h3 style="font-size:20px">部署ごとの総合力と一人あたりの平均</h3>
   <div class="tools" style="margin:0"><label for="ds" class="muted">並べ替え</label><select id="ds"><option value="avg" ${(AS.ds||'avg')==='avg'?'selected':''}>一人あたりの総合力が高い順</option><option value="total" ${AS.ds==='total'?'selected':''}>部署の総合力（合計）が高い順</option><option value="order" ${AS.ds==='order'?'selected':''}>部署の並び順（選択画面と同じ）</option></select><label for="dnx" class="muted">夜勤不可の人の夜勤対応力</label><select id="dnx"><option value="" ${AS.dnx?'':'selected'}>含める</option><option value="1" ${AS.dnx?'selected':''}>除く</option></select><label for="dsm" class="muted">棒の長さ</label><select id="dsm"><option value="avg" ${AS.dsm!=='sum'?'selected':''}>一人あたりの総合力</option><option value="sum" ${AS.dsm==='sum'?'selected':''}>部署全員の合計</option></select></div></div>
   ${stackLegend()}<div class="legend" style="margin:2px 0 4px"><span><i style="background:var(--s1);border-radius:50%"></i>右側：一人ひとりの総合力</span><span><i style="background:var(--ink);width:3px"></i>部署の平均</span></div><div id="drows"></div></div>
-  <h2 style="margin-top:30px">部署×項目の比較</h2><p class="muted" style="margin-top:4px">各項目の部署平均（100点満点）。青は全体平均より高く、赤は低い項目です。専門領域の担い手がいない部署は <b id="nocov"></b>。</p>
+  <h2 class="pbreak" style="margin-top:30px">部署×項目の比較</h2><p class="muted" style="margin-top:4px">各項目の部署平均（100点満点）。青は全体平均より高く、赤は低い項目です。専門領域の担い手がいない部署は <b id="nocov"></b>。</p>
   <div class="scroll"><table class="hm" id="dt"></table></div>
-  <h2 class="pbreak" style="margin-top:30px">項目ごとのスコア（全体）</h2><p class="muted" style="margin:4px 0 12px">各項目100点満点の平均点と、点数の分布（棒の上の数字は人数）です。</p><div class="axcards" id="hax"></div>
+  <div class="pnot"><h2 class="pbreak" style="margin-top:30px">項目ごとのスコア（全体）</h2><p class="muted" style="margin:4px 0 12px">各項目100点満点の平均点と、点数の分布（棒の上の数字は人数）です。</p><div class="axcards" id="hax"></div></div>
   <div class="panel" id="find" style="margin-top:26px"><h2 style="margin-bottom:6px">スキルを持つ人を探す</h2>
  <div class="tools"><select id="sk" aria-label="探すスキル">${[...new Set(CAT.map(c=>c.grp))].map(g=>`<optgroup label="${esc(g)}">${CAT.filter(c=>c.grp===g).map(c=>`<option value="${esc(c.id)}" ${c.id===AS.sk?'selected':''}>${esc(c.label)}</option>`).join('')}</optgroup>`).join('')}</select>
  <select id="th" aria-label="条件"></select>
@@ -1098,7 +1143,7 @@ function vLadder(){
  <div class="panel"><span>目安が取得より下（振り返り・支援の候補）</span><b class="tdn">${dn.length}<small>名</small></b><em class="tdn">${pct(dn.length)}%</em></div></div>
  <div class="grid2"><div class="panel"><h3>取得ラダー × 回答からの目安（人数）</h3><p class="muted" style="margin:2px 0 10px;font-size:13px">青い枠が一致、緑が目安の方が上、赤が目安の方が下です。</p><div class="scroll">${cross}</div></div>
  <div class="panel"><h3>取得ラダーごとの8項目の平均</h3><p class="muted" style="margin:2px 0 10px;font-size:13px">回答した段階の平均（Ⅰ＝1〜Ⅴ＝5）。赤字は、取得しているラダーより低い項目です。</p><div class="scroll"><table class="ltbl lgrp"><thead><tr><th>取得</th>${LADQ.map(q=>`<th class="n">${esc(q[1].replace('能力','').replace('する力','').replace('を支える力','支援').replace('をとらえる力','把握'))}</th>`).join('')}</tr></thead><tbody>${grp||'<tr><td colspan="9" class="muted">データがありません</td></tr>'}</tbody></table></div></div></div>
- <div class="panel"><div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><h3>一人ひとりの比較</h3><div class="lfil">${[['all','すべて',N.length],['up','目安が上',up.length],['dn','目安が下',dn.length],['eq','一致',eq.length]].map(([k,t,c])=>`<button data-f="${k}" class="${LS.f===k?'on':''}">${t}（${c}）</button>`).join('')}</div></div>
+ <div class="panel lllist"><div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between"><h3>一人ひとりの比較</h3><div class="lfil">${[['all','すべて',N.length],['up','目安が上',up.length],['dn','目安が下',dn.length],['eq','一致',eq.length]].map(([k,t,c])=>`<button data-f="${k}" class="${LS.f===k?'on':''}">${t}（${c}）</button>`).join('')}</div></div>
  <div class="scroll"><table class="ttbl"><thead><tr><th>氏名</th><th>部署</th><th>取得</th><th>目安</th><th class="n">差</th><th class="hide-s">8項目（社会性→自己教育・研究）</th></tr></thead><tbody>${list}</tbody></table></div></div>`;
  bindSync();
  $('#ldp').onchange=e=>{LS.d=e.target.value;vLadder()};
