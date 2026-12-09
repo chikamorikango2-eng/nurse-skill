@@ -390,6 +390,12 @@ body.pmode[data-pv=analysis-all] .pcmp,body.pmode[data-pv=analysis-all] .pnot{di
 /* ラダー：一人ひとりの一覧は印刷しない（人数が多いため） */
 body.pmode[data-pv=ladder] .lllist{display:none!important}
 body.pmode .ltbl td,body.pmode .ltbl th{padding:2px 3px!important}
+.jobbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jobb{min-height:50px;font-size:17px;font-weight:800;border-radius:12px;border:2px solid #c9dbf0;background:light-dark(#eef4fb,#22314a);color:var(--ink);cursor:pointer}.jobb.on{background:#1a4bb8;color:#fff;border-color:#f5891f;box-shadow:0 0 0 2px #f5891f}
+.jobsel{display:inline-flex;align-items:center;gap:6px;margin-right:6px;padding:4px 6px 4px 12px;border-radius:99px;background:light-dark(#fff4e6,#3d3020);border:1.5px solid #f3c66b;font-size:13px;font-weight:700}.jobsel select{min-height:34px;padding:2px 8px;font-size:14px}.jobtag{display:inline-block;font-size:13px;background:#f08a24;color:#fff;border-radius:99px;padding:2px 10px;margin-right:8px;vertical-align:4px}.jobbar{margin:0 0 10px}
+body.pmode .jobsel,body.pmode .jobbar{display:none!important}
+.lntag{display:inline-block;font-size:11px;font-weight:800;color:#8a4b00;background:#ffe9c7;border:1.5px solid #f0a030;border-radius:6px;padding:0 5px;margin-left:5px;vertical-align:1px;line-height:1.5}.lntag.lnbig{font-size:14px;padding:2px 10px;margin-left:10px;vertical-align:6px}
+.strip .dot.dln,.legend i.dln{background:#f0a030!important;opacity:1}.legend i.dln{width:12px;height:12px}
+body.pmode .lntag{font-size:7.5px;padding:0 3px}
 @media(max-width:760px){.home{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.grid2,.ga{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
 @media(max-width:600px){.fig{min-height:320px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.6em}table{font-size:13px}th,td{padding:6px 4px}.hide-s{display:none}}
@@ -555,23 +561,32 @@ function radar(box,series,opt={}){
 if(MODE==='a'){const hp=document.querySelector('.top .row p');if(hp)hp.textContent='回答結果の確認・分析'}
 if(MODE==='r')$('#nav').innerHTML='<a href="#home" data-r="home">ホーム</a><a href="#assess" data-r="assess">回答する</a><a href="#mine" data-r="mine">自分の結果</a>';
 function doPrint(title){let ph=document.getElementById('phead');if(!ph){ph=document.createElement('div');ph.id='phead';document.getElementById('app').prepend(ph)}
- ph.innerHTML=`<b>看護スキル総合力マップ</b><span>${esc(title)}</span><span>出力日：${new Date().toLocaleDateString('ja-JP')}</span>`;
+ ph.innerHTML=`<b>看護スキル総合力マップ</b><span>${esc(title)}${S.jobf&&/^#(analysis|list|trend)/.test(location.hash)?'（'+S.jobf+'のみ）':''}</span><span>出力日：${new Date().toLocaleDateString('ja-JP')}</span>`;
  document.body.classList.add('pmode');document.body.dataset.pv=(location.hash.slice(1)||'home').split('?')[0];setTimeout(()=>{window.print()},600)}
 addEventListener('afterprint',()=>{document.body.classList.remove('pmode');const ph=document.getElementById('phead');if(ph)ph.remove()});
 document.addEventListener('click',e=>{const b=e.target.closest('.prtbtn');if(b){const t=b.dataset.prt+(location.hash.startsWith('#analysis')&&!location.hash.includes('all')&&AS.rd?'：'+AS.rd:'');doPrint(t)}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='jobf'){S.jobf=e.target.value;save();route()}});
 const tip=$('#tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-t]');if(t){tip.textContent=t.dataset.t;tip.style.opacity=1;tip.style.left=Math.min(innerWidth-270,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px'}else tip.style.opacity=0});
 const barsHTML=(arr,lowMark)=>`<div class="bars">${AX.map((a,i)=>`<div class="bar ${lowMark&&lowMark.includes(i)?'low':''}"><span>${a.n}</span><span class="t"><i style="width:${Math.max(1,arr[i])}%"></i></span><span class="v">${r0(arr[i])}</span></div>`).join('')}</div>`;
 const spark=arr=>`<span class="spark" data-t="${AX.map((a,i)=>a.s+' '+r0(arr[i])).join(' / ')}">${arr.map(v=>`<i style="height:${Math.max(2,v*.26)}px"></i>`).join('')}</span>`;
 function bestDepts(n,sc){return S.depts.map(d=>({d,f:fit(n,d,sc)})).sort((a,b)=>b.f-a.f)}
 // ---------- views ----------
+
+// ---------- 職種での絞り込み（管理者画面） ----------
+const lnTag=n=>isLN(n)?' <span class="lntag" title="准看護師">准看</span>':'';
+const jobOK=n=>!S.jobf||(S.jobf==='准看護師'?isLN(n):!isLN(n));
+const NJ=()=>S.nurses.filter(jobOK);
+const jobSel=()=>`<span class="jobsel"><label for="jobf">職種</label><select id="jobf">${[['','全員'],['看護師','看護師のみ'],['准看護師','准看護師のみ']].map(([v,t])=>`<option value="${v}" ${(S.jobf||'')===v?'selected':''}>${t}</option>`).join('')}</select></span>`;
+const jobTag=()=>S.jobf?`<span class="jobtag">${S.jobf}のみ</span>`:'';
+const bindJob=fn=>{const el=$('#jobf');if(el)el.onchange=()=>{S.jobf=el.value;save();fn()}};
 function vList(){
- const N=S.nurses;const scs=N.map(score);const app=$('#app');
- if(!N.length){app.innerHTML=syncBar()+`<div class="panel"><h2>まだ回答がありません</h2><p>看護師さんの回答は、上の「スプレッドシートから読み込む」で表示されます。</p></div>`;bindSync();return}
+ const N=NJ();const scs=N.map(score);const app=$('#app');
+ if(!N.length){app.innerHTML=syncBar()+`<div class="tools jobbar">${jobSel()}</div><div class="panel"><h2>${S.jobf?S.jobf+'の回答がありません':'まだ回答がありません'}</h2><p>看護師さんの回答は、上の「スプレッドシートから読み込む」で表示されます。</p></div>`;bindSync();return}
  const avg=AX.map((_,i)=>scs.reduce((a,s)=>a+s.arr[i],0)/N.length);const tot=avg.reduce((a,b)=>a+b,0)/AX.length;
  const order=avg.map((v,i)=>i).sort((a,b)=>avg[a]-avg[b]);const weak=order[0],strong=order[5];
  const leaders=N.filter(nightLeader).length;const deps=[...new Set(N.map(n=>n.dept))];
- app.innerHTML=syncBar()+`<div class="grid2"><div><h2>組織の総合力は平均${r0(tot)}点。伸びしろは「${AX[weak].n}」</h2>
+ app.innerHTML=syncBar()+`<div class="tools jobbar">${jobSel()}</div><div class="grid2"><div><h2>${jobTag()}組織の総合力は平均${r0(tot)}点。伸びしろは「${AX[weak].n}」</h2>
  <p class="muted">登録${N.length}名の平均。最も高いのは「${AX[strong].n}」（${r0(avg[strong])}点）。</p><div class="panel" style="margin-top:12px"><div class="fig" id="orgR"></div></div></div>
  <div><div class="kpis"><div class="kpi"><b>${N.length}名</b><span>回答した人数</span></div><div class="kpi"><b>${r0(tot)}</b><span>平均総合力（100点満点）</span></div><div class="kpi"><b>${leaders}名</b><span>夜勤リーダーを担える人</span></div><div class="kpi"><b>${N.filter(n=>(n.qual||0)>=2).length}名</b><span>特定行為・認定・専門</span></div></div>
  <h3 style="margin:18px 0 10px">領域別の平均</h3>${barsHTML(avg,[weak])}
@@ -583,7 +598,7 @@ function vList(){
  radar($('#orgR'),[{name:'組織平均',v:avg,c:'var(--s1)'}]);bindSync();
  const rows=()=>{const q=$('#q').value.trim(),fd=$('#fd').value;
   $('#tbl tbody').innerHTML=N.map((n,i)=>({n,s:scs[i]})).filter(x=>(!q||x.n.name.includes(q))&&(!fd||x.n.dept===fd)).sort((a,b)=>b.s.total-a.s.total).map(({n,s})=>{const ti=s.arr.indexOf(Math.max(...s.arr));
-   return`<tr class="click" data-id="${esc(n.id)}" tabindex="0"><td><b>${esc(n.name)}</b>${(+n.navail||0)===0?' <span class="tag bad">夜勤不可</span>':''}</td><td>${esc(n.dept)}</td><td class="n"><b>${r0(s.total)}</b></td><td class="hide-s">${spark(s.arr)}</td><td>${AX[ti].n} <span class="muted">${r0(s.arr[ti])}</span></td></tr>`}).join('')||'<tr><td colspan="6" class="muted">該当者がいません</td></tr>'};
+   return`<tr class="click" data-id="${esc(n.id)}" tabindex="0"><td><b>${esc(n.name)}</b>${lnTag(n)}${(+n.navail||0)===0?' <span class="tag bad">夜勤不可</span>':''}</td><td>${esc(n.dept)}</td><td class="n"><b>${r0(s.total)}</b></td><td class="hide-s">${spark(s.arr)}</td><td>${AX[ti].n} <span class="muted">${r0(s.arr[ti])}</span></td></tr>`}).join('')||'<tr><td colspan="6" class="muted">該当者がいません</td></tr>'};
  rows();$('#q').oninput=rows;$('#fd').onchange=rows;
  $('#tbl').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)location.hash='nurse-'+tr.dataset.id};
  $('#tbl').onkeydown=e=>{if(e.key==='Enter'){const tr=e.target.closest('tr[data-id]');if(tr)location.hash='nurse-'+tr.dataset.id}};
@@ -763,7 +778,7 @@ function vNurse(id){
   const rows=x.lad?items.map(({q,v})=>{const has=v!=null&&v!=='';const vv=Math.max(0,Math.min(4,Math.round(+v||0)));return`<div class="sk lvg${has?vv:'x'}"><div class="pill">${esc(q[1])}<small class="ldtxt">${has?esc(LADS[q[0]][vv]):'未回答'}</small></div>${MODE==='a'&&has?`<span class="lvt">${RN[vv]}</span>`:''}</div>`}).join(''):items.map(({q,v})=>{const sc=q[0]==='nt1'?SC_N1:SC4;const has=v!=null&&v!=='';const vv=Math.max(0,Math.min(4,Math.round(+v||0)));return`<div class="sk lvg${has?vv:'x'}"><div class="pill">${esc(shortOf(q))}</div><span class="lvt">${has?esc(sc[vv]):'未回答'}</span></div>`}).join('');
   return`<div class="panel skl"><div class="hd"><b>${x.t}</b><span class="cnt">${items.length}</span></div>${rows||'<p class="muted" style="text-align:center">まだ登録された領域がありません</p>'}
   ${MODE==='a'?'':`<button class="redo" data-step="${x.st}">✎ この項目を答え直す</button>`}</div>`};
- app.innerHTML=`<section class="hero"><p class="adm" style="margin:0 0 8px;text-align:left"><a href="#list" style="color:#fff">← 一覧へ戻る</a></p><span class="name">${esc(n.name)}</span><p style="margin:10px 0 0;font-weight:700">総合力</p>
+ app.innerHTML=`<section class="hero"><p class="adm" style="margin:0 0 8px;text-align:left"><a href="#list" style="color:#fff">← 一覧へ戻る</a></p><span class="name">${esc(n.name)}</span>${isLN(n)?'<span class="lntag lnbig">准看護師</span>':''}<p style="margin:10px 0 0;font-weight:700">総合力</p>
  <p class="big grow">${r0(sum)}<small> / ${MAXT}</small></p>
  <div class="chips">${MODE==='a'&&n.sid?`<div class="chip"><span>職員番号</span><b>${esc(n.sid)}</b></div>`:''}<div class="chip"><span>所属</span><b>${esc(n.dept)}</b></div>${n.job?`<div class="chip"><span>職種</span><b>${esc(n.job)}</b></div>`:''}<div class="chip"><span>経験年数</span><b>${esc(n.years)}年</b></div><div class="chip"><span>夜勤</span><b>${esc(NAVAIL[+n.navail||0].replace('（0回）',''))}</b></div></div></section>
  <div class="grid2"><div class="panel"><h3 style="text-align:center">総合力グラフ</h3><div class="fig" id="pR"></div>
@@ -813,14 +828,13 @@ function vAssess(id){
  const answered=st=>st.prof?!!(D.name&&D.sid):st.lad?LADQ.every(q=>has(q[0])):st.spec?SPEC.some(q=>has(q[0])):(st.q||st.lv).every(q=>has(q[0]));
  const qHTML=(q,sc,o={})=>`<div class="q" data-qid="${esc(q[0])}"><p>${esc(o.title||q[1])}</p>${o.sub?`<p class="muted" style="margin:-6px 0 10px;font-size:13px">含まれる内容：${esc(o.sub)}</p>`:''}<div class="opts four sp5" role="radiogroup" aria-label="${esc(o.title||q[1])}">${sc.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(q[0])}" value="${v}" ${has(q[0])&&+D.a[q[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div></div>`;
  const st=STEPS[step];let body='';
- if(st.prof){body=`<div class="fields"><label class="field"><span>職員番号<small class="fhint">半角数字3〜5桁（先頭の0は不要）</small></span><input id="f_sid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" value="${esc(D.sid||'')}" placeholder="例：1234"><span class="ferr" id="e_sid"></span></label><div class="field"><span>氏名<small class="fhint">姓と名を分けて入力</small></span><div class="nm2"><input id="f_fam" aria-label="姓" placeholder="姓（例：近森）" autocomplete="off" value="${esc(nameParts(D.name)[0])}"><input id="f_giv" aria-label="名" placeholder="名（例：花子）" autocomplete="off" value="${esc(nameParts(D.name)[1])}"></div><span class="ferr" id="e_name"></span></div>
+ if(st.prof){body=`<div class="fields"><div class="field fwide jobrow"><span>職種<small class="fhint">はじめに選んでください</small></span><div class="jobbtns">${JOBS.map(t=>`<button type="button" class="jobb ${D.job===t?'on':''}" data-job="${t}">${t}</button>`).join('')}</div><select id="f_job" hidden><option value="" ${D.job?'':'selected'}></option>${JOBS.map(t=>`<option ${D.job===t?'selected':''}>${t}</option>`).join('')}</select><small class="fhint" id="lnhint" ${isLN(D)?'':'hidden'} style="margin:2px 0 0">准看護師の方は、臨床能力（ラダー）の質問はありません（全40問）。</small></div><label class="field"><span>職員番号<small class="fhint">半角数字3〜5桁（先頭の0は不要）</small></span><input id="f_sid" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" value="${esc(D.sid||'')}" placeholder="例：1234"><span class="ferr" id="e_sid"></span></label><div class="field"><span>氏名<small class="fhint">姓と名を分けて入力</small></span><div class="nm2"><input id="f_fam" aria-label="姓" placeholder="姓（例：近森）" autocomplete="off" value="${esc(nameParts(D.name)[0])}"><input id="f_giv" aria-label="名" placeholder="名（例：花子）" autocomplete="off" value="${esc(nameParts(D.name)[1])}"></div><span class="ferr" id="e_name"></span></div>
   <label class="field">現在の所属部署<select id="f_dept">${deptOpts(D.dept)}</select></label>
-  <label class="field">看護師としての経験年数<input id="f_years" type="number" min="0" max="50" value="${esc(D.years)}"></label>
+  <label class="field"><span><span class="jobw">${D.job||'看護師'}</span>としての経験年数</span><input id="f_years" type="number" min="0" max="50" value="${esc(D.years)}"></label>
   <label class="field">現部署での経験年数<input id="f_cy" type="number" min="0" max="50" value="${esc(D.curYears)}"></label>
-  <label class="field">看護師としての経験部署数（現部署を含む）<input id="f_dc" type="number" min="1" max="20" value="${esc(D.deptCount)}"></label>
-  <label class="field">職種<select id="f_job"><option value="" ${D.job?'':'selected'}>選んでください</option>${JOBS.map(t=>`<option ${D.job===t?'selected':''}>${t}</option>`).join('')}</select><small class="fhint" id="lnhint" ${isLN(D)?'':'hidden'} style="margin:2px 0 0">准看護師の方は、臨床能力（ラダー）の質問はありません。</small></label>
-  <label class="field" id="ladf" ${isLN(D)?'hidden':''}>現在の臨床能力（ラダー）の取得<select id="f_lad"><option value="" ${ladHas(D)?'':'selected'}>選んでください</option>${LADN.map((t,i)=>`<option value="${i}" ${ladHas(D)&&+D.lad===i?'selected':''}>${i?'ラダー'+t:t}</option>`).join('')}</select></label>
+  <label class="field"><span><span class="jobw">${D.job||'看護師'}</span>としての経験部署数（現部署を含む）</span><input id="f_dc" type="number" min="1" max="20" value="${esc(D.deptCount)}"></label>
   <label class="field">対応可能な夜勤回数<select id="f_nav"><option value="" ${D.navail===''||D.navail==null?'selected':''}>選んでください</option>${NAVAIL.map((t,i)=>`<option value="${i}" ${D.navail!==''&&D.navail!=null&&+D.navail===i?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="field" id="ladf" ${isLN(D)?'hidden':''}>現在の臨床能力（ラダー）の取得<select id="f_lad"><option value="" ${ladHas(D)?'':'selected'}>選んでください</option>${LADN.map((t,i)=>`<option value="${i}" ${ladHas(D)&&+D.lad===i?'selected':''}>${i?'ラダー'+t:t}</option>`).join('')}</select></label>
   <div class="field fwide"><span>資格・研修（当てはまるものをすべて選んでください。なければ選ばなくて大丈夫です）</span><div class="qchks">${QUAL.slice(1).map((q,k)=>`<label class="qchk"><input type="checkbox" data-qual="${k+1}" ${qualsOf(D).includes(k+1)?'checked':''}>${esc(q[0])}</label>`).join('')}</div></div></div>
   <p class="note">職員番号は、回答を一人ずつ区別するために使います。答え直すときも同じ職員番号を入れてください。経験年数・経験部署・夜勤回数は点数には入りません。</p>`}
  else if(st.spec){body='<div class="spnote"><p class="sph"><b>経験のある領域だけ</b>に答えてください</p><p>経験のある領域にチェックを入れると、3つの小項目が出ます。<br><b>経験のない領域はチェックせず、そのままで大丈夫です</b>（全部の領域に答える必要はありません）。</p></div><p id="spwarn" class="spwarn" style="display:none"></p>'+SPEC.map(q=>`<div class="q"><label class="spchk"><input type="checkbox" data-sp="${esc(q[0])}" ${has(q[0])?'checked':''}><span>${esc(q[1])}</span><em class="spon">経験あり</em></label><div class="spsub" data-spo="${esc(q[0])}" style="${has(q[0])?'':'display:none'}">${(SPSUB[q[0]]||[]).map(sq=>`<p class="sqt">${esc(sq[1])}</p><div class="opts four sp5" data-qid="${esc(sq[0])}">${SC4.map((t,v)=>`<label class="opt lvg${v}"><input type="radio" name="${esc(sq[0])}" value="${v}" ${has(sq[0])&&+D.a[sq[0]]===v?'checked':''}>${lbl(t)}</label>`).join('')}</div>`).join('')}</div></div>`).join('')}
@@ -846,7 +860,8 @@ function vAssess(id){
   if(t.dataset.sp){const o=$(`[data-spo="${t.dataset.sp}"]`);if(t.checked){o.style.display=''}else{o.style.display='none';delete D.a[t.dataset.sp];(SPSUB[t.dataset.sp]||[]).forEach(sq=>delete D.a[sq[0]]);o.querySelectorAll('input').forEach(r=>r.checked=false)}spWarn()}live()});
  const spWarn=()=>{const w=$('#spwarn');if(!w)return;const c=SPEC.filter(q=>has(q[0])||($(`[data-sp="${q[0]}"]`)||{}).checked).length;w.style.display=c>=6?'':'none';w.textContent=`今 ${c} 領域にチェックが入っています。実際に経験したことのある領域だけで大丈夫です。経験のない領域はチェックを外してください。`};spWarn();$('#frm').addEventListener('input',live);
  $('#frm').onsubmit=e=>e.preventDefault();live();
- if($('#f_job'))$('#f_job').onchange=()=>{const ln=$('#f_job').value==='准看護師';$('#ladf').hidden=ln;$('#lnhint').hidden=!ln;if(ln){$('#f_lad').value='';LADQ.forEach(q=>delete D.a[q[0]])}sync();const sb=document.querySelector('.stepbar');if(sb){const n=ln?7:8;sb.querySelector('span').innerHTML=`ステップ <b>${step+1}</b> / ${n}`;const d=sb.querySelector('.sdots');d.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('')}live()};
+ document.querySelectorAll('.jobb').forEach(b=>b.onclick=()=>{$('#f_job').value=b.dataset.job;document.querySelectorAll('.jobb').forEach(x=>x.classList.toggle('on',x===b));const f=b.closest('.qmiss');if(f)f.classList.remove('qmiss');$('#f_job').onchange()});
+ if($('#f_job'))$('#f_job').onchange=()=>{const ln=$('#f_job').value==='准看護師';$('#ladf').hidden=ln;document.querySelectorAll('.jobw').forEach(e=>e.textContent=ln?'准看護師':'看護師');$('#lnhint').hidden=!ln;if(ln){$('#f_lad').value='';LADQ.forEach(q=>delete D.a[q[0]])}sync();const sb=document.querySelector('.stepbar');if(sb){const n=ln?7:8;sb.querySelector('span').innerHTML=`ステップ <b>${step+1}</b> / ${n}`;const d=sb.querySelector('.sdots');d.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('')}live()};
  if(window._pm){window._pm=0;setTimeout(()=>showMiss(missOf(st)),50)}
  if($('#f_sid'))$('#f_sid').addEventListener('input',e=>{const t=e.target,v=t.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^0-9]/g,'');if(v!==t.value)t.value=v});
  if($('#f_sid'))$('#f_sid').addEventListener('blur',e=>{e.target.value=nsid(e.target.value)});
@@ -873,8 +888,8 @@ const AS={rd:'',sk:'q:s_cv',th:3,grp:'',ex:'',night:false,tg:''};
 // ---------- 夜勤の戦力（全部署） ----------
 const NV_MID=[0,2,5,8],NIGHT_HI=75;
 function vNight(){
- const app=$('#app');const N=S.nurses;const axN=AX.findIndex(a=>a.k==='night');
- const tabs=`<div class="subtabs"><a href="#analysis">部署ごとの分析</a><a href="#analysis-all">全部署の比較</a><a href="#analysis-night" class="on">夜勤の戦力</a><button class="prtbtn" data-prt="夜勤の戦力${AS.tg?'（'+esc(AS.tg)+'）':''}">印刷（A4）</button></div>`;
+ const app=$('#app');const N=NJ();const axN=AX.findIndex(a=>a.k==='night');
+ const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis">部署ごとの分析</a><a href="#analysis-all">全部署の比較</a><a href="#analysis-night" class="on">夜勤の戦力</a><button class="prtbtn" data-prt="夜勤の戦力${AS.tg?'（'+esc(AS.tg)+'）':''}">印刷（A4）</button></div>`;
  if(!N.length){app.innerHTML=syncBar()+tabs+'<p>回答データがありません。</p>';bindSync();return}
  const groups=[...new Set(S.depts.map(d=>d.group||'未設定'))];
  const info=n=>{const v=score(n).arr[axN];const can=(+n.navail||0)>0;const lead=(+(n.a.nt1??0))>=3;return{n,v,can,hi:v>=NIGHT_HI,lead,cnt:NV_MID[+n.navail||0]}};
@@ -936,7 +951,7 @@ const insHTML=(L,title)=>L.length?`<div class="panel insp"><h3><span class="insi
 const nmList=(L,k=3)=>L.slice(0,k).map(x=>`<b>${esc(x)}</b>`).join('、')+(L.length>k?` など${L.length}部署`:'');
 function vAnalysis(sub){
  if(sub==='night'){vNight();return}
- const N=S.nurses,app=$('#app');if(!N.length){app.innerHTML=syncBar()+'<p>回答データがありません。</p>';bindSync();return}
+ const N=NJ(),app=$('#app');if(!N.length){app.innerHTML=syncBar()+`<div class="tools jobbar">${jobSel()}</div><p>${S.jobf?S.jobf+'の':''}回答データがありません。</p>`;bindSync();return}
  const ALL=sub==='all';
  const scs=N.map(score);const avg=AX.map((_,i)=>scs.reduce((a,s)=>a+s.arr[i],0)/N.length);const mAll=scs.reduce((a,s)=>a+s.sum,0)/N.length;
  const CAT=skillCatalog();const specName=id=>shortOf(SPEC.find(q=>q[0]===id)||[id,id]);
@@ -950,7 +965,7 @@ function vAnalysis(sub){
  const histo=(vals,lo,hi,step,lbl,mini,ref)=>{const nb=Math.round((hi-lo)/step),c=Array(nb).fill(0);vals.forEach(v=>{c[Math.min(nb-1,Math.max(0,Math.floor((v-lo)/step)))]++});const mx=Math.max(1,...c);const av=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
   return`<div class="hist">${c.map((n,k)=>`<div class="col" data-t="${lo+k*step}〜${lo+(k+1)*step}${lbl}：${n}名"><span class="hn">${n||''}</span><span class="b" style="height:${n/mx*100}%"></span></div>`).join('')}<span class="havg" style="left:${(av-lo)/(hi-lo)*100}%" data-t="平均 ${r0(av)}${lbl}">${mini?'':`<em>平均${r0(av)}</em>`}</span>${ref!=null?`<span class="href" style="left:${(ref-lo)/(hi-lo)*100}%" data-t="全体の平均 ${r0(ref)}${lbl}"></span>`:''}</div><div class="hx">${Array.from({length:nb+1},(_,k)=>k).filter(k=>mini?true:k%2===0).map(k=>`<span style="left:${k/nb*100}%;transform:translateX(${k===0?0:k===nb?-100:-50}%)">${lo+k*step}</span>`).join('')}</div>`};
  const sgn=x=>(x>=0?'+':'−')+Math.abs(r0(x));
- const tabs=`<div class="subtabs"><a href="#analysis" class="${ALL?'':'on'}">部署ごとの分析</a><a href="#analysis-all" class="${ALL?'on':''}">全部署の比較</a><a href="#analysis-night">夜勤の戦力</a><button class="prtbtn" data-prt="${ALL?'全部署の比較'+(AS.tg?'（'+esc(AS.tg)+'）':''):'部署ごとの分析'}">印刷（A4）</button></div>`;
+ const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis" class="${ALL?'':'on'}">部署ごとの分析</a><a href="#analysis-all" class="${ALL?'on':''}">全部署の比較</a><a href="#analysis-night">夜勤の戦力</a><button class="prtbtn" data-prt="${ALL?'全部署の比較'+(AS.tg?'（'+esc(AS.tg)+'）':''):'部署ごとの分析'}">印刷（A4）</button></div>`;
  if(!ALL){
   if(!depts.some(x=>x.d.name===AS.rd))AS.rd=depts.slice().sort((a,b)=>b.c-a.c)[0].d.name;
   const x=depts.find(y=>y.d.name===AS.rd);const diff=x.avg-mAll;
@@ -977,7 +992,7 @@ function vAnalysis(sub){
   <div class="axcards">${AX.map((a,j)=>{const vv=x.ii.map(i=>scs[i].arr[j]);const d=x.av[j]-avg[j];return`<div class="panel axc"><h3>${a.n}</h3><p class="bignum"><b>${r0(x.av[j])}</b><span> / 100点</span></p><p class="cmp">全体 ${r0(avg[j])}点 <b style="color:${d>=0?'var(--good)':'var(--bad)'}">${sgn(d)}</b></p>${histo(vv,0,100,20,'点',1,avg[j])}</div>`}).join('')}</div>
   <div class="grid2" style="margin-top:26px;align-items:start"><div class="panel"><h3>専門領域の担い手（「一人でできる」以上）</h3>${x.cov.length?`<div class="covl">${x.cov.map(c=>`<div class="covr"><span>${esc(specName(c.id))}</span><b class="${c.c?'':'z'}">${c.c}名</b>${c.c?'':`<button class="tag bad gap" data-sk="q:${esc(c.id)}" data-th="3" data-ex="${esc(x.d.name)}">他部署から探す</button>`}</div>`).join('')}</div>`:'<p class="muted">この部署の専門領域は未設定です（設定・データで設定できます）。</p>'}
    ${x.low.length?`<p style="margin:14px 0 6px;font-weight:700">全体より低い項目</p>${x.low.map(j=>`<button class="tag gap" data-sk="ax:${j}" data-th="70" data-ex="${esc(x.d.name)}" style="margin:2px">${AX[j].n}が高い人を探す</button>`).join('')}`:''}</div>
-   <div class="panel"><h3>メンバー</h3><div class="scroll"><table id="mt"><thead><tr><th>氏名</th><th class="n">総合</th>${AX.map(a=>`<th class="n hide-s">${a.s}</th>`).join('')}<th>夜勤</th></tr></thead><tbody>${x.ii.slice().sort((a,b)=>scs[b].sum-scs[a].sum).map(i=>`<tr class="click" data-id="${esc(N[i].id)}"><td style="white-space:nowrap"><b>${esc(N[i].name)}</b></td><td class="n"><b>${r0(scs[i].sum)}</b></td>${scs[i].arr.map(v=>`<td class="n hide-s">${r0(v)}</td>`).join('')}<td>${(+N[i].navail||0)?esc(NAVAIL[+N[i].navail]):'<span class="tag bad">不可</span>'}</td></tr>`).join('')}</tbody></table></div></div></div>
+   <div class="panel"><h3>メンバー</h3><div class="scroll"><table id="mt"><thead><tr><th>氏名</th><th class="n">総合</th>${AX.map(a=>`<th class="n hide-s">${a.s}</th>`).join('')}<th>夜勤</th></tr></thead><tbody>${x.ii.slice().sort((a,b)=>scs[b].sum-scs[a].sum).map(i=>`<tr class="click" data-id="${esc(N[i].id)}"><td style="white-space:nowrap"><b>${esc(N[i].name)}</b>${lnTag(N[i])}</td><td class="n"><b>${r0(scs[i].sum)}</b></td>${scs[i].arr.map(v=>`<td class="n hide-s">${r0(v)}</td>`).join('')}<td>${(+N[i].navail||0)?esc(NAVAIL[+N[i].navail]):'<span class="tag bad">不可</span>'}</td></tr>`).join('')}</tbody></table></div></div></div>
   <div class="panel" id="find" style="margin-top:26px"><h2 style="margin-bottom:6px">スキルを持つ人を探す</h2>
  <div class="tools"><select id="sk" aria-label="探すスキル">${[...new Set(CAT.map(c=>c.grp))].map(g=>`<optgroup label="${esc(g)}">${CAT.filter(c=>c.grp===g).map(c=>`<option value="${esc(c.id)}" ${c.id===AS.sk?'selected':''}>${esc(c.label)}</option>`).join('')}</optgroup>`).join('')}</select>
  <select id="th" aria-label="条件"></select>
@@ -995,7 +1010,7 @@ function vAnalysis(sub){
   <div class="grid2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center"><div class="fig radfig" id="crad"></div><div id="ctab"></div></div></div>
   <div class="panel" style="margin-top:18px"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between"><h3 style="font-size:20px">部署ごとの総合力と一人あたりの平均</h3>
   <div class="tools" style="margin:0"><label for="ds" class="muted">並べ替え</label><select id="ds"><option value="avg" ${(AS.ds||'avg')==='avg'?'selected':''}>一人あたりの総合力が高い順</option><option value="total" ${AS.ds==='total'?'selected':''}>部署の総合力（合計）が高い順</option><option value="order" ${AS.ds==='order'?'selected':''}>部署の並び順（選択画面と同じ）</option></select><label for="dnx" class="muted">夜勤不可の人の夜勤対応力</label><select id="dnx"><option value="" ${AS.dnx?'':'selected'}>含める</option><option value="1" ${AS.dnx?'selected':''}>除く</option></select><label for="dsm" class="muted">棒の長さ</label><select id="dsm"><option value="avg" ${AS.dsm!=='sum'?'selected':''}>一人あたりの総合力</option><option value="sum" ${AS.dsm==='sum'?'selected':''}>部署全員の合計</option></select></div></div>
-  ${stackLegend()}<div class="legend" style="margin:2px 0 4px"><span><i style="background:var(--s1);border-radius:50%"></i>右側：一人ひとりの総合力</span><span><i style="background:var(--ink);width:3px"></i>部署の平均</span></div><div id="drows"></div></div>
+  ${stackLegend()}<div class="legend" style="margin:2px 0 4px"><span><i style="background:var(--s1);border-radius:50%"></i>右側：一人ひとりの総合力</span><span><i class="dln" style="border-radius:50%;display:inline-block"></i>准看護師</span><span><i style="background:var(--ink);width:3px"></i>部署の平均</span></div><div id="drows"></div></div>
   <h2 class="pbreak" style="margin-top:30px">部署×項目の比較</h2><p class="muted" style="margin-top:4px">各項目の部署平均（100点満点）。青は全体平均より高く、赤は低い項目です。専門領域の担い手がいない部署は <b id="nocov"></b>。</p>
   <div class="scroll"><table class="hm" id="dt"></table></div>
   <div class="pnot"><h2 class="pbreak" style="margin-top:30px">項目ごとのスコア（全体）</h2><p class="muted" style="margin:4px 0 12px">各項目100点満点の平均点と、点数の分布（棒の上の数字は人数）です。</p><div class="axcards" id="hax"></div></div>
@@ -1017,7 +1032,7 @@ function vAnalysis(sub){
      rows.length-many.length?`回答者が2名以下の部署が${rows.length-many.length}部署あります。個人の結果がそのまま出るため、参考程度に見てください。`:''].filter(Boolean);
     $('#insA').innerHTML=insHTML(L)}
    $('#drows').innerHTML=`${AS.dnx?'<p class="dnote">夜勤不可の人の夜勤対応力を除いて（0点として）計算・並べ替えています。</p>':''}<div class="drow dh"><span>部署</span><span class="n">人数</span><span>${md==='sum'?'部署の総合力（全員の合計）':'総合力の内訳（一人あたり）'}</span><span class="n">平均</span><span>一人ひとりの総合力（0〜${MAXT}点）</span></div>`+dr.map(x=>`<div class="drow"><b class="dn"><a href="#analysis" data-rd="${esc(x.d.name)}">${esc(x.d.name)}</a></b><span class="n">${x.c}名</span><span class="tb stkw">${stackHTML(CP[x.d.name],smax,x.d.name,AS.dnx)}<em>${r0(shown(x))}</em></span><span class="n av">${r0(x.avg2)}</span>
-    <span class="strip">${x.ii.map(i=>`<i class="dot" style="left:${pv(i)/MAXT*100}%" data-t="${esc(N[i].name)}：${r0(pv(i))}点"></i>`).join('')}<i class="avl" style="left:${x.avg2/MAXT*100}%" data-t="${esc(x.d.name)} 平均 ${r0(x.avg2)}点"></i></span></div>`).join('');
+    <span class="strip">${x.ii.map(i=>`<i class="dot ${isLN(N[i])?'dln':''}" style="left:${pv(i)/MAXT*100}%" data-t="${esc(N[i].name)}${isLN(N[i])?'（准看護師）':''}：${r0(pv(i))}点"></i>`).join('')}<i class="avl" style="left:${x.avg2/MAXT*100}%" data-t="${esc(x.d.name)} 平均 ${r0(x.avg2)}点"></i></span></div>`).join('');
    $('#nocov').textContent=rows.filter(x=>x.cov.some(c=>c.c===0)).length+'部署';
   $('#dt').innerHTML=`<thead><tr><th>部署</th><th class="n">人数</th>${AX.map(a=>`<th class="d">${a.s}</th>`).join('')}<th>専門領域（一人でできる人）</th><th class="n">夜勤リーダー可</th><th>足りないスキル</th></tr></thead><tbody>${rows.map(x=>`<tr><td style="white-space:nowrap"><b><a href="#analysis" data-rd="${esc(x.d.name)}">${esc(x.d.name)}</a></b></td><td class="n">${x.c}</td>${x.av.map((v,j)=>`<td class="c" style="${tint(v,avg[j])}" data-t="${esc(x.d.name)}｜${AX[j].n} ${r0(v)}点（組織平均 ${r0(avg[j])}）">${r0(v)}</td>`).join('')}
   <td style="min-width:11em">${x.cov.length?x.cov.map(c=>`<span class="tag ${c.c?'':'bad'}" style="margin:2px">${esc(specName(c.id))} ${c.c}名</span>`).join(''):'<span class="muted">未設定</span>'}</td><td class="n">${x.lead}名</td>
@@ -1039,7 +1054,7 @@ function vAnalysis(sub){
   const hit=N.map((n,i)=>({n,i,v:val(n,i)})).filter(x=>x.v>=AS.th&&(!AS.grp||grpOf(x.n.dept)===AS.grp)&&(!AS.ex||x.n.dept!==AS.ex)&&(!AS.night||(+x.n.navail||0)>0)).sort((a,b)=>b.v-a.v||scs[b.i].total-scs[a.i].total);
   $('#exb').innerHTML=AS.ex?`<span class="tag" style="padding:6px 12px">${esc(AS.ex)} 以外から探しています <button id="exx" style="min-height:0;padding:0 6px;border:0;background:none;cursor:pointer" aria-label="条件を外す">✕</button></span>`:'';if($('#exx'))$('#exx').onclick=()=>{AS.ex='';find()};
   $('#fc').textContent=`「${c.label}」${$('#th').selectedOptions[0].text}の人：${hit.length}名`;
-  $('#ft').innerHTML=hit.length?`<thead><tr><th>氏名</th><th>現所属</th><th class="hide-s">部署グループ</th><th class="n">${c.kind==='ax'?'点数':'回答'}</th><th class="n">総合</th><th class="n hide-s">経験</th><th>夜勤</th></tr></thead><tbody>${hit.map(({n,i,v})=>`<tr class="click" data-id="${esc(n.id)}" tabindex="0"><td><b>${esc(n.name)}</b></td><td>${esc(n.dept)}</td><td class="hide-s muted">${esc(grpOf(n.dept))}</td><td class="n"><b style="color:var(--hot)">${c.kind==='ax'?r0(v):esc(SC4[Math.round(v)])}</b></td><td class="n">${r0(scs[i].total)}</td><td class="n hide-s">${esc(n.years)}年</td><td>${(+n.navail||0)?esc(NAVAIL[+n.navail]):'<span class="tag bad">不可</span>'}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="muted">条件に合う人がいません。条件をゆるめてみてください。</td></tr></tbody>';save()};
+  $('#ft').innerHTML=hit.length?`<thead><tr><th>氏名</th><th>現所属</th><th class="hide-s">部署グループ</th><th class="n">${c.kind==='ax'?'点数':'回答'}</th><th class="n">総合</th><th class="n hide-s">経験</th><th>夜勤</th></tr></thead><tbody>${hit.map(({n,i,v})=>`<tr class="click" data-id="${esc(n.id)}" tabindex="0"><td><b>${esc(n.name)}</b>${lnTag(n)}</td><td>${esc(n.dept)}</td><td class="hide-s muted">${esc(grpOf(n.dept))}</td><td class="n"><b style="color:var(--hot)">${c.kind==='ax'?r0(v):esc(SC4[Math.round(v)])}</b></td><td class="n">${r0(scs[i].total)}</td><td class="n hide-s">${esc(n.years)}年</td><td>${(+n.navail||0)?esc(NAVAIL[+n.navail]):'<span class="tag bad">不可</span>'}</td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="muted">条件に合う人がいません。条件をゆるめてみてください。</td></tr></tbody>';save()};
  thOpts();find();bindSync();
  $('#sk').onchange=()=>{thOpts();find()};$('#th').onchange=find;$('#sg').onchange=find;$('#nt').onchange=find;
  app.querySelectorAll('.gap').forEach(b=>b.onclick=()=>{AS.sk=b.dataset.sk;AS.th=+b.dataset.th;AS.ex=b.dataset.ex;AS.grp='';$('#sk').value=AS.sk;$('#sg').value='';thOpts();find();$('#find').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -1073,7 +1088,7 @@ function vTrend(){
  if(!PL.some(p=>p.k===TS.p1))TS.p1=PL[PL.length-1].k;
  if(!PL.some(p=>p.k===TS.p0)||TS.p0===TS.p1){const i1=PL.findIndex(p=>p.k===TS.p1);TS.p0=(PL[i1-1]||PL.find(p=>p.k!==TS.p1)).k}
  const key=r=>r.sid||String(r.name).replace(/\s/g,'');
- const A0=H.filter(r=>r.per===TS.p0),A1=H.filter(r=>r.per===TS.p1);
+ const A0=H.filter(r=>r.per===TS.p0&&jobOK(r)),A1=H.filter(r=>r.per===TS.p1&&jobOK(r));
  const inD=r=>!TS.d||r.dept===TS.d;
  const S0=A0.filter(inD).map(r=>({r,s:score(r)})),S1=A1.filter(inD).map(r=>({r,s:score(r)}));
  const m0={};A0.forEach(r=>m0[key(r)]=r);
@@ -1102,11 +1117,11 @@ function vTrend(){
  }else{
   const L=pairs.map(x=>{const d=x.s1.arr.map((v,i)=>v-x.s0.arr[i]);const bi=d.indexOf(Math.max(...d));return{x,diff:x.s1.sum-x.s0.sum,bi,bv:d[bi]}}).sort((a,b)=>b.diff-a.diff);
   const only1=A1.filter(inD).filter(r=>!m0[key(r)]).length;
-  lower=`<div class="panel"><h3>${esc(TS.d)}：一人ひとりの変化</h3><p class="muted" style="margin:2px 0 10px">前回と今回の両方に回答した${pairs.length}名${only1?`（今回はじめて回答した人：${only1}名）`:''}</p><div class="scroll"><table class="ttbl"><thead><tr><th>氏名</th><th class="n">前回</th><th class="n">今回</th><th class="n">差</th><th>一番伸びた領域</th></tr></thead><tbody>${L.map(o=>`<tr><td><b>${esc(o.x.r1.name)}</b></td><td class="n">${r0(o.x.s0.sum)}</td><td class="n">${r0(o.x.s1.sum)}</td><td class="n"><b class="${dc(o.diff,10)}">${sg(o.diff)}</b></td><td>${o.bv>=1?`${AX[o.bi].n} <span class="tup">${sg(o.bv)}</span>`:'<span class="muted">—</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">両方の期間に回答した人がいません</td></tr>'}</tbody></table></div></div>`;
+  lower=`<div class="panel"><h3>${esc(TS.d)}：一人ひとりの変化</h3><p class="muted" style="margin:2px 0 10px">前回と今回の両方に回答した${pairs.length}名${only1?`（今回はじめて回答した人：${only1}名）`:''}</p><div class="scroll"><table class="ttbl"><thead><tr><th>氏名</th><th class="n">前回</th><th class="n">今回</th><th class="n">差</th><th>一番伸びた領域</th></tr></thead><tbody>${L.map(o=>`<tr><td><b>${esc(o.x.r1.name)}</b>${lnTag(o.x.r1)}</td><td class="n">${r0(o.x.s0.sum)}</td><td class="n">${r0(o.x.s1.sum)}</td><td class="n"><b class="${dc(o.diff,10)}">${sg(o.diff)}</b></td><td>${o.bv>=1?`${AX[o.bi].n} <span class="tup">${sg(o.bv)}</span>`:'<span class="muted">—</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">両方の期間に回答した人がいません</td></tr>'}</tbody></table></div></div>`;
  }
  app.innerHTML=syncBar()+`<div class="subtabs"><button class="prtbtn" data-prt="経時変化（${esc(tgt)}）">印刷（A4）</button></div>
  ${smp?'<p class="note">表示中は架空のサンプルデータです。2回分の回答期間の回答を読み込むと、実際のデータに切り替わります。</p>':''}
- <div class="panel tsel"><label>前回<select id="tp0">${pOpt(TS.p0)}</select></label><span class="tarr">→</span><label>今回<select id="tp1">${pOpt(TS.p1)}</select></label><label>対象<select id="tdp"><option value="">病院全体</option>${deptOpts(TS.d)}</select></label></div>
+ <div class="panel tsel">${jobSel()}<label>前回<select id="tp0">${pOpt(TS.p0)}</select></label><span class="tarr">→</span><label>今回<select id="tp1">${pOpt(TS.p1)}</select></label><label>対象<select id="tdp"><option value="">病院全体</option>${deptOpts(TS.d)}</select></label></div>
  ${TS.d?'<p style="margin:14px 0 0"><a href="#trend" id="tback">← 病院全体に戻る</a></p>':''}<h2 style="margin:18px 0 4px">${esc(tgt)}の経時変化</h2><p class="muted" style="margin:0 0 12px">前回：${esc(lbl0)}　／　今回：${esc(lbl1)}</p>
  <div class="tkpi"><div class="panel"><span>回答者数</span><b>${S0.length}<small>名</small> → ${S1.length}<small>名</small></b></div>
  <div class="panel"><span>平均の総合力（${MAXT}点）</span><b>${S0.length?r0(t0):'—'} → ${S1.length?r0(t1):'—'}</b>${S0.length&&S1.length?`<em class="${dc(t1-t0,5)}">${sg(t1-t0)}点</em>`:''}</div>
@@ -1168,7 +1183,7 @@ function vStatus(){
  <div id="srows"></div></div>
  <div class="panel" style="margin-top:18px"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><h3 style="font-size:20px">まだ回答していない人</h3><div class="tools" style="margin:0"><select id="sd" aria-label="部署で絞る"><option value="">すべての部署</option>${drows.filter(x=>x.list.length).map(x=>`<option>${esc(x.d)}</option>`).join('')}</select><button id="scp">一覧をコピー</button><span id="smsg" class="muted"></span></div></div>
  <p class="muted" style="margin:4px 0 8px;font-size:14px">コピーした一覧は、師長さんへの声かけのお願いなどに貼り付けて使えます。</p><div class="scroll"><table id="ul"></table></div></div>
- ${extra.length?`<div class="panel" style="margin-top:18px"><h3>名簿にない回答（${extra.length}件）</h3><p class="muted" style="margin:4px 0 8px;font-size:14px">職員番号の入力違いの可能性があります。名簿と照らし合わせてください。</p><div class="scroll"><table><thead><tr><th>入力された職員番号</th><th>氏名</th><th>部署</th></tr></thead><tbody>${extra.map(n=>`<tr class="click" data-id="${esc(n.id)}"><td>${esc(n.sid||'（なし）')}</td><td><b>${esc(n.name)}</b></td><td>${esc(n.dept)}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+ ${extra.length?`<div class="panel" style="margin-top:18px"><h3>名簿にない回答（${extra.length}件）</h3><p class="muted" style="margin:4px 0 8px;font-size:14px">職員番号の入力違いの可能性があります。名簿と照らし合わせてください。</p><div class="scroll"><table><thead><tr><th>入力された職員番号</th><th>氏名</th><th>部署</th></tr></thead><tbody>${extra.map(n=>`<tr class="click" data-id="${esc(n.id)}"><td>${esc(n.sid||'（なし）')}</td><td><b>${esc(n.name)}</b>${lnTag(n)}</td><td>${esc(n.dept)}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
  const drawS=()=>{const so=$('#ss').value;const rs=drows.slice();if(so==='low')rs.sort((a,b)=>a.a/a.t-b.a/b.t);
   $('#srows').innerHTML=`<div class="srow dh"><span>部署</span><span class="n">回答 / 名簿</span><span>回答率</span><span class="n">率</span></div>`+rs.map(x=>{const p=x.a/x.t*100;return`<div class="srow"><b>${esc(x.d)}</b><span class="n">${x.a} / ${x.t}名</span><span class="rbar ${p<50?'low':''}"><i style="width:${p}%"></i></span><span class="n" style="font-weight:800;color:${p<50?'var(--bad)':'var(--hot)'}">${r0(p)}%</span></div>`}).join('')};
  const drawU=()=>{const f=$('#sd').value;const L=drows.filter(x=>!f||x.d===f).flatMap(x=>x.list.map(r=>({...r,dept:x.d})));
@@ -1261,7 +1276,7 @@ function vHome(){
  $('#app').innerHTML=`<section class="home"><div><h2>管理者ページ</h2><p>看護師さんが「わたしのスキルマップ」で回答した結果を、スプレッドシートから読み込んで確認・分析します。</p></div><div class="art">${art}</div></section>
  <h3 class="howh">メニュー</h3><div class="how amenu">${M.map((m,k)=>`<a class="panel" href="#${m[0]}" style="text-decoration:none;color:inherit;display:block"><b class="no">${k+1}</b><h3>${m[1]}</h3><p class="muted" style="margin:0">${m[2]}</p></a>`).join('')}</div>`;return}
  $('#app').innerHTML=`<section class="home"><div><h2>${MODE==='r'?'モリンちゃんと<br><span class="ph">スキルアップ</span><span class="ph">しよう！</span>':'あなたのスキルを、<br>見える形に。'}</h2>
- <p>${MODE==='r'?`<span class="ph">${nq}の質問に</span><span class="ph">答えると、</span><br><span class="ph">あなたのスキルが、</span><span class="ph">モリンちゃんの</span><span class="ph">スキルポイントと</span><span class="ph">レベルになります。</span><br><span class="ph">スキルが伸びると、</span><span class="ph">装備が</span><span class="ph">どんどん</span><span class="ph">増えていきます。</span><br><span class="ph">所要時間は</span><span class="ph">約10分です。</span>`:`${nq}の質問に答えるだけで、6つの領域のスキルがスコアとチャートになります。所要時間は約10分です。`}</p>
+ <p>${MODE==='r'?`<span class="ph">${nq}の質問</span><span class="ph">（准看護師は${nq-LADQ.length}問）に</span><span class="ph">答えると、</span><br><span class="ph">あなたのスキルが、</span><span class="ph">モリンちゃんの</span><span class="ph">スキルポイントと</span><span class="ph">レベルになります。</span><br><span class="ph">スキルが伸びると、</span><span class="ph">装備が</span><span class="ph">どんどん</span><span class="ph">増えていきます。</span><br><span class="ph">所要時間は</span><span class="ph">約10分です。</span>`:`${nq}の質問に答えるだけで、6つの領域のスキルがスコアとチャートになります。所要時間は約10分です。`}</p>
  ${MODE==='r'?periodBanner():''}${MODE==='r'&&pState()!=='open'?'':`<div class="gostart">${MODE==='r'?'<span class="gohint">ここからスタート！</span>':''}<a class="go ${MODE==='r'?'gor':''}" href="#assess">${MODE==='r'&&S.nurses[0]&&!isNewRound()?'もう一度答える ▶':MODE==='r'?'回答をはじめる ▶':'はじめる →'}</a></div>`}${MODE==='r'?(S.nurses[0]?'<a class="sub" href="#mine">前回の結果を見る</a>':''):'<a class="sub" href="#list">結果を見る</a>'}</div>
  <div class="art ${MODE==='r'?'artm':''}">${MODE==='r'?`<div class="mrow">${[new Set(),new Set(['basic','support']),new Set(GEAR.map(g=>g.k))].map((e,k)=>`<div>${morin(e,{legend:k===2})}<span>${['見習い','一人前','レジェンド'][k]}</span></div>`).join('<i class="marr"></i>')}</div>`:art}</div></section>
  <h3 class="howh">回答の流れ</h3><div class="how"><div class="panel"><b class="no">1</b><h3>質問に答える</h3><p class="muted" style="margin:0"><span class="ph">今の自分に</span><span class="ph">一番近いものを</span><span class="ph">選ぶだけ。</span><span class="ph">正解や良い・悪いは</span><span class="ph">ありません。</span></p></div>
