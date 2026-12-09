@@ -861,7 +861,7 @@ function vAssess(id){
  const spWarn=()=>{const w=$('#spwarn');if(!w)return;const c=SPEC.filter(q=>has(q[0])||($(`[data-sp="${q[0]}"]`)||{}).checked).length;w.style.display=c>=6?'':'none';w.textContent=`今 ${c} 領域にチェックが入っています。実際に経験したことのある領域だけで大丈夫です。経験のない領域はチェックを外してください。`};spWarn();$('#frm').addEventListener('input',live);
  $('#frm').onsubmit=e=>e.preventDefault();live();
  document.querySelectorAll('.jobb').forEach(b=>b.onclick=()=>{$('#f_job').value=b.dataset.job;document.querySelectorAll('.jobb').forEach(x=>x.classList.toggle('on',x===b));const f=b.closest('.qmiss');if(f)f.classList.remove('qmiss');$('#f_job').onchange()});
- if($('#f_job'))$('#f_job').onchange=()=>{const ln=$('#f_job').value==='准看護師';$('#ladf').hidden=ln;document.querySelectorAll('.jobw').forEach(e=>e.textContent=ln?'准看護師':'看護師');$('#lnhint').hidden=!ln;if(ln){$('#f_lad').value='';LADQ.forEach(q=>delete D.a[q[0]])}sync();const sb=document.querySelector('.stepbar');if(sb){const n=ln?7:8;sb.querySelector('span').innerHTML=`ステップ <b>${step+1}</b> / ${n}`;const d=sb.querySelector('.sdots');d.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<step?'d':i===step?'c':''}"></i>`).join('')}live()};
+ if($('#f_job'))$('#f_job').onchange=()=>{const ln=$('#f_job').value==='准看護師';if(ln){$('#f_lad').value='';LADQ.forEach(q=>delete D.a[q[0]])}sync();const y=scrollY;vAssess(id);scrollTo(0,y)};
  if(window._pm){window._pm=0;setTimeout(()=>showMiss(missOf(st)),50)}
  if($('#f_sid'))$('#f_sid').addEventListener('input',e=>{const t=e.target,v=t.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^0-9]/g,'');if(v!==t.value)t.value=v});
  if($('#f_sid'))$('#f_sid').addEventListener('blur',e=>{e.target.value=nsid(e.target.value)});
