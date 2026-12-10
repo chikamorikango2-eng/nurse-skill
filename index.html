@@ -202,7 +202,7 @@ label.opt:has(input:checked) b{background:var(--hot);color:#fff}
 .prtbtn{margin-left:auto;border-radius:99px;font-weight:700}
 #phead{display:none}
 body.pmode main{max-width:718px!important;margin:0;padding:0}
-body.pmode .top,body.pmode .subtabs,body.pmode #find,body.pmode .gap,body.pmode .tools select,body.pmode .tools label,body.pmode .tools button,body.pmode .tip,body.pmode .redo{display:none!important}
+body.pmode .top,body.pmode .subtabs,body.pmode #find,body.pmode .gap,body.pmode .tools select,body.pmode .tools label,body.pmode .tools button,body.pmode .tools a.btn,body.pmode .tip,body.pmode .redo{display:none!important}
 body.pmode #phead{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid #1b5fd0;padding:0 0 6px;margin:0 0 10px;font-size:13px}
 body.pmode #phead b{color:#1b5fd0;font-size:15px}
 body.pmode .toprow,body.pmode .grid2,body.pmode .ga{grid-template-columns:minmax(0,1fr)!important}
@@ -326,6 +326,19 @@ body.pmode .tsel{display:none!important}body.pmode .tkpi{gap:8px;margin-bottom:1
 .nbar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--soft);min-width:160px}.nbar i{display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;min-width:16px}
 .k1{background:#1a4bb8!important}.k2{background:#86c3ee!important;color:#0d2b4a!important}.k3{background:#f08a24!important}.k4{background:#d5dce6!important;color:#3d4a5c!important}
 .ntbl td small{font-size:11.5px}
+.mlist{display:grid;gap:10px}.mrw{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.mrw .min{display:flex;text-align:left;flex-direction:column;gap:2px}.min>span:first-child{font-size:12px}.min b{font-size:16px}.min>span:last-child{font-size:13px;color:var(--sub)}
+.mcand{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mpick{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 12px;border-radius:10px;border:1.5px solid #2f7fe0;background:color-mix(in srgb,#2f7fe0 6%,var(--card));text-align:left;cursor:pointer}.mpick small{font-size:12px;color:var(--sub)}.mpick em{font-style:normal;color:#b06a00}.mpick span{font-size:12px;font-weight:800;color:#2f7fe0}.mpick:hover{background:color-mix(in srgb,#2f7fe0 14%,var(--card))}
+.mother{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.msel{max-width:240px}.mdone summary{cursor:pointer}@media(max-width:700px){.mrw{grid-template-columns:1fr}}
+body.pmode .mpanel,body.pmode .mdone{display:none!important}
+.wsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.wsum .panel{padding:14px 16px;border-top:5px solid var(--c)}.wsum span{display:block;font-weight:800;color:var(--c);font-size:15px}.wsum b{font-size:30px}.wsum b small{font-size:14px;margin-left:2px}.wsum em{display:block;font-style:normal;font-size:12px;color:var(--sub)}
+@media(max-width:760px){.wsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wg{position:relative;padding:6px 0}.wgb{position:relative;display:block;height:20px;border-radius:6px;background:var(--soft)}.wgf{position:absolute;left:0;top:0;bottom:0;border-radius:6px;opacity:.32}.wgn{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px;background:var(--gc)}.wgl{position:absolute;top:-5px;bottom:-5px;width:0;border-left:3px dashed #222}
+.wchip{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13.5px;color:#fff;background:var(--c);white-space:nowrap}.wr{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--soft);font-weight:800;font-size:13px;white-space:nowrap}
+.wleg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:0 0 8px}.wleg i{display:inline-block;width:22px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}.wleg .lg1{background:#888;opacity:.35}.wleg .lg2{background:#666}.wleg .lg3{width:0;height:15px;border-left:3px dashed #222;border-radius:0}
+.wmain td{vertical-align:middle}.wgna{font-size:12.5px}.wdet{margin-top:16px}.wnote{background:#fff6e0;border:1px solid #f0c060;border-left:5px solid #e0901a;border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:14px;line-height:1.7;color:#5a4000}.wrate{display:block;font-size:11.5px;color:#b06a00;margin-top:2px;white-space:nowrap}body.pmode .wnote{padding:4px 8px!important;font-size:9px!important;margin-bottom:6px!important}.wdet summary{cursor:pointer;font-weight:700;color:var(--s1)}
+body.pmode .wsum .panel{padding:5px 8px!important}body.pmode .wsum b{font-size:16px!important}body.pmode .wmain td{padding:1px 4px!important}body.pmode .wgb{height:11px}body.pmode .wg{padding:1px 0}body.pmode .wchip{padding:1px 7px;font-size:9px}body.pmode .wdet:not([open]){display:none}
+.wform td{padding:4px 4px}.wform td:first-child{white-space:nowrap;font-size:13.5px}.wform input{width:4.6em;text-align:right;padding:6px 8px}.wtbl td .nshare{width:90px}.wmiss td{opacity:.75}.wgh td{background:var(--soft);font-weight:800;font-size:13.5px;padding:6px 10px!important}.wgh small{font-weight:500}
+body.pmode .wtbl td{padding:1.5px 3px!important}
 .ngrp{text-align:center!important;border-bottom:1px solid var(--line)}.ndot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px;vertical-align:0}.ntbl thead th{line-height:1.3}
 .ncnt{font-weight:700}.k3c{background:light-dark(#fff1e2,#3d3020)}.k3c:not(:has(.muted)){color:#c26a10}.k1c{color:#1a4bb8}
 .nshare{display:inline-block;width:110px;height:10px;border-radius:99px;background:var(--soft);vertical-align:middle;margin-right:6px;overflow:hidden}.nshare i{display:block;height:100%;background:#1a4bb8;border-radius:99px}
@@ -892,7 +905,7 @@ const AS={rd:'',sk:'q:s_cv',th:3,grp:'',ex:'',night:false,tg:''};
 const NV_MID=[0,2,5,8],NIGHT_HI=75;
 function vNight(){
  const app=$('#app');const N=NJ();const axN=AX.findIndex(a=>a.k==='night');
- const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis">部署ごとの分析</a><a href="#analysis-all">全部署の比較</a><a href="#analysis-night" class="on">夜勤の戦力</a><button class="prtbtn" data-prt="夜勤の戦力${AS.tg?'（'+esc(AS.tg)+'）':''}">印刷（A4）</button></div>`;
+ const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis">部署ごとの分析</a><a href="#analysis-all">全部署の比較</a><a href="#analysis-night" class="on">夜勤の戦力</a><a href="#analysis-ward">病床・患者あたり</a><button class="prtbtn" data-prt="夜勤の戦力${AS.tg?'（'+esc(AS.tg)+'）':''}">印刷（A4）</button></div>`;
  if(!N.length){app.innerHTML=syncBar()+tabs+'<p>回答データがありません。</p>';bindSync();return}
  const groups=[...new Set(S.depts.map(d=>d.group||'未設定'))];
  const info=n=>{const v=score(n).arr[axN];const can=(+n.navail||0)>0;const lead=(+(n.a.nt1??0))>=3;return{n,v,can,hi:v>=NIGHT_HI,lead,cnt:NV_MID[+n.navail||0]}};
@@ -942,6 +955,73 @@ function vNight(){
  app.querySelectorAll('a[data-rd]').forEach(a=>a.onclick=()=>{AS.rd=a.dataset.rd;save()});
 }
 
+// ---------- 病棟のマンパワー（病床数・患者数あたり） ----------
+const isWard=d=>/病棟|ＩＣＵ|ＨＣＵ|ICU|HCU/.test(d.name+' '+(d.group||''));
+const wPer=()=>perLabel(S.period);
+function wGet(per){const W=S.wdata||{};per=per||wPer();if(W[per]&&Object.keys(W[per]).length)return{per,d:W[per],fb:false};const ks=Object.keys(W).filter(k=>Object.keys(W[k]).length).sort();return ks.length?{per:ks[ks.length-1],d:W[ks[ks.length-1]],fb:true}:{per,d:{},fb:false}}
+const RATIOS=[2,4,5,7,10,13,15,16,18,20,25];
+const wWeek=()=>+(S.wweek||37.5)||37.5;const wHrs=()=>wWeek()*30/7;const fH=v=>String(Math.round(v*10)/10);
+const needOf=(p,r)=>p&&r?p/r*3*8*30/wHrs():null; // 基準の目安人数（常勤換算のめやす）
+const WST=[{k:'ok',t:'余裕あり',min:1.15,c:'var(--good)'},{k:'fit',t:'目安どおり',min:.95,c:'#2f7fe0'},{k:'edge',t:'ぎりぎり',min:.85,c:'#e0901a'},{k:'low',t:'少なめ',min:0,c:'var(--bad)'}];
+const wStat=q=>q==null?null:WST.find(s=>q>=s.min);
+const ratioOf=v=>{const m=String(v??'').normalize('NFKC').match(/(\d+)\s*(対|:|：)?\s*1?/);return m?+m[1]:''};
+function wSample(){const o={};const R=S.roster||[];const rc={};R.forEach(r=>{rc[r.dept]=(rc[r.dept]||0)+1});const fac=[1.22,1.02,.9,1.08,.8,.97,1.3,1.0,.88,1.12];
+ S.depts.filter(isWard).forEach((d,i)=>{const nm=d.name+d.group;const r=/救命|ＩＣＵ/.test(nm)?2:/ＨＣＵ/.test(nm)?4:/急性期/.test(nm)?7:/精神|メンタル/.test(nm)?15:13;
+  const hc=rc[d.name]||S.nurses.filter(n=>n.dept===d.name).length||8;const p=Math.max(2,Math.round(hc/fac[i%fac.length]*r/(3*8*30/150)*10)/10);const occ=[.92,.85,.88,.95,.81,.9][i%6];o[d.name]={b:Math.max(Math.ceil(p),Math.round(p/occ)),p,r}});return o}
+function vWard(){
+ const app=$('#app');const N=NJ();
+ const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis">部署ごとの分析</a><a href="#analysis-all">全部署の比較</a><a href="#analysis-night">夜勤の戦力</a><a href="#analysis-ward" class="on">病床・患者あたり</a><button class="prtbtn" data-prt="病床・患者あたりのマンパワー">印刷（A4）</button></div>`;
+ const G=wGet();const WD=G.d;
+ if(!Object.keys(WD).length){app.innerHTML=syncBar()+tabs+`<div class="panel"><h2>病床・患者あたりのマンパワー</h2><p>病棟ごとの<b>病床数</b>・<b>1日平均患者数</b>・<b>届出の配置（7対1など）</b>を入れると、配置基準の目安に対して人数が足りているかを、病棟ごとにひと目で見られます。</p><ol class="tsteps"><li>「設定・データ」の「病棟の病床数・患者数」に、病棟ごとの数字を入れて保存します（CSVでまとめて読み込むこともできます）。</li><li>この画面に戻ると、病棟ごとに「余裕あり／目安どおり／ぎりぎり／少なめ」が表示されます。</li></ol><a class="btn pri" href="#settings" style="display:inline-flex;align-items:center;text-decoration:none">数字を入れる</a></div>`;bindSync();return}
+ const R=S.roster||[];const rc={};R.forEach(r=>{rc[r.dept]=(rc[r.dept]||0)+1});const useR=R.length>0;
+ const groups=[...new Set(S.depts.filter(isWard).map(d=>d.group||'未設定'))];const TG=groups.includes(AS.tg)?AS.tg:'';
+ const NI=AX.findIndex(a=>a.k==='night');
+ const rows=S.depts.filter(d=>(isWard(d)||WD[d.name])&&(!TG||(d.group||'未設定')===TG)).map(d=>{const w=WD[d.name]||{};const L=N.filter(n=>n.dept===d.name);const sc=L.map(score);
+  const b=+w.b||0,p=+w.p||0,r=+w.r||0,resp=L.length,hc=useR&&rc[d.name]?rc[d.name]:resp;const can=L.filter(n=>(+n.navail||0)>0).length;const k1=L.filter((n,i)=>(+n.navail||0)>0&&sc[i].arr[NI]>=NIGHT_HI).length;const tot=sc.reduce((a,s)=>a+s.sum,0);
+  const need=needOf(p,r);const q=need?hc/need:null;
+  return{d,b,p,r,occ:b&&p?p/b*100:null,resp,hc,rate:useR&&rc[d.name]?resp/rc[d.name]*100:null,can,k1,tot,need,q,st:wStat(q),
+   hcP:p?hc/p*10:null,canP:p&&resp?can/p*10:null,k1P:p&&resp?k1/p*10:null,totP:p&&resp?tot/p:null}});
+ const ok=rows.filter(x=>x.p),judged=ok.filter(x=>x.q!=null);
+ const so=AS.wsort||'order';const srt={order:(p,q)=>deptRank(p.d.name)-deptRank(q.d.name),q:(p,q)=>(p.q??1e9)-(q.q??1e9),tot:(p,q)=>(p.totP??1e9)-(q.totP??1e9),occ:(p,q)=>(q.occ??-1)-(p.occ??-1)}[so]||((p,q)=>0);
+ const list=rows.slice().sort(srt);const gOf=x=>x.d.group||'未設定';
+ const f1=v=>v==null?'—':(Math.round(v*10)/10).toFixed(1);
+ const cnt=k=>judged.filter(x=>x.st.k===k).length;
+ const SC=1.5;// グラフの右端＝目安の150%
+ const gauge=x=>{if(x.q==null)return`<span class="muted wgna">${!x.p?'病床数・患者数が未入力です':'届出の配置を入れると表示されます'}（<a href="#settings">設定・データ</a>）</span>`;
+  const w=v=>Math.min(v,SC)/SC*100;const canW=x.resp?Math.min(x.can/x.resp*x.hc/x.need,SC):0;
+  return`<div class="wg" data-t="${esc(x.d.name)}｜${useR?'職員数（名簿）':'回答者数'} ${x.hc}名 ／ 基準の目安 約${r0(x.need)}名（${x.r}対1）"><span class="wgb" style="--gc:${x.st.c}"><i class="wgf" style="width:${w(x.q)}%;background:${x.st.c}"></i>${x.resp?`<i class="wgn" style="width:${w(Math.min(canW,x.q))}%"></i>`:''}<i class="wgl" style="left:${100/SC}%"></i></span></div>`};
+ const chip=x=>x.st?`<span class="wchip" style="--c:${x.st.c}">${x.st.t}</span>`:'';
+ const ins=(()=>{const L=[];if(!judged.length)return insHTML(['届出の配置（7対1など）を「設定・データ」で入れると、病棟ごとに人数が基準の目安に足りているかを表示します。']);
+  const low=judged.filter(x=>x.st.k==='low').sort((a,b)=>a.q-b.q),edge=judged.filter(x=>x.st.k==='edge');
+  L.push(`配置の目安と比べると、<b style="color:var(--good)">余裕あり ${cnt('ok')}</b>・<b style="color:#2f7fe0">目安どおり ${cnt('fit')}</b>・<b style="color:#e0901a">ぎりぎり ${cnt('edge')}</b>・<b style="color:var(--bad)">少なめ ${cnt('low')}</b> 病棟です。`);
+  if(low.length)L.push(`目安より人数が少なめの病棟：${nmList(low.map(x=>x.d.name+'（目安の'+r0(x.q*100)+'%）'),4)}。`);
+  if(edge.length)L.push(`ぎりぎりの病棟：${nmList(edge.map(x=>x.d.name),4)}。休職や異動が1〜2人あると目安を下回るおそれがあります。`);
+  const nl=judged.filter(x=>x.resp&&x.can/x.resp<.6);if(nl.length)L.push(`人数は足りていても、夜勤に入れる人が回答者の6割未満の病棟：${nmList(nl.map(x=>x.d.name+'（'+r0(x.can/x.resp*100)+'%）'),4)}。夜勤の負担が一部の人に集まりやすい病棟です。`);
+  const inc=useR?judged.filter(x=>x.rate!=null&&x.rate<100):[];if(inc.length)L.push(`まだ全員が回答していない病棟：${nmList(inc.map(x=>x.d.name+'（回答率'+r0(x.rate)+'%）'),4)}。全員の回答がそろうと、判定がより正確になります。`);
+  if(!useR)L.push('職員名簿を読み込むと、回答していない人も含めた職員数で比べられます（今は回答者数で数えています）。');
+  return insHTML(L)})();
+ const lastG={};
+ app.innerHTML=syncBar()+tabs+`<div class="tools" style="margin:0 0 10px"><label class="muted" for="wtg">部署グループ</label><select id="wtg"><option value="">すべて</option>${groups.map(g=>`<option ${g===TG?'selected':''}>${esc(g)}</option>`).join('')}</select>
+ <label class="muted" for="wso">並べ替え</label><select id="wso">${[['order','部署の並び順'],['q','目安に対して人数が少ない順'],['tot','患者1人あたりの総合力が少ない順'],['occ','稼働率が高い順']].map(([k,t])=>`<option value="${k}" ${so===k?'selected':''}>${t}</option>`).join('')}</select><a class="btn" href="#settings" style="display:inline-flex;align-items:center;text-decoration:none;margin-left:auto">病床数・患者数・配置を入れ直す</a></div>
+ <h2 style="margin:6px 0 4px">病床・患者あたりのマンパワー</h2><p class="muted" style="margin:0 0 12px">病床数・患者数・届出の配置：<b>${esc(fmtPer(G.per))}</b>${G.fb?'<b class="tdn">（今回の回答期間の数字が未入力のため、最後に入れた数字を使っています）</b>':''}</p>
+ <div class="wnote"><b>この画面の判断は、その病棟に配置されている全職員が回答していることを前提にしています。</b>${useR?'人数は職員名簿の人数で数えていますが、夜勤に入れる人の割合やスキルは回答した人の分から出しています。':'人数は回答した人の数で数えているため、回答していない人がいると、実際より人数が少なく出ます。'}回答していない人がいる病棟は、判定を目安としてご覧ください。</div>
+ <div class="wsum">${WST.map(s=>`<div class="panel" style="--c:${s.c}"><span>${s.t}</span><b>${cnt(s.k)}<small>病棟</small></b><em>${{ok:'目安の115%以上',fit:'目安の95〜115%',edge:'目安の85〜95%',low:'目安の85%未満'}[s.k]}</em></div>`).join('')}</div>
+ ${ins}
+ <div class="panel"><div class="wleg"><span><i class="lg1"></i>棒の長さ＝${useR?'職員数（名簿）':'回答者数'}</span><span><i class="lg2"></i>濃い部分＝うち夜勤に入れる人（回答の割合から）</span><span><i class="lg3"></i>配置基準の目安（100%）</span></div>
+ <div class="scroll"><table class="ttbl wmain"><thead><tr><th>病棟</th><th class="n">届出の<br>配置</th><th style="min-width:300px">人数と配置基準の目安</th><th class="n">人数<br><small>／目安</small></th><th>判定</th></tr></thead><tbody>
+ ${list.map(x=>{let h='';if(so==='order'&&lastG.g!==gOf(x)){lastG.g=gOf(x);h=`<tr class="wgh"><td colspan="5">${esc(gOf(x))}</td></tr>`}
+  return h+`<tr><td><b><a href="#analysis" data-rd="${esc(x.d.name)}">${esc(x.d.name)}</a></b></td><td class="n">${x.r?`<span class="wr">${x.r}対1</span>`:'<span class="muted">—</span>'}</td><td>${gauge(x)}</td><td class="n">${x.q!=null?`<b>${x.hc}名</b><small class="muted"> ／ ${r0(x.need)}名</small>`:'<span class="muted">—</span>'}</td><td>${chip(x)}${x.q!=null&&useR&&x.rate!=null&&x.rate<100?`<small class="wrate">回答率${r0(x.rate)}%</small>`:''}</td></tr>`}).join('')}</tbody></table></div>
+ <p class="muted" style="font-size:12.5px;margin:8px 0 0">基準の目安＝1日平均患者数 ÷ 配置（7対1なら7）× 3交代 × 8時間 × 30日 ÷ 1人の1か月の勤務時間（週${fH(wWeek())}時間 × 30日 ÷ 7 ＝ 約${r0(wHrs())}時間）。常勤換算のおおよその人数で、短時間勤務・休職中の人などは考えていません。配置の全職員が回答していることを前提とした判定です。正式な施設基準の判定は、勤務実績（様式9）で行ってください。</p>
+ <details class="wdet"${AS.wdet?' open':''}><summary>くわしい数字を見る（患者10人あたりの人数・夜勤・総合力）</summary>
+ <div class="scroll"><table class="ttbl ntbl wtbl"><thead><tr><th>病棟</th><th class="n">病床数</th><th class="n">1日平均<br>患者数</th><th class="n">稼働率</th><th class="n">${useR?'職員数<br><small>（名簿）</small>':'回答者数'}</th>${useR?'<th class="n">回答者数<br><small>（回答率）</small></th>':''}<th class="n">患者10人あたり<br>の人数</th><th class="n">患者10人あたり<br>夜勤に入れる人</th><th class="n">患者10人あたり<br>夜勤の対応力が<br>高い人</th><th class="n">患者1人あたり<br>の総合力</th></tr></thead>
+ <tbody>${list.filter(x=>x.p).map(x=>`<tr><td>${esc(x.d.name)}</td><td class="n">${x.b||'—'}</td><td class="n">${f1(x.p)}</td><td class="n">${x.occ==null?'—':r0(x.occ)+'%'}</td><td class="n">${x.hc}名</td>${useR?`<td class="n">${x.resp}名<small class="muted">（${x.rate==null?'—':r0(x.rate)+'%'}）</small></td>`:''}<td class="n">${f1(x.hcP)}人</td><td class="n">${x.resp?f1(x.canP)+'人':'—'}</td><td class="n">${x.resp?f1(x.k1P)+'人':'—'}</td><td class="n">${x.resp?r0(x.totP)+'点':'—'}</td></tr>`).join('')}</tbody></table></div>
+ <p class="muted" style="font-size:12.5px;margin:8px 0 0">「患者10人あたり」は人数 ÷ 1日平均患者数 × 10。「夜勤の対応力が高い人」は夜勤に入れて夜勤対応力${NIGHT_HI}点以上の人。総合力は6つのスキルの合計（600点満点）を患者数で割ったもので、患者さんの数に対するスキルの厚みの目安です。</p></details></div>`;
+ bindSync();
+ $('#wtg').onchange=e=>{AS.tg=e.target.value;save();vWard()};$('#wso').onchange=e=>{AS.wsort=e.target.value;vWard()};
+ app.querySelector('.wdet').ontoggle=e=>{AS.wdet=e.target.open};
+ app.querySelectorAll('a[data-rd]').forEach(a=>a.onclick=()=>{AS.rd=a.dataset.rd;save()});
+}
+
 
 // ---------- 総合力の内訳（積み上げ棒）と解説コメント ----------
 const AXC=['#2f7fe0','#14a594','#7a5af0','#e0739a','#f0a030','#3a4a6b'];
@@ -954,6 +1034,7 @@ const insHTML=(L,title)=>L.length?`<div class="panel insp"><h3><span class="insi
 const nmList=(L,k=3)=>L.slice(0,k).map(x=>`<b>${esc(x)}</b>`).join('、')+(L.length>k?` など${L.length}部署`:'');
 function vAnalysis(sub){
  if(sub==='night'){vNight();return}
+ if(sub==='ward'){vWard();return}
  const N=NJ(),app=$('#app');if(!N.length){app.innerHTML=syncBar()+`<div class="tools jobbar">${jobSel()}</div><p>${S.jobf?S.jobf+'の':''}回答データがありません。</p>`;bindSync();return}
  const ALL=sub==='all';
  const scs=N.map(score);const avg=AX.map((_,i)=>scs.reduce((a,s)=>a+s.arr[i],0)/N.length);const mAll=scs.reduce((a,s)=>a+s.sum,0)/N.length;
@@ -968,7 +1049,7 @@ function vAnalysis(sub){
  const histo=(vals,lo,hi,step,lbl,mini,ref)=>{const nb=Math.round((hi-lo)/step),c=Array(nb).fill(0);vals.forEach(v=>{c[Math.min(nb-1,Math.max(0,Math.floor((v-lo)/step)))]++});const mx=Math.max(1,...c);const av=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
   return`<div class="hist">${c.map((n,k)=>`<div class="col" data-t="${lo+k*step}〜${lo+(k+1)*step}${lbl}：${n}名"><span class="hn">${n||''}</span><span class="b" style="height:${n/mx*100}%"></span></div>`).join('')}<span class="havg" style="left:${(av-lo)/(hi-lo)*100}%" data-t="平均 ${r0(av)}${lbl}">${mini?'':`<em>平均${r0(av)}</em>`}</span>${ref!=null?`<span class="href" style="left:${(ref-lo)/(hi-lo)*100}%" data-t="全体の平均 ${r0(ref)}${lbl}"></span>`:''}</div><div class="hx">${Array.from({length:nb+1},(_,k)=>k).filter(k=>mini?true:k%2===0).map(k=>`<span style="left:${k/nb*100}%;transform:translateX(${k===0?0:k===nb?-100:-50}%)">${lo+k*step}</span>`).join('')}</div>`};
  const sgn=x=>(x>=0?'+':'−')+Math.abs(r0(x));
- const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis" class="${ALL?'':'on'}">部署ごとの分析</a><a href="#analysis-all" class="${ALL?'on':''}">全部署の比較</a><a href="#analysis-night">夜勤の戦力</a><button class="prtbtn" data-prt="${ALL?'全部署の比較'+(AS.tg?'（'+esc(AS.tg)+'）':''):'部署ごとの分析'}">印刷（A4）</button></div>`;
+ const tabs=`<div class="subtabs">${jobSel()}<a href="#analysis" class="${ALL?'':'on'}">部署ごとの分析</a><a href="#analysis-all" class="${ALL?'on':''}">全部署の比較</a><a href="#analysis-night">夜勤の戦力</a><a href="#analysis-ward">病床・患者あたり</a><button class="prtbtn" data-prt="${ALL?'全部署の比較'+(AS.tg?'（'+esc(AS.tg)+'）':''):'部署ごとの分析'}">印刷（A4）</button></div>`;
  if(!ALL){
   if(!depts.some(x=>x.d.name===AS.rd))AS.rd=depts.slice().sort((a,b)=>b.c-a.c)[0].d.name;
   const x=depts.find(y=>y.d.name===AS.rd);const diff=x.avg-mAll;
@@ -1173,11 +1254,34 @@ function vLadder(){
  app.querySelectorAll('tr[data-id]').forEach(tr=>{const go=()=>location.hash='nurse-'+tr.dataset.id;tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
 }
 
+// ---------- 名簿との照合（職員番号の入力違い・氏名の表記ゆれ） ----------
+const KJV={'髙':'高','﨑':'崎','嵜':'崎','齋':'斎','齊':'斎','齋':'斎','邊':'辺','邉':'辺','澤':'沢','濱':'浜','廣':'広','櫻':'桜','國':'国','嶋':'島','嶌':'島','眞':'真','惠':'恵','德':'徳','瀨':'瀬','冨':'富','藪':'薮','槇':'槙','實':'実','壽':'寿','條':'条','龍':'竜','檜':'桧','淺':'浅','曾':'曽','彌':'弥','黑':'黒','與':'与','莊':'荘','祐':'祐','禮':'礼','榮':'栄','奧':'奥','柳':'柳','靜':'静','傳':'伝','聰':'聡','豐':'豊','顯':'顕','萬':'万','藏':'蔵','驛':'駅','繪':'絵','惠':'恵','關':'関','團':'団','寳':'宝','乘':'乗','螢':'蛍','德':'徳','曻':'昇','晄':'晃','髙':'高'};
+const nKey=v=>String(v??'').normalize('NFKC').replace(/[\s　・.．]/g,'').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).split('').map(c=>KJV[c]||c).join('');
+const famKey=v=>nKey(String(v??'').normalize('NFKC').trim().split(/[\s　]+/)[0]);
+function lev(a,b){if(a===b)return 0;const m=a.length,n=b.length;if(!m||!n)return Math.max(m,n);let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const sidNear=(a,b)=>{if(!a||!b)return false;if(a.length===b.length){let d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])d.push(i);if(d.length===1)return true;if(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]])return true;return false}return Math.abs(a.length-b.length)===1&&lev(a,b)===1};
+const nameNear=(a,b)=>{const x=nKey(a),y=nKey(b);if(!x||!y)return false;if(x===y)return true;return Math.max(x.length,y.length)>=3&&lev(x,y)<=1};
+const rlKey=n=>(n.sid||'')+'|'+nKey(n.name);
+function rosterMatch(R,L){
+ const LK=S.rlink||{};const bySid={};R.forEach(r=>bySid[r.sid]=r);const byName={};R.forEach(r=>{const k=nKey(r.name);(byName[k]=byName[k]||[]).push(r)});
+ const res=[];const claim={};
+ const put=(n,r,how)=>{res.push({n,r,how});if(r)(claim[r.sid]=claim[r.sid]||[]).push(n)};
+ const pend=[];
+ L.forEach(n=>{const k=rlKey(n),lk=LK[k];
+  if(lk==='-'){put(n,null,'out');return}
+  if(lk&&lk!=='!'&&bySid[lk]){put(n,bySid[lk],'manual');return}
+  if(lk!=='!'){const r=bySid[n.sid];if(r&&nameNear(r.name,n.name)){put(n,r,'ok');return}
+   const nm=(byName[nKey(n.name)]||[]);const nm2=nm.length>1?nm.filter(x=>x.dept===n.dept):nm;if(nm2.length===1){put(n,nm2[0],'name');return}}
+  pend.push(n)});
+ pend.forEach(n=>{const sc=r=>{let s=0;if(r.sid===n.sid)s+=3;if(sidNear(r.sid,n.sid))s+=3;if(nKey(r.name)===nKey(n.name))s+=5;else if(nameNear(r.name,n.name))s+=4;else if(famKey(r.name)&&famKey(r.name)===famKey(n.name))s+=2;if(r.dept===n.dept)s+=1;if(claim[r.sid])s-=2;return s};
+  const c=R.map(r=>({r,s:sc(r)})).filter(x=>x.s>=3).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.r);put(n,null,'need');res[res.length-1].cands=c});
+ return res}
 function vStatus(){
  const app=$('#app');const R=S.roster||[];
  if(!R.length){app.innerHTML=syncBar()+periodBanner()+`<div class="panel"><h2>職員名簿がまだありません</h2><p>「設定・データ」の「職員名簿」で、職員番号・氏名・部署のCSVを読み込むと、部署ごとの回答率と未回答の人の一覧が表示されます。</p><a class="btn pri" href="#settings" style="display:inline-flex;align-items:center;text-decoration:none">名簿を読み込む</a></div>`;bindSync();return}
- const curP=perLabel(S.period),strict=(S.period&&(S.period.start||S.period.end))&&S.nurses.some(n=>n.per!=null);const by={};S.nurses.forEach(n=>{if(n.sid&&(!strict||n.per==null||n.per===curP))by[n.sid]=n});const done=R.filter(r=>by[r.sid]);const rate=done.length/R.length*100;
- const extra=S.nurses.filter(n=>!n.sid||!R.some(r=>r.sid===n.sid));
+ const curP=perLabel(S.period),strict=(S.period&&(S.period.start||S.period.end))&&S.nurses.some(n=>n.per!=null);const CUR=S.nurses.filter(n=>!strict||n.per==null||n.per===curP);
+ const MR=rosterMatch(R,CUR);const by={};MR.forEach(m=>{if(m.r)by[m.r.sid]=m.n});const done=R.filter(r=>by[r.sid]);const rate=done.length/R.length*100;
+ const need=MR.filter(m=>m.how==='need'),fixd=MR.filter(m=>m.how==='name'||m.how==='manual'||m.how==='out');
  const dmap={};R.forEach(r=>{const k=r.dept||'（部署未設定）';(dmap[k]=dmap[k]||{d:k,t:0,a:0,list:[]}).t++;if(by[r.sid])dmap[k].a++;else dmap[k].list.push(r)});
  const order=S.depts.slice().sort((a,b)=>deptRank(a.name)-deptRank(b.name)).map(d=>d.name);const drows=Object.values(dmap).sort((a,b)=>{const ia=order.indexOf(a.d),ib=order.indexOf(b.d);return(ia<0?999:ia)-(ib<0?999:ib)});
  app.innerHTML=syncBar()+`<div class="subtabs"><button class="prtbtn" data-prt="回答状況">印刷（A4）</button></div>`+periodBanner()+`<h2>回答率は ${r0(rate)}%</h2><p class="muted" style="margin:4px 0 14px">名簿 ${R.length}名のうち ${done.length}名が回答済み${S.rosterAt?`（名簿の読み込み：${esc(S.rosterAt)}）`:''}${R.some(r=>r.sample)?'。表示中の名簿は架空のサンプルです':''}</p>
@@ -1186,7 +1290,10 @@ function vStatus(){
  <div id="srows"></div></div>
  <div class="panel" style="margin-top:18px"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between"><h3 style="font-size:20px">まだ回答していない人</h3><div class="tools" style="margin:0"><select id="sd" aria-label="部署で絞る"><option value="">すべての部署</option>${drows.filter(x=>x.list.length).map(x=>`<option>${esc(x.d)}</option>`).join('')}</select><button id="scp">一覧をコピー</button><span id="smsg" class="muted"></span></div></div>
  <p class="muted" style="margin:4px 0 8px;font-size:14px">コピーした一覧は、師長さんへの声かけのお願いなどに貼り付けて使えます。</p><div class="scroll"><table id="ul"></table></div></div>
- ${extra.length?`<div class="panel" style="margin-top:18px"><h3>名簿にない回答（${extra.length}件）</h3><p class="muted" style="margin:4px 0 8px;font-size:14px">職員番号の入力違いの可能性があります。名簿と照らし合わせてください。</p><div class="scroll"><table><thead><tr><th>入力された職員番号</th><th>氏名</th><th>部署</th></tr></thead><tbody>${extra.map(n=>`<tr class="click" data-id="${esc(n.id)}"><td>${esc(n.sid||'（なし）')}</td><td><b>${esc(n.name)}</b>${lnTag(n)}</td><td>${esc(n.dept)}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+ ${need.length?`<div class="panel mpanel" style="margin-top:18px"><h3 style="font-size:20px">名簿と照合できなかった回答（${need.length}件）</h3><p class="muted" style="margin:4px 0 10px;font-size:14px">職員番号や氏名が名簿と合わなかった回答です。近い人を候補に出しています。正しい人を選ぶと、回答済みとして数えます（一度選べば次から自動で照合します）。</p>
+ <div class="mlist">${need.map((m,i)=>`<div class="mrw" data-k="${esc(rlKey(m.n))}"><div class="min"><span class="muted">入力された内容</span><b>${esc(m.n.name)}</b>${lnTag(m.n)}<span>職員番号 ${esc(m.n.sid||'（なし）')}・${esc(m.n.dept)}</span></div><div class="mcand">${m.cands.length?m.cands.map(r=>`<button class="mpick" data-sid="${esc(r.sid)}"><b>${esc(r.name)}</b><small>${esc(r.sid)}・${esc(r.dept)}${by[r.sid]?'・<em>回答済み</em>':''}</small><span>この人です</span></button>`).join(''):'<span class="muted" style="font-size:13.5px">近い人が見つかりませんでした</span>'}
+ <span class="mother"><select class="msel" aria-label="名簿から選ぶ"><option value="">名簿から選ぶ…</option>${[...new Set(R.map(r=>r.dept))].map(d=>`<optgroup label="${esc(d)}">${R.filter(r=>r.dept===d).sort((a,b)=>(a.dept===m.n.dept?0:1)-(b.dept===m.n.dept?0:1)).map(r=>`<option value="${esc(r.sid)}">${esc(r.name)}（${esc(r.sid)}）${by[r.sid]?'・回答済み':''}</option>`).join('')}</optgroup>`).join('')}</select><button class="mout">名簿にいない人</button></span></div></div>`).join('')}</div></div>`:''}
+ ${fixd.length?`<details class="panel mdone" style="margin-top:18px"><summary><b>照合を直した回答（${fixd.length}件）</b><span class="muted">　番号違いを氏名で自動照合したもの・手で選んだもの</span></summary><div class="scroll"><table><thead><tr><th>入力された内容</th><th></th><th>名簿の人</th><th>照合のしかた</th><th></th></tr></thead><tbody>${fixd.map(m=>`<tr data-k="${esc(rlKey(m.n))}"><td>${esc(m.n.name)}<br><small class="muted">${esc(m.n.sid||'（なし）')}・${esc(m.n.dept)}</small></td><td>→</td><td>${m.r?`<b>${esc(m.r.name)}</b><br><small class="muted">${esc(m.r.sid)}・${esc(m.r.dept)}</small>`:'<span class="muted">名簿にいない人</span>'}</td><td><small>${{name:'氏名が一致（自動）',manual:'手で選択',out:'手で選択'}[m.how]}</small></td><td><button class="mundo">${m.how==='name'?'違う人なので直す':'選び直す'}</button></td></tr>`).join('')}</tbody></table></div></details>`:''}`;
  const drawS=()=>{const so=$('#ss').value;const rs=drows.slice();if(so==='low')rs.sort((a,b)=>a.a/a.t-b.a/b.t);
   $('#srows').innerHTML=`<div class="srow dh"><span>部署</span><span class="n">回答 / 名簿</span><span>回答率</span><span class="n">率</span></div>`+rs.map(x=>{const p=x.a/x.t*100;return`<div class="srow"><b>${esc(x.d)}</b><span class="n">${x.a} / ${x.t}名</span><span class="rbar ${p<50?'low':''}"><i style="width:${p}%"></i></span><span class="n" style="font-weight:800;color:${p<50?'var(--bad)':'var(--hot)'}">${r0(p)}%</span></div>`}).join('')};
  const drawU=()=>{const f=$('#sd').value;const L=drows.filter(x=>!f||x.d===f).flatMap(x=>x.list.map(r=>({...r,dept:x.d})));
@@ -1194,6 +1301,9 @@ function vStatus(){
   $('#scp').onclick=async()=>{const txt=(f?f+'　':'')+'未回答 '+L.length+'名\n'+L.map(r=>`${r.dept}　${r.name}（${r.sid}）`).join('\n');try{await navigator.clipboard.writeText(txt);$('#smsg').textContent='コピーしました'}catch(e){$('#smsg').textContent='コピーできませんでした'}}};
  drawS();drawU();$('#ss').onchange=drawS;$('#sd').onchange=drawU;bindSync();
  app.querySelectorAll('tr.click').forEach(tr=>tr.onclick=()=>location.hash='nurse-'+tr.dataset.id);
+ const setL=(k,v)=>{S.rlink=S.rlink||{};if(v==null)delete S.rlink[k];else S.rlink[k]=v;save();const y=scrollY;vStatus();scrollTo(0,y)};
+ app.querySelectorAll('.mrw').forEach(row=>{const k=row.dataset.k;row.querySelectorAll('.mpick').forEach(b=>b.onclick=()=>setL(k,b.dataset.sid));row.querySelector('.msel').onchange=e=>{if(e.target.value)setL(k,e.target.value)};row.querySelector('.mout').onclick=()=>setL(k,'-')});
+ app.querySelectorAll('.mundo').forEach(b=>b.onclick=()=>{const k=b.closest('tr').dataset.k;setL(k,'!')});
 }
 function vSettings(){
  const app=$('#app');
@@ -1206,6 +1316,13 @@ function vSettings(){
  <p id="rinfo" style="font-weight:700">${(S.roster||[]).length?`読み込み済み：${(S.roster||[]).length}名${S.rosterAt?'（'+esc(S.rosterAt)+'）':''}${(S.roster||[]).some(r=>r.sample)?'　※架空のサンプル名簿':''}`:'まだ読み込まれていません'}</p>
  <div class="tools"><label class="btn" style="display:inline-flex;align-items:center">名簿CSVを選ぶ<input type="file" id="rfi" accept=".csv,.txt,text/csv,text/plain" hidden></label><button id="rcp">見本の形式をコピー</button><button class="warn" id="rclr">名簿を消す</button></div>
  <textarea id="rta" aria-label="名簿CSV" style="min-height:90px" placeholder="職員番号,氏名,部署&#10;10001,近森 花子,ＩＣＵ"></textarea><div class="tools"><button class="pri" id="rimp">貼り付けた名簿を読み込む</button><span id="rmsg" class="muted"></span></div></div>
+ <div class="panel" style="margin-bottom:26px" id="wpanel"><h2>病棟の病床数・患者数・配置</h2><p class="muted" style="margin-top:4px">「部署のスキル分析」の「病床・患者あたり」で、患者さんの数に対する人数・スキルを病棟どうしで比べるための数字です。届出の配置（7対1など）を入れると、配置基準の目安の人数と比べられます。回答期間ごとに入れ直せます（この端末に保存されます）。判定は、その病棟の全職員が回答していることを前提にしています。</p>
+ <div class="tools" style="margin:6px 0"><label class="muted" for="wper">回答期間</label><select id="wper"></select><label class="muted" style="display:inline-flex;align-items:center;gap:4px"><input type="checkbox" id="wallx">病棟以外の部署も表示</label><label class="muted" style="display:inline-flex;align-items:center;gap:4px">週の所定労働時間<input class="numin" id="whrs" inputmode="decimal" maxlength="4" style="width:4.5em;text-align:right;padding:6px 8px" value="${esc(fH(wWeek()))}">時間</label><span class="muted" id="whm" style="font-size:13.5px">→ 1か月 約${r0(wHrs())}時間（自動計算）</span></div>
+ <div id="wbox"></div>
+ <div class="tools"><button class="pri" id="wsave">保存</button><button id="wprev">前回の数字を写す</button><span id="wmsg" class="muted"></span></div>
+ <details style="margin-top:8px"><summary class="muted" style="cursor:pointer">CSVでまとめて読み込む</summary><p class="muted" style="font-size:13px;margin:6px 0">「部署,病床数,1日平均患者数,届出の配置」の4列です（届出の配置は「7対1」または「7」）。部署名は「部署と専門領域」の名前と同じにしてください。</p>
+ <div class="tools"><label class="btn" style="display:inline-flex;align-items:center">CSVファイルを選ぶ<input type="file" id="wfi" accept=".csv,.txt,text/csv,text/plain" hidden></label><button id="wcp">今の数字をCSVでコピー</button><button id="wsmp">見本の数字を入れる</button></div>
+ <textarea id="wta" aria-label="病床数・患者数CSV" style="min-height:80px" placeholder="部署,病床数,1日平均患者数,届出の配置&#10;ＩＣＵ,10,8.5,2対1&#10;５階Ｂ病棟,45,40.2,7対1"></textarea><div class="tools"><button class="pri" id="wimp">貼り付けた数字を読み込む</button></div></details></div>
  <h2>データの入出力</h2><p class="muted">CSVはExcelで開けます。「全データ」はスプレッドシートから読み込んだすべての回答期間の回答（質問ごとの答え・6つのスキルの点数・ラダーの取得と目安を含む）です。</p>
  <div class="tools"><button class="pri" id="dlall">全データをCSVで保存</button><button id="dlcur">今回の回答をCSVで保存</button></div><p class="muted" id="dlmsg" style="font-size:12.5px;margin:4px 0 12px"></p>
  <p class="muted" style="margin-top:4px">取り込み用（この画面へ読み込み直せる形式）：</p>
@@ -1225,6 +1342,29 @@ function vSettings(){
  $('#dadd').onclick=()=>{DP.push({id:'d'+uid(),name:'新しい部署',group:GROUPS[1],cap:1,w:[2,2,2,1,2,2],dom:[]});rd()};
  $('#dsave').onclick=()=>{const old=S.depts;S.depts=DP.filter(d=>d.name.trim());old.forEach(o=>{const nw=S.depts.find(d=>d.id===o.id);if(nw&&nw.name!==o.name)S.nurses.forEach(n=>{if(n.dept===o.name)n.dept=nw.name})});save();$('#dmsg').textContent='保存しました'};
  $('#ta').value='';
+
+ // 病床数・患者数
+ {S.wdata=S.wdata||{};let WP=wPer();const pers=()=>[...new Set([wPer(),...Object.keys(S.wdata),...perList(getHist()).map(p=>p.k).filter(Boolean)])].sort().reverse();
+  let WX=JSON.parse(JSON.stringify(S.wdata[WP]||{}));
+  const fillPer=()=>{$('#wper').innerHTML=pers().map(k=>`<option value="${esc(k)}" ${k===WP?'selected':''}>${esc(fmtPer(k))}${k===wPer()?'（今回）':''}${S.wdata[k]&&Object.keys(S.wdata[k]).length?'':'・未入力'}</option>`).join('')};
+  const wr=()=>{const ds=S.depts.filter(d=>$('#wallx').checked||isWard(d)||WX[d.name]);$('#wbox').innerHTML=`<div class="scroll" style="max-height:420px"><table class="ttbl wform"><thead><tr><th>病棟</th><th class="n">病床数</th><th class="n">1日平均患者数</th><th class="n">稼働率</th><th class="n">届出の配置</th><th class="n">基準の目安</th></tr></thead><tbody>${ds.map(d=>{const w=WX[d.name]||{};return`<tr data-w="${esc(d.name)}"><td>${esc(d.name)}</td><td class="n"><input class="numin wb" inputmode="numeric" autocomplete="off" maxlength="4" value="${esc(w.b??'')}" aria-label="${esc(d.name)} 病床数"></td><td class="n"><input class="numin wp" inputmode="decimal" autocomplete="off" maxlength="6" value="${esc(w.p??'')}" aria-label="${esc(d.name)} 1日平均患者数"></td><td class="n wo muted">${w.b&&w.p?r0(w.p/w.b*100)+'%':'—'}</td><td class="n"><select class="wrs" aria-label="${esc(d.name)} 届出の配置"><option value="">—</option>${RATIOS.map(r=>`<option value="${r}" ${+w.r===r?'selected':''}>${r}対1</option>`).join('')}</select></td><td class="n wn muted">${needOf(+w.p,+w.r)?'約'+r0(needOf(+w.p,+w.r))+'名':'—'}</td></tr>`}).join('')}</tbody></table></div>`};
+  const numd=v=>{const t=String(v??'').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^0-9.]/g,'');return t===''||isNaN(+t)?'':String(Math.round(+t*10)/10)};
+  const rdForm=()=>{$('#wbox').querySelectorAll('tr[data-w]').forEach(tr=>{const b=numd(tr.querySelector('.wb').value),p=numd(tr.querySelector('.wp').value);const r=tr.querySelector('.wrs').value;const k=tr.dataset.w;if(b===''&&p===''&&!r)delete WX[k];else WX[k]={b:b===''?'':+b,p:p===''?'':+p,r:r?+r:''}})};
+  fillPer();wr();
+  $('#wbox').oninput=e=>{const tr=e.target.closest('tr[data-w]');if(!tr)return;const b=+numd(tr.querySelector('.wb').value),p=+numd(tr.querySelector('.wp').value);tr.querySelector('.wo').textContent=b&&p?r0(p/b*100)+'%':'—';const nd=needOf(p,+tr.querySelector('.wrs').value);tr.querySelector('.wn').textContent=nd?'約'+r0(nd)+'名':'—'};$('#wbox').addEventListener('change',e=>{if(e.target.matches('.wrs'))$('#wbox').oninput(e)});
+  $('#wbox').addEventListener('change',e=>{if(e.target.matches('.numin'))e.target.value=numd(e.target.value)});
+  $('#wallx').onchange=()=>{rdForm();wr()};$('#whrs').oninput=()=>{const hh=+numd($('#whrs').value);$('#whm').textContent=hh>=20&&hh<=60?'→ 1か月 約'+r0(hh*30/7)+'時間（自動計算・保存で反映）':'→ 20〜60の数字を入れてください'};
+  $('#wper').onchange=e=>{rdForm();WP=e.target.value;WX=JSON.parse(JSON.stringify(S.wdata[WP]||{}));wr();$('#wmsg').textContent=''};
+  $('#wsave').onclick=()=>{rdForm();const hh=+numd($('#whrs').value);S.wweek=hh>=20&&hh<=60?hh:37.5;$('#whrs').value=fH(S.wweek);$('#whm').textContent='→ 1か月 約'+r0(wHrs())+'時間（自動計算）';const bad=Object.entries(WX).filter(([k,w])=>w.b&&w.p&&w.p>w.b*1.2);S.wdata[WP]=JSON.parse(JSON.stringify(WX));if(!Object.keys(S.wdata[WP]).length)delete S.wdata[WP];save();fillPer();wr();$('#wmsg').textContent='保存しました'+(bad.length?`（${bad.map(x=>x[0]).join('、')}は患者数が病床数より多くなっています。確認してください）`:'')};
+  $('#wprev').onclick=()=>{const ks=Object.keys(S.wdata).filter(k=>k!==WP&&k<WP&&Object.keys(S.wdata[k]).length).sort();const k=ks.length?ks[ks.length-1]:Object.keys(S.wdata).filter(k=>k!==WP&&Object.keys(S.wdata[k]).length).sort().pop();if(!k){$('#wmsg').textContent='写せる前回の数字がありません';return}WX=JSON.parse(JSON.stringify(S.wdata[k]));wr();$('#wmsg').textContent=fmtPer(k)+'の数字を写しました。直してから保存してください'};
+  const wImp=t=>{try{const rows=parseCSV(t).filter(r=>r.some(x=>String(x).trim()));if(!rows.length)throw new Error('データがありません');let body=rows,ix={d:0,b:1,p:2,r:3};const h=rows[0].map(x=>String(x).trim());if(h.some(x=>/部署|病棟/.test(x))&&h.some(x=>/病床|患者/.test(x))){const f=re=>h.findIndex(x=>re.test(x));ix={d:f(/部署|病棟/),b:f(/病床/),p:f(/患者/),r:f(/配置|対/)};body=rows.slice(1)}
+   const nm=x=>String(x??'').trim().normalize('NFKC');const ok=[],ng=[];body.forEach(r=>{const raw=String(r[ix.d]??'').trim();const d=S.depts.find(x=>x.name===raw)||S.depts.find(x=>nm(x.name)===nm(raw));if(!d){if(raw)ng.push(raw);return}const b=numd(r[ix.b]),p=ix.p>=0?numd(r[ix.p]):'';const rr=ix.r>=0?ratioOf(r[ix.r]):'';WX[d.name]={b:b===''?'':+b,p:p===''?'':+p,r:RATIOS.includes(rr)?rr:''};ok.push(d.name)});
+   if(ok.some(k=>!isWard(S.depts.find(d=>d.name===k))))$('#wallx').checked=true;wr();$('#wmsg').textContent=`${ok.length}部署の数字を読み込みました。確認して「保存」を押してください`+(ng.length?`（部署名が見つからない行：${ng.slice(0,5).join('、')}${ng.length>5?' ほか':''}）`:'')}catch(e){$('#wmsg').textContent='読み込めませんでした：'+e.message}};
+  $('#wimp').onclick=()=>wImp($('#wta').value);
+  $('#wfi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r1=new FileReader();r1.onload=()=>{const t=r1.result;if(t.includes(String.fromCharCode(65533))){const r2=new FileReader();r2.onload=()=>wImp(r2.result);r2.readAsText(f,'shift_jis')}else wImp(t)};r1.readAsText(f,'utf-8')};
+  $('#wcp').onclick=async()=>{rdForm();const t='部署,病床数,1日平均患者数,届出の配置\n'+S.depts.filter(d=>isWard(d)||WX[d.name]).map(d=>{const w=WX[d.name]||{};return[d.name,w.b??'',w.p??'',w.r?w.r+'対1':''].join(',')}).join('\n');try{await navigator.clipboard.writeText(t);$('#wmsg').textContent='コピーしました（Excelに貼り付けて編集できます）'}catch(e){$('#wta').value=t;$('#wmsg').textContent='入力欄に入れました'}};
+  $('#wsmp').onclick=()=>{WX=wSample();wr();$('#wmsg').textContent='見本の数字（架空）を入れました。確認して「保存」を押してください'};
+ }
  if($('#psave'))$('#psave').onclick=async()=>{const st=$('#ps').value,en=$('#pe').value;if(st&&en&&st>en){$('#pmsg').textContent='終了日は開始日より後にしてください';return}if(!S.gasKey){$('#pmsg').textContent='先に管理者パスワードを保存してください';return}$('#pmsg').textContent='保存しています…';try{const r=await fetch(gasUrl(),{method:'POST',body:JSON.stringify({action:'setPeriod',key:S.gasKey,start:st,end:en})});const j=await r.json();if(!j.ok)throw new Error(j.error);S.period={start:st,end:en};save();$('#pmsg').textContent='回答期間を保存しました'}catch(e){$('#pmsg').textContent=e.message==='key'?'管理者パスワードが違います':'保存できませんでした。通信状況を確認してください'}};
  const rDone=t=>{try{S.roster=parseRoster(t);S.rosterAt=new Date().toLocaleString('ja-JP');save();$('#rmsg').textContent=S.roster.length+'名の名簿を読み込みました';$('#rinfo').textContent='読み込み済み：'+S.roster.length+'名（'+S.rosterAt+'）'}catch(e){$('#rmsg').textContent='読み込めませんでした：'+e.message}};
  $('#rimp').onclick=()=>rDone($('#rta').value);
@@ -1275,7 +1415,7 @@ function vHome(){
   <rect x="-18" y="2" width="9" height="16" rx="2" fill="#9fe6dc"/><rect x="-5" y="-8" width="9" height="26" rx="2" fill="#9fd3fb"/><rect x="8" y="-18" width="9" height="36" rx="2" fill="#ffffff"/></g>
  <path d="M596 128 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z" fill="#38b6e8"/><path d="M380 300 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z" fill="#5b63e0" opacity=".7"/>
  </svg>`;
- if(MODE==='a'){const M=[['list','組織・一覧','全体の6角形チャートと、看護師さん一人ひとりの結果を見ます。'],['analysis','部署のスキル分析','部署ごとの強み・伸ばしたいスキルと、全部署の比較を見ます。印刷もできます。'],['ladder','ラダー','取得している臨床能力ラダーと、回答からの目安を比べて、ずれのある人を探します。'],['trend','経時変化','前回の回答期間と今回の期間を比べて、スキルがどう変わったかを見ます。'],['status','回答状況','職員名簿をもとに、回答率と、まだ回答していない人を確認します。'],['settings','設定・データ','スプレッドシート連携・職員名簿の読み込み・部署の設定をします。']];
+ if(MODE==='a'){const M=[['list','組織・一覧','全体の6角形チャートと、看護師さん一人ひとりの結果を見ます。'],['analysis','部署のスキル分析','部署ごとの強み・伸ばしたいスキル、全部署の比較、夜勤の戦力、病床・患者あたりの人数を見ます。印刷もできます。'],['ladder','ラダー','取得している臨床能力ラダーと、回答からの目安を比べて、ずれのある人を探します。'],['trend','経時変化','前回の回答期間と今回の期間を比べて、スキルがどう変わったかを見ます。'],['status','回答状況','職員名簿をもとに、回答率と、まだ回答していない人を確認します。'],['settings','設定・データ','スプレッドシート連携・職員名簿の読み込み・部署の設定をします。']];
  $('#app').innerHTML=`<section class="home"><div><h2>管理者ページ</h2><p>看護師さんが「わたしのスキルマップ」で回答した結果を、スプレッドシートから読み込んで確認・分析します。</p></div><div class="art">${art}</div></section>
  <h3 class="howh">メニュー</h3><div class="how amenu">${M.map((m,k)=>`<a class="panel" href="#${m[0]}" style="text-decoration:none;color:inherit;display:block"><b class="no">${k+1}</b><h3>${m[1]}</h3><p class="muted" style="margin:0">${m[2]}</p></a>`).join('')}</div>`;return}
  $('#app').innerHTML=`<section class="home"><div><h2>${MODE==='r'?'モリンちゃんと<br><span class="ph">スキルアップ</span><span class="ph">しよう！</span>':'あなたのスキルを、<br>見える形に。'}</h2>
